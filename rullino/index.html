@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#7a1f2b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Rullino">
+  <title>Il rullino di Linda</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📸</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+
+    <!-- Caricamento -->
+    <section class="screen active" id="s-loading">
+      <div class="center"><div class="spinner"></div></div>
+    </section>
+
+    <!-- Errore di configurazione -->
+    <section class="screen" id="s-error">
+      <div class="center card">
+        <h2>Ops!</h2>
+        <p id="error-msg">Qualcosa non va.</p>
+      </div>
+    </section>
+
+    <!-- Benvenuto + nome -->
+    <section class="screen" id="s-welcome">
+      <div class="hero">
+        <div class="laurel">🌿</div>
+        <h1 class="title" data-titolo></h1>
+        <p class="subtitle" data-sottotitolo></p>
+      </div>
+      <div class="card">
+        <ul class="rules">
+          <li><span>🎞️</span> Hai <b data-scatti></b> scatti per tutta la giornata</li>
+          <li><span>🎯</span> Ogni scatto ha una missione</li>
+          <li><span>🎬</span> Le foto si sviluppano tutte insieme a fine festa</li>
+          <li><span>🏆</span> Le 3 foto più belle vincono un premio!</li>
+        </ul>
+        <form id="name-form" autocomplete="off">
+          <label for="name-input">Come ti chiami?</label>
+          <input id="name-input" maxlength="40" placeholder="Il tuo nome" required enterkeyhint="go">
+          <button class="btn primary" type="submit">Apri la fotocamera</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Fotocamera -->
+    <section class="screen" id="s-camera">
+      <header class="topbar">
+        <span class="brand" data-titolo></span>
+        <span class="counter"><b id="left"></b> scatti</span>
+      </header>
+      <div class="film" id="film"></div>
+
+      <div class="mission card">
+        <p class="mission-label">La tua missione</p>
+        <p class="mission-text" id="mission-text"></p>
+        <button class="link" id="change-mission" type="button">↻ Cambia missione</button>
+      </div>
+
+      <div class="shutter-wrap">
+        <button class="shutter" id="shutter" type="button" aria-label="Scatta">
+          <span></span>
+        </button>
+        <p class="hint">Luce davanti a lei, telefono fermo ✨<br>🏆 Le 3 foto più belle vincono un premio</p>
+      </div>
+      <p class="countdown" id="countdown-cam"></p>
+      <input type="file" id="file" accept="image/*" capture="environment" hidden>
+    </section>
+
+    <!-- Anteprima -->
+    <section class="screen" id="s-preview">
+      <div class="preview-frame">
+        <img id="preview-img" alt="Anteprima">
+      </div>
+      <p class="preview-mission" id="preview-mission"></p>
+      <div class="row">
+        <button class="btn ghost" id="retake" type="button">Rifai</button>
+        <button class="btn primary" id="keep" type="button">Metti nel rullino</button>
+      </div>
+      <p class="hint">Rifare non consuma scatti</p>
+    </section>
+
+    <!-- Caricamento foto -->
+    <section class="screen" id="s-uploading">
+      <div class="center">
+        <div class="spinner"></div>
+        <p>Sto mettendo la foto nel rullino…</p>
+      </div>
+    </section>
+
+    <!-- Rullino finito -->
+    <section class="screen" id="s-done">
+      <div class="center card">
+        <div class="big-emoji">🎞️</div>
+        <h2>Rullino finito!</h2>
+        <p>Grazie <b data-nome></b>, le tue foto sono al sicuro.</p>
+        <p>Tieni aperta questa pagina: a fine festa Linda svilupperà il rullino e qui compariranno tutte le foto.</p>
+        <p class="countdown" id="countdown-done"></p>
+      </div>
+    </section>
+
+    <!-- Galleria -->
+    <section class="screen" id="s-gallery">
+      <div class="hero small">
+        <h1 class="title" data-titolo></h1>
+        <p class="subtitle">Il rullino è sviluppato ✨</p>
+        <p class="stats" id="stats"></p>
+        <div class="row">
+          <button class="btn ghost small" id="slideshow" type="button">▶ Proiezione</button>
+          <button class="btn primary small" id="download-all" type="button">Scarica tutte</button>
+        </div>
+      </div>
+      <div class="podium" id="podium" hidden>
+        <h2>🏆 Il podio</h2>
+        <div class="podium-row" id="podium-row"></div>
+      </div>
+      <p class="hint" id="regia-hint" hidden>🎬 Regia: tocca una foto per assegnarle un posto sul podio</p>
+      <div class="grid" id="grid"></div>
+    </section>
+
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="close" id="lb-close" aria-label="Chiudi">×</button>
+    <img id="lb-img" alt="">
+    <div class="lb-info">
+      <p id="lb-caption"></p>
+      <div class="medals" id="lb-medals" hidden>
+        <button type="button" data-pos="1">🥇</button>
+        <button type="button" data-pos="2">🥈</button>
+        <button type="button" data-pos="3">🥉</button>
+      </div>
+      <button class="btn primary small" id="lb-save" type="button">Salva foto</button>
+    </div>
+  </div>
+
+  <!-- Proiezione -->
+  <div class="slides" id="slides" hidden>
+    <img id="sl-img" alt="">
+    <p id="sl-caption"></p>
+  </div>
+
+  <!-- Regia (solo per Linda, si apre con ?regia=CODICE) -->
+  <button class="regia-fab" id="regia-fab" type="button" hidden>🎬</button>
+  <div class="regia-panel card" id="regia-panel" hidden>
+    <h2>Regia</h2>
+    <p id="regia-status"></p>
+    <button class="btn primary" id="regia-reveal" type="button">Sviluppa il rullino ora</button>
+    <button class="link" id="regia-close" type="button">Chiudi</button>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
