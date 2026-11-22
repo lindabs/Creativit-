@@ -140,6 +140,10 @@ dl.info dd span{display:block;font-weight:400;color:#cfd9ec;font-size:.94rem}
 .bag input:checked::after{transform:scale(1)}
 .bag input:checked + span{color:var(--mist);text-decoration:line-through;text-decoration-color:rgba(244,205,79,.6)}
 .bag small{display:block;color:var(--mist);font-size:.86rem}
+.bag-intro{margin:-6px 0 14px;color:#cfd9ec;font-size:.94rem}
+.sw{display:flex;gap:5px;margin-top:5px}
+.sw i{width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(243,240,228,.55)}
+.practical > .card:first-child{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px)}
 .bag-count{margin:14px 0 0;color:var(--mist);font-size:.9rem}
 
 footer{padding-block:64px 80px;border-top:1px solid var(--line);text-align:left}
@@ -151,6 +155,7 @@ footer p{margin:6px 0 0;color:var(--mist)}
   .hero-inner{padding-top:250px}
   .scrim{background:linear-gradient(180deg,rgba(10,21,56,0) 18%,rgba(10,21,56,.7) 34%,rgba(10,21,56,.85) 70%,var(--night) 100%)}
   .practical{grid-template-columns:1fr}
+  .practical > .card:first-child{position:static}
   .starfield{aspect-ratio:4/3.4}
   .timeline::before{left:61px}
   .step summary{grid-template-columns:48px 16px 1fr auto;gap:0 12px;padding:16px 14px}
@@ -323,15 +328,22 @@ footer p{margin:6px 0 0;color:var(--mist)}
         </dl>
       </div>
       <div class="card">
-        <h3>Nella borsa</h3>
+        <h3>Materiale da portare</h3>
+        <p class="bag-intro">Spunta ogni cosa mentre prepari la borsa: la lista resta salvata su questo dispositivo.</p>
         <ul class="bag" id="bag">
-          <li><label><input type="checkbox" id="bag-1"><span>Abiti comodi<small>a volte si lavora seduti a terra</small></span></label></li>
-          <li><label><input type="checkbox" id="bag-2"><span>Una torcia<small>anche quella del telefono va benissimo</small></span></label></li>
-          <li><label><input type="checkbox" id="bag-3"><span>Smartphone o tablet carico<small>per le attività digitali e per le foto</small></span></label></li>
-          <li><label><input type="checkbox" id="bag-4"><span>Un albo illustrato che ami<small>facoltativo, per scambiarci letture</small></span></label></li>
-          <li><label><input type="checkbox" id="bag-5"><span>Quaderno e penna<small>per gli appunti e le idee</small></span></label></li>
+          <li><label><input type="checkbox" id="mat-1"><span>Pennarello indelebile nero e giallo<span class="sw"><i style="background:#111"></i><i style="background:#f4cd4f"></i></span></span></label></li>
+          <li><label><input type="checkbox" id="mat-2"><span>Torcia</span></label></li>
+          <li><label><input type="checkbox" id="mat-3"><span>Salviette per le mani</span></label></li>
+          <li><label><input type="checkbox" id="mat-4"><span>Scatola di pennarelli a punta grossa</span></label></li>
+          <li><label><input type="checkbox" id="mat-5"><span>Cucitrice</span></label></li>
+          <li><label><input type="checkbox" id="mat-6"><span>Puntine</span></label></li>
+          <li><label><input type="checkbox" id="mat-7"><span>Colla stick</span></label></li>
+          <li><label><input type="checkbox" id="mat-8"><span>Forbicine</span></label></li>
+          <li><label><input type="checkbox" id="mat-9"><span>Carta velina verde, gialla, blu e rossa<span class="sw"><i style="background:#2e9e4f"></i><i style="background:#f4cd4f"></i><i style="background:#2f58ad"></i><i style="background:#d8402f"></i></span></span></label></li>
+          <li><label><input type="checkbox" id="mat-10"><span>Carta da forno</span></label></li>
+          <li><label><input type="checkbox" id="mat-11"><span>Scatola trasparente rettangolare<small>misure 35 × 24 × 10 cm</small></span></label></li>
         </ul>
-        <p class="bag-count" id="bag-count">0 su 5 pronti</p>
+        <p class="bag-count" id="bag-count">0 su 11 pronti</p>
       </div>
     </div>
   </section>
@@ -572,11 +584,11 @@ footer p{margin:6px 0 0;color:var(--mist)}
   /* ---------------- checklist ---------------- */
   const boxes = [...document.querySelectorAll('#bag input')];
   let saved = {};
-  try{ saved = JSON.parse(localStorage.getItem('atelier-borsa')||'{}'); }catch(e){}
-  function countBag(){ $('bag-count').textContent = boxes.filter(b => b.checked).length + ' su ' + boxes.length + ' pronti' + (boxes.every(b=>b.checked) ? ': borsa pronta per l\'atelier!' : ''); }
+  try{ saved = JSON.parse(localStorage.getItem('atelier-materiale')||'{}'); }catch(e){}
+  function countBag(){ $('bag-count').textContent = boxes.filter(b => b.checked).length + ' su ' + boxes.length + ' pronti' + (boxes.every(b=>b.checked) ? ': tutto pronto per l\'atelier!' : ''); }
   boxes.forEach(b => {
     if(saved[b.id]) b.checked = true;
-    b.addEventListener('change', () => { saved[b.id] = b.checked; try{ localStorage.setItem('atelier-borsa', JSON.stringify(saved)); }catch(e){} countBag(); });
+    b.addEventListener('change', () => { saved[b.id] = b.checked; try{ localStorage.setItem('atelier-materiale', JSON.stringify(saved)); }catch(e){} countBag(); });
   });
   countBag();
 })();
