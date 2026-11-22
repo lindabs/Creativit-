@@ -176,30 +176,23 @@ h1, h2, h3 { text-wrap: balance; font-weight: 400; margin: 0; }
 .pad-tools small { color: var(--muted); font-style: italic; font-size: 15px; }
 .err { margin: 0; color: var(--alert); font-style: italic; min-height: 1.4em; text-align: center; }
 
-.pact-doc {
-  position: relative; background: var(--ivory); color: var(--ink); padding: clamp(24px, 6vw, 44px); padding-bottom: 56px;
-  box-shadow: 0 30px 60px rgba(0,0,0,.5); display: grid; gap: 14px; animation: rise .7s ease both;
-}
-.pact-doc .rep { margin: 0; font-family: var(--f-label); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--wine); }
-.pact-doc h3 { font-family: var(--f-display); font-size: clamp(28px, 6vw, 38px); line-height: 1.05; }
-.pact-doc p { margin: 0; font-size: 19px; }
-.pact-doc .msg { font-style: italic; border-left: 2px solid var(--wine); padding-left: 14px; }
-.doc-sign { display: grid; gap: 2px; width: min(260px, 60%); margin-top: 8px; }
-.doc-sign img { display: block; width: 100%; height: auto; border-bottom: 1px solid rgba(29,24,48,.4); }
-.doc-sign span { font-family: var(--f-label); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: rgba(29,24,48,.6); }
-.seal { position: absolute; right: clamp(14px, 5vw, 36px); bottom: -26px; width: 108px; transform: rotate(-12deg); filter: drop-shadow(0 6px 10px rgba(0,0,0,.4)); }
-.seal.stamp { animation: stamp .55s cubic-bezier(.3,1.4,.5,1) both; }
-.seal svg { width: 100%; height: auto; display: block; }
-.pact-actions { display: grid; gap: 14px; justify-items: center; margin-top: 52px; text-align: center; }
+.pact-actions { display: grid; gap: 14px; justify-items: center; text-align: center; }
+.last-step { display: grid; gap: 14px; justify-items: center; width: 100%; margin-top: 20px; padding: 28px clamp(18px, 5vw, 36px); border: 1px solid var(--gold); background: rgba(216,180,106,.07); }
+.last-step .eyebrow { color: var(--gold-hi); }
+.last-text { margin: 0; font-size: 20px; color: var(--ivory); max-width: 34ch; }
+.last-text strong { color: var(--gold-hi); font-weight: 500; }
+.cta.big { font-size: 15px; padding: 20px 26px; width: min(100%, 420px); animation: glow 2.2s ease-in-out infinite; }
+.small-links { margin-top: 4px; gap: 4px 18px; }
+@keyframes glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(216,180,106,0); } 50% { box-shadow: 0 0 28px 4px rgba(216,180,106,.45); } }
 .pact-actions .row { margin-top: 0; }
 .status { margin: 0; color: var(--gold-hi); font-style: italic; min-height: 1.4em; }
 #copy-fallback { width: 100%; min-height: 140px; background: var(--night-2); color: var(--ivory); border: 1px solid var(--line); font-family: var(--f-body); font-size: 16px; padding: 10px; }
 .note { margin: 0; color: var(--muted); font-style: italic; font-size: 15px; text-align: center; max-width: 52ch; margin-inline: auto; }
 
-.keep { display: grid; gap: 12px; justify-items: center; margin-top: 36px; padding-top: 36px; border-top: 1px solid var(--line); width: 100%; }
+.keep { display: grid; gap: 12px; justify-items: center; width: 100%; animation: rise .7s ease both; }
 .keep h3 { font-family: var(--f-display); font-size: clamp(28px, 6vw, 38px); line-height: 1.05; }
 .keep p { margin: 0; color: var(--ivory-dim); font-style: italic; max-width: 40ch; }
-#share-img { width: min(300px, 78vw); height: auto; display: block; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0,0,0,.6), 0 0 60px rgba(216,180,106,.15); -webkit-touch-callout: default; }
+#share-img { width: min(250px, 62vw); height: auto; display: block; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0,0,0,.6), 0 0 60px rgba(216,180,106,.15); -webkit-touch-callout: default; }
 .keep .hint-save { font-family: var(--f-label); font-style: normal; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-hi); }
 
 footer { text-align: center; display: grid; gap: 6px; justify-items: center; padding-bottom: 24px; }
@@ -401,34 +394,30 @@ footer p { margin: 0; font-family: var(--f-label); font-size: 11px; letter-spaci
         <div class="row" style="margin-top:0"><button type="submit" class="cta solid">Sigilla il patto</button></div>
       </form>
 
-      <div class="pact-doc" id="pact-doc" hidden>
-        <p class="rep" id="doc-rep"></p>
-        <h3>Patto con l'Universo</h3>
-        <p id="doc-text"></p>
-        <p class="msg" id="doc-msg" hidden></p>
-        <div class="doc-sign"><img id="doc-sig" alt="Firma della parte"><span>Firma della parte</span></div>
-        <div class="seal" id="seal"></div>
-      </div>
       <div class="pact-actions" id="pact-actions" hidden>
-        <div class="row">
-          <a class="cta solid" id="send-wa" target="_blank" rel="noopener" hidden>Invia il patto a LBS su WhatsApp</a>
-          <button type="button" class="cta" id="copy-pact">Copia il testo del patto</button>
-        </div>
-        <p class="status" id="copy-status" role="status"></p>
-        <textarea id="copy-fallback" readonly hidden aria-label="Testo del patto da copiare"></textarea>
-        <p class="note" id="send-note"></p>
-
         <div class="keep" id="keep">
-          <p class="eyebrow">Da conservare</p>
+          <p class="eyebrow">Patto sigillato</p>
           <h3>La tua sentenza</h3>
           <p>Dentro ci sono orari e indirizzi: salvala nelle foto e non te li scorderai.</p>
-          <img id="share-img" alt="La tua sentenza: carta della Giustizia, Dottoressa LBS, il programma del giorno e la tua firma">
+          <img id="share-img" alt="La tua sentenza: carta della Giustizia, Dottoressa LBS, il programma del giorno e la tua firma" hidden>
           <p class="hint-save" id="hint-save">Tieni premuto sull'immagine per salvarla</p>
-          <button type="button" class="cta solid" id="dl-img" hidden>Scarica l'immagine</button>
+          <button type="button" class="cta" id="dl-img" hidden>Scarica l'immagine</button>
           <p class="status" id="dl-status" role="status"></p>
         </div>
 
-        <button type="button" class="linkish" id="edit-pact">Modifica il patto</button>
+        <div class="last-step">
+          <p class="eyebrow">Ultimo passo</p>
+          <p class="last-text" id="send-note"></p>
+          <a class="cta solid big" id="send-wa" target="_blank" rel="noopener" hidden>Invia il patto a LBS su WhatsApp</a>
+          <button type="button" class="cta solid big" id="copy-pact">Copia il testo del patto</button>
+          <p class="status" id="copy-status" role="status"></p>
+          <textarea id="copy-fallback" readonly hidden aria-label="Testo del patto da copiare"></textarea>
+        </div>
+
+        <div class="row small-links">
+          <button type="button" class="linkish" id="copy-alt" hidden>Non usi WhatsApp? Copia il testo</button>
+          <button type="button" class="linkish" id="edit-pact">Modifica il patto</button>
+        </div>
       </div>
     </section>
 
@@ -594,7 +583,6 @@ for (let i = 0; i < 3; i++) {
   deck.append(b);
 }
 $("#mini-card").innerHTML = justiceSVG(true);
-$("#seal").innerHTML = sealSVG();
 
 let picked = false;
 function pick(card) {
@@ -798,16 +786,9 @@ window.addEventListener("resize", () => { if (!inked) { padW = 0; sizePad(); } }
 /* ---------- Patto ---------- */
 const radioVal = (name) => { const r = document.querySelector(`input[name="${name}"]:checked`); return r ? r.value : ""; };
 document.querySelectorAll('input[name="proc"], input[name="festa"]').forEach((r) => r.addEventListener("change", () => {
-  $("#warn").hidden = !(radioVal("proc") === "no" && radioVal("festa") === "no");
+  $("#warn").hidden = !(radioVal("proc") === "no" || radioVal("festa") === "no");
 }));
 
-function pactText(p) {
-  const n = p.name;
-  if (p.proc === "si" && p.festa === "si") return `${n} dichiara solennemente che sarà presente alla proclamazione e alla festa della Dottoressa LBS, e accetta ogni articolo del Codice dell'Universo.`;
-  if (p.proc === "si") return `${n} dichiara che sarà presente alla proclamazione della Dottoressa LBS, ma non potrà partecipare alla festa.`;
-  if (p.festa === "si") return `${n} dichiara che non potrà assistere alla proclamazione, ma sarà presente alla festa della Dottoressa LBS, e accetta ogni articolo del Codice dell'Universo.`;
-  return `${n} dichiara, con sommo dolore, di non poter essere presente. Il malocchio resta sospeso, in attesa di un brindisi riparatore.`;
-}
 function shortStatus(p) {
   if (p.proc === "si" && p.festa === "si") return "Presente alla proclamazione e alla festa";
   if (p.proc === "si") return "Presente alla proclamazione";
@@ -828,30 +809,26 @@ let currentPact = null, currentBlob = null, downloads = null;
 function renderPact(p, fresh) {
   currentPact = p;
   $("#pact-form").hidden = true;
-  $("#doc-rep").textContent = "Repertorio n. " + p.rep;
-  $("#doc-text").textContent = pactText(p);
-  $("#doc-msg").hidden = !p.msg;
-  $("#doc-msg").textContent = p.msg ? "«" + p.msg + "»" : "";
-  $("#doc-sig").src = p.sig;
-  $("#pact-doc").hidden = false;
   $("#pact-actions").hidden = false;
-  const seal = $("#seal");
-  seal.classList.remove("stamp");
-  if (fresh) { seal.style.opacity = "0"; setTimeout(() => { seal.style.opacity = ""; seal.classList.add("stamp"); }, 500); }
   const wa = $("#send-wa");
   if (CONFIG.whatsapp) {
     wa.href = "https://wa.me/" + CONFIG.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(messageText(p));
     wa.hidden = false;
-    $("#send-note").textContent = "Il patto arriva a LBS solo quando lo invii su WhatsApp.";
+    $("#copy-pact").hidden = true;
+    $("#copy-alt").hidden = false;
+    $("#send-note").innerHTML = "Premi il pulsante e poi <strong>Invia</strong> su WhatsApp: solo così LBS riceve la tua conferma.";
   } else {
     wa.hidden = true;
-    $("#send-note").textContent = "Il patto arriva a LBS solo quando le mandi il testo: copialo e incollalo nella vostra chat.";
+    $("#copy-pact").hidden = false;
+    $("#copy-alt").hidden = true;
+    $("#send-note").innerHTML = "Copia il testo del patto e <strong>incollalo nella chat con LBS</strong>: solo così riceve la tua conferma.";
   }
   $("#copy-status").textContent = "";
   $("#dl-status").textContent = "";
   $("#copy-fallback").hidden = true;
+  $("#share-img").hidden = true;
   buildKeepsake(p);
-  if (fresh) $("#pact-doc").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+  if (fresh) $("#pact-actions").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
 }
 
 $("#pact-form").addEventListener("submit", (e) => {
@@ -873,7 +850,7 @@ $("#pact-form").addEventListener("submit", (e) => {
   renderPact(p, true);
 });
 
-$("#copy-pact").addEventListener("click", () => {
+const doCopy = () => {
   if (!currentPact) return;
   const txt = messageText(currentPact);
   const fallback = () => {
@@ -884,10 +861,11 @@ $("#copy-pact").addEventListener("click", () => {
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(txt).then(() => { $("#copy-status").textContent = "Copiato. Ora incollalo nella chat con LBS."; }, fallback);
   } else fallback();
-});
+};
+$("#copy-pact").addEventListener("click", doCopy);
+$("#copy-alt").addEventListener("click", doCopy);
 $("#edit-pact").addEventListener("click", () => {
   const p = currentPact;
-  $("#pact-doc").hidden = true;
   $("#pact-actions").hidden = true;
   $("#pact-form").hidden = false;
   if (p) {
@@ -895,7 +873,7 @@ $("#edit-pact").addEventListener("click", () => {
     $("#p-msg").value = p.msg || "";
     $("#proc-" + p.proc).checked = true;
     $("#festa-" + p.festa).checked = true;
-    $("#warn").hidden = !(p.proc === "no" && p.festa === "no");
+    $("#warn").hidden = !(p.proc === "no" || p.festa === "no");
   }
   padW = 0; sizePad();
   $("#pact-form").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
@@ -1015,6 +993,7 @@ async function buildKeepsake(p) {
     spaced(c, "SOTTO LO SGUARDO DELL'OCCHIO · ANNO " + toRoman(year), 540, 1862, 6);
 
     $("#share-img").src = cv.toDataURL("image/png");
+    $("#share-img").hidden = false;
     cv.toBlob((b) => { if (job === keepJob) { currentBlob = b; showDownload(); } }, "image/png");
   } catch (e) {
     $("#keep").hidden = true;
