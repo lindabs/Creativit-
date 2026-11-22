@@ -121,6 +121,7 @@ h1, h2, h3 { text-wrap: balance; font-weight: 400; margin: 0; }
 .program h3 { font-family: var(--f-label); font-size: 14px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
 .program p { margin: 0; }
 .program b { font-weight: 500; color: var(--ivory); }
+.program .aside { color: var(--muted); font-style: italic; font-size: 17px; }
 .text-link { display: inline-block; margin-top: 6px; color: var(--ice); font-style: italic; text-underline-offset: 4px; }
 .text-link:hover { color: var(--gold-hi); }
 
@@ -289,7 +290,9 @@ footer p { margin: 0; font-family: var(--f-label); font-size: 11px; letter-spaci
           <p class="time" data-k="procOre"></p>
           <div>
             <h3>Proclamazione</h3>
-            <p>Il momento solenne in cui LBS diventa Dottoressa.<span id="proc-luogo"></span></p>
+            <p><b data-k="procLuogo"></b>, <span data-k="procIndirizzo"></span></p>
+            <p class="aside">Il momento solenne in cui LBS diventa Dottoressa.</p>
+            <a class="text-link" id="maps-proc" target="_blank" rel="noopener">Apri in Google Maps</a>
           </div>
         </li>
         <li>
@@ -365,7 +368,7 @@ footer p { margin: 0; font-family: var(--f-label); font-size: 11px; letter-spaci
           <input type="text" id="p-name" autocomplete="name" placeholder="Come ti chiama l'Universo">
         </div>
         <div class="field">
-          <span class="lbl" id="proc-lbl">Proclamazione<small><span data-k="giornoCap"></span>, ore <span data-k="procOre"></span></small></span>
+          <span class="lbl" id="proc-lbl">Proclamazione<small><span data-k="giornoCap"></span>, ore <span data-k="procOre"></span>, <span data-k="procLuogo"></span></small></span>
           <div class="choices" role="radiogroup" aria-labelledby="proc-lbl">
             <label class="opt"><input type="radio" name="proc" id="proc-si" value="si"><span><b>Ci sarò</b></span></label>
             <label class="opt"><input type="radio" name="proc" id="proc-no" value="no"><span><b>Non ci sarò</b></span></label>
@@ -441,8 +444,8 @@ footer p { margin: 0; font-family: var(--f-label); font-size: 11px; letter-spaci
    CONFIGURAZIONE — modifica solo questa parte
    ========================================================= */
 const CONFIG = {
-  proclamazione: { inizio: "2026-12-04T10:00:00", fine: "2026-12-04T12:00:00", luogo: "" },
-  festa: { inizio: "2026-12-04T19:00:00", fine: "2026-12-04T23:30:00", luogo: "Agli Amici", indirizzo: "Via Belzoni 22, Padova" },
+  proclamazione: { inizio: "2026-12-04T10:00:00", fine: "2026-12-04T12:00:00", luogo: "Palazzo Bo", indirizzo: "Via 8 Febbraio, Padova", mappa: "Palazzo Bo, Padova" },
+  festa: { inizio: "2026-12-04T19:00:00", fine: "2026-12-04T23:30:00", luogo: "Agli Amici", indirizzo: "Via Belzoni 22, Padova", mappa: "Agli Amici, Via Belzoni 22, Padova" },
   rsvpEntro: "2026-11-30",
   whatsapp: ""   // numero con prefisso, es. "393331234567"
 };
@@ -468,13 +471,14 @@ const T = {
   giornoBreve: P0.toLocaleDateString("it-IT", { day: "numeric", month: "long" }),
   procOre: hm(P0) + "–" + hm(P1),
   procOreBreve: P0.getHours() + "–" + P1.getHours(),
+  procLuogo: CONFIG.proclamazione.luogo,
+  procIndirizzo: CONFIG.proclamazione.indirizzo,
   festaOra: hm(F0),
   festaLuogo: CONFIG.festa.luogo,
   festaIndirizzo: CONFIG.festa.indirizzo,
   rsvp: new Date(CONFIG.rsvpEntro + "T23:59:59").toLocaleDateString("it-IT", { day: "numeric", month: "long" })
 };
 document.querySelectorAll("[data-k]").forEach((el) => { el.textContent = T[el.dataset.k] || ""; });
-if (CONFIG.proclamazione.luogo) $("#proc-luogo").textContent = " " + CONFIG.proclamazione.luogo + ".";
 
 function toRoman(n) {
   const m = [[1000,"M"],[900,"CM"],[500,"D"],[400,"CD"],[100,"C"],[90,"XC"],[50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]];
@@ -742,8 +746,9 @@ function tick() {
 }
 tick(); setInterval(tick, 1000);
 
-const mapsUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.festa.luogo + ", " + CONFIG.festa.indirizzo);
-$("#maps").href = mapsUrl;
+const mapsUrl = (q) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+$("#maps").href = mapsUrl(CONFIG.festa.mappa);
+$("#maps-proc").href = mapsUrl(CONFIG.proclamazione.mappa);
 function gcal(title, a, b, details, loc) {
   const f = (d) => d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + "T" + pad2(d.getHours()) + pad2(d.getMinutes()) + "00";
   return "https://calendar.google.com/calendar/render?action=TEMPLATE"
@@ -752,7 +757,7 @@ function gcal(title, a, b, details, loc) {
     + "&details=" + encodeURIComponent(details)
     + (loc ? "&location=" + encodeURIComponent(loc) : "");
 }
-$("#gcal-proc").href = gcal("Proclamazione della Dottoressa LBS", P0, P1, "Laurea in Giurisprudenza della Dottoressa LBS.", CONFIG.proclamazione.luogo);
+$("#gcal-proc").href = gcal("Proclamazione della Dottoressa LBS", P0, P1, "Laurea in Giurisprudenza della Dottoressa LBS.", CONFIG.proclamazione.luogo + ", " + CONFIG.proclamazione.indirizzo);
 $("#gcal-festa").href = gcal("Festa di laurea della Dottoressa LBS", F0, F1, "Festa ufficiale di laurea. Dress code: non essere più belli della Dottoressa.", CONFIG.festa.luogo + ", " + CONFIG.festa.indirizzo);
 
 /* ---------- Firma ---------- */
@@ -813,7 +818,7 @@ function messageText(p) {
   const yn = (v) => (v === "si" ? "ci sarò ✅" : "non ci sarò ❌");
   return `⚖️ PATTO CON L'UNIVERSO n. ${p.rep}\n`
     + `Nome: ${p.name}\n`
-    + `🎓 Proclamazione (ore ${T.procOre}): ${yn(p.proc)}\n`
+    + `🎓 Proclamazione (ore ${T.procOre}, ${T.procLuogo}): ${yn(p.proc)}\n`
     + `🥂 Festa (ore ${T.festaOra}, ${T.festaLuogo}): ${yn(p.festa)}`
     + (p.msg ? `\n💬 ${p.msg}` : "")
     + `\n\nFirmato e sigillato.`;
@@ -969,8 +974,8 @@ async function buildKeepsake(p) {
     spaced(c, "PROCLAMAZIONE", 540, 1252, 6);
     c.textAlign = "center"; c.fillStyle = "#f6efe3"; c.font = '400 44px "EB Garamond", Garamond, Georgia, serif';
     c.fillText(`${T.giornoCap} · ore ${T.procOre}`, 540, 1306);
-    if (CONFIG.proclamazione.luogo) { c.fillStyle = "#cfc8dd"; c.font = 'italic 400 36px "EB Garamond", Garamond, Georgia, serif'; c.fillText(CONFIG.proclamazione.luogo, 540, 1350); }
-    const fy = CONFIG.proclamazione.luogo ? 1420 : 1395;
+    if (CONFIG.proclamazione.luogo) { c.fillStyle = "#cfc8dd"; c.font = 'italic 400 38px "EB Garamond", Garamond, Georgia, serif'; c.fillText(CONFIG.proclamazione.luogo + " · " + CONFIG.proclamazione.indirizzo, 540, 1354); }
+    const fy = CONFIG.proclamazione.luogo ? 1416 : 1395;
     c.fillStyle = "#d8b46a"; c.font = '600 23px Cinzel, Georgia, serif';
     spaced(c, "FESTA UFFICIALE", 540, fy, 6);
     c.textAlign = "center"; c.fillStyle = "#f6efe3"; c.font = '400 44px "EB Garamond", Garamond, Georgia, serif';
