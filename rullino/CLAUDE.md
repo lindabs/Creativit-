@@ -20,6 +20,7 @@ Web app tipo "macchina fotografica usa e getta" per la **festa di laurea di Lind
 - **Download:** "Scarica tutte" crea uno zip (JSZip); per la regia include `dediche.txt`. La foto singola si salva con la Web Share API (su iPhone) o con un download.
 - **Tutto gratis:** hosting su **GitHub Pages**, storage su **Supabase free**. Il deploy lo fa **Giulio** (il fidanzato di Linda, studia cybersecurity).
 - **Niente diplomi** "Fotografo Ufficiale" in Canva (scartati).
+- **Estetica:** coerente con l'invito "La Sentenza di LBS" (branch `claude/serene-wozniak-qar09f`, cartella `invito-laurea/`): font Bodoni Moda, Cinzel ed EB Garamond, oro `#d8b46a`, avorio `#f6efe3`, bordeaux `#7a1730`. Sobria, niente tarocchi o stelle. Due temi da `TEMA` in `config.js`: **"carta"** (chiaro: avorio e bordeaux) e **"sentenza"** (scuro: bordeaux profondo e oro). Per provarli: `?tema=carta` o `?tema=sentenza` nell'URL. Confronto in `proposte/`. **Scelta finale: da decidere.**
 
 ## Architettura
 
@@ -28,7 +29,7 @@ Sito statico in HTML, CSS e JS vanilla, senza build. Moduli ES. `@supabase/supab
 | File | Ruolo |
 |---|---|
 | `index.html` | schermate: loading, error, welcome, camera, preview, uploading, done, gallery. Overlay: countdown, camera oscura, annuncio, lightbox, slides, fogli (candidata, dedica, dediche), barra del podio in preparazione, pannello di regia |
-| `style.css` | palette bordeaux `#7a1f2b`, crema, oro; font Playfair Display, Inter e Share Tech Mono (data stampata); mobile first, max 480px |
+| `style.css` | due temi a variabili CSS (`:root` = carta, `[data-tema="sentenza"]`); font dell'invito più Share Tech Mono (data stampata); mobile first, max 480px. Gli overlay (countdown, camera oscura, annuncio, lightbox) sono scuri in entrambi i temi |
 | `app.js` | tutta la logica. Ogni scatto viene caricato a 2048 px (q 0,86) più una miniatura da 640 px (`…-t.jpg`). Una mini-anteprima da 220 px resta nel localStorage per scegliere la candidata. L'id della foto è generato dal client (serve per `candida`, perché prima dello sviluppo gli ospiti non possono rileggere le righe). Polling di `stato()` ogni 10 s più tick locale ogni 250 ms per il countdown |
 | `config.js` | **unico file da configurare**: Supabase, titolo, scatti, `COUNTDOWN_SECONDI`, ora di riserva `SVILUPPO`, `MISSIONI`, `MISSIONI_ORO`, `ORO_OGNI`, `MISSIONI_PERSONALI` |
 | `supabase.sql` | tabelle `photos` (con `thumb`, `golden`, `candidata`), `settings` (`revealed_at`, `podio`), `secret`, `dediche`. Funzioni security definer: `reveal_at()`, `reveal_time()`, `is_revealed()`, `stato()`, `sviluppa(codice, stato, secondi)`, `candida(dispositivo, foto)`, `imposta_podio(codice, scelta)`, `scrivi_dedica(dispositivo, nome, messaggio)`, `leggi_dediche(codice)`. Policy RLS: insert solo prima dello sviluppo (con `candidata = false`), select solo dopo. Bucket privato `rullino`, letto con signed URL dopo lo sviluppo. Lo script si può rieseguire |
@@ -53,7 +54,7 @@ Sito statico in HTML, CSS e JS vanilla, senza build. Moduli ES. `@supabase/supab
 
 ## Informazioni ancora da avere
 
-- **Data esatta della festa:** serve per l'ora di riserva, in `config.js` e in `supabase.sql`.
+- **Data esatta della festa:** dall'invito risulta venerdì 4 dicembre (festa alle 19:00, Agli Amici, via Belzoni 22). Da confermare, poi impostare l'ora di riserva al 5/12 00:00 in `config.js` e in `supabase.sql`.
 - **Codice di regia** scelto da Linda e Giulio.
 - **Nomi e testi delle missioni personali.**
 

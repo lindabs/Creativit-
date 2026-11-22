@@ -11,6 +11,9 @@ export const CONFIG = {
   TITOLO: "Il rullino di Linda",
   SOTTOTITOLO: "Festa di laurea",
 
+  // Aspetto: "carta" (avorio e bordeaux, chiaro) oppure "sentenza" (bordeaux profondo e oro, come l'invito)
+  TEMA: "carta",
+
   // Scatti a testa, validi per tutta la giornata (17 ospiti × 20 ≈ 340 foto)
   SCATTI_PER_OSPITE: 20,
 

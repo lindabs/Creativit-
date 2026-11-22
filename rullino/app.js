@@ -37,7 +37,12 @@ let announcing = false;
 
 const regia = (() => {
   const q = new URLSearchParams(location.search).get("regia");
-  if (q) { store.set("regia", q); history.replaceState(null, "", location.pathname); }
+  if (q) {
+    store.set("regia", q);
+    const rest = new URLSearchParams(location.search);
+    rest.delete("regia");
+    history.replaceState(null, "", location.pathname + (rest.toString() ? "?" + rest : ""));
+  }
   return store.get("regia");
 })();
 
@@ -719,7 +724,7 @@ async function publishPodio() {
 function confetti(n) {
   const box = $("confetti");
   box.innerHTML = "";
-  const colors = ["#b8924a", "#e8c77a", "#7a1f2b", "#f8f1e7", "#d9a441", "#fff"];
+  const colors = ["#d8b46a", "#f1dfae", "#7a1730", "#f6efe3", "#c29c52", "#fff"];
   for (let i = 0; i < n; i++) {
     const c = document.createElement("i");
     c.style.left = Math.random() * 100 + "%";
@@ -966,20 +971,20 @@ async function contactSheet() {
     const ctx = canvas.getContext("2d");
     ctx.scale(scale, scale);
     try {
-      await Promise.all([document.fonts.load("700 90px 'Playfair Display'"), document.fonts.load("italic 500 40px 'Playfair Display'"), document.fonts.load("20px 'Share Tech Mono'")]);
+      await Promise.all([document.fonts.load("500 90px 'Bodoni Moda'"), document.fonts.load("italic 400 40px 'Bodoni Moda'"), document.fonts.load("20px 'Cinzel'"), document.fonts.load("20px 'Share Tech Mono'")]);
     } catch {}
 
     // carta
     ctx.fillStyle = "#f4ede1";
     ctx.fillRect(0, 0, W, H);
     ctx.textAlign = "center";
-    ctx.fillStyle = "#7a1f2b";
-    ctx.font = "700 92px 'Playfair Display', serif";
+    ctx.fillStyle = "#7a1730";
+    ctx.font = "500 92px 'Bodoni Moda', serif";
     ctx.fillText(CONFIG.TITOLO, W / 2, 150);
     const guests = new Set(items.map((r) => r.device_id)).size;
     const day = new Date(items[0].ts).toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" });
-    ctx.fillStyle = "#b8924a";
-    ctx.font = "italic 500 40px 'Playfair Display', serif";
+    ctx.fillStyle = "#8a6a2c";
+    ctx.font = "italic 400 40px 'Bodoni Moda', serif";
     ctx.fillText(`${CONFIG.SOTTOTITOLO} · ${day} · ${n} scatti di ${guests} fotografi`, W / 2, 220);
 
     const frames = [];
@@ -1012,8 +1017,8 @@ async function contactSheet() {
       }
     }
     ctx.textAlign = "center";
-    ctx.fillStyle = "#7d6b68";
-    ctx.font = "italic 500 34px 'Playfair Display', serif";
+    ctx.fillStyle = "#7a6265";
+    ctx.font = "italic 400 34px 'Bodoni Moda', serif";
     ctx.fillText("Grazie a tutti per questi scatti 🌿", W / 2, H - 70);
 
     let done = 0;
@@ -1087,7 +1092,16 @@ async function poll() {
   }
 }
 
+function applyTheme() {
+  // ?tema=carta|sentenza nell'URL serve solo per provarli; altrimenti vale config.js
+  const q = new URLSearchParams(location.search).get("tema");
+  const tema = ["carta", "sentenza"].includes(q) ? q : CONFIG.TEMA === "sentenza" ? "sentenza" : "carta";
+  document.documentElement.dataset.tema = tema;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", tema === "sentenza" ? "#2a0911" : "#f6efe3");
+}
+
 async function init() {
+  applyTheme();
   document.title = CONFIG.TITOLO;
   $$("[data-titolo]").forEach((e) => (e.textContent = CONFIG.TITOLO));
   $$("[data-sottotitolo]").forEach((e) => (e.textContent = CONFIG.SOTTOTITOLO));
