@@ -10,7 +10,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📸</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -39,9 +39,9 @@
       <div class="card">
         <ul class="rules">
           <li><span>🎞️</span> Hai <b data-scatti></b> scatti per tutta la giornata</li>
-          <li><span>🎯</span> Ogni scatto ha una missione</li>
+          <li><span>🎯</span> Ogni scatto ha una missione (e qualcuna è d'oro ✨)</li>
+          <li><span>⭐</span> Candida la tua foto migliore: le 3 più belle vincono un premio!</li>
           <li><span>🎬</span> Le foto si sviluppano tutte insieme a fine festa</li>
-          <li><span>🏆</span> Le 3 foto più belle vincono un premio!</li>
         </ul>
         <form id="name-form" autocomplete="off">
           <label for="name-input">Come ti chiami?</label>
@@ -59,8 +59,8 @@
       </header>
       <div class="film" id="film"></div>
 
-      <div class="mission card">
-        <p class="mission-label">La tua missione</p>
+      <div class="mission card" id="mission-card">
+        <p class="mission-label" id="mission-label">La tua missione</p>
         <p class="mission-text" id="mission-text"></p>
         <button class="link" id="change-mission" type="button">↻ Cambia missione</button>
       </div>
@@ -69,9 +69,12 @@
         <button class="shutter" id="shutter" type="button" aria-label="Scatta">
           <span></span>
         </button>
-        <p class="hint">Luce davanti a lei, telefono fermo ✨<br>🏆 Le 3 foto più belle vincono un premio</p>
+        <p class="hint">Come una vera usa e getta: flash acceso ⚡<br>e telefono ben fermo</p>
       </div>
-      <p class="countdown" id="countdown-cam"></p>
+      <div class="extras">
+        <button class="chip-btn" type="button" data-open-candidata>⭐ <span data-candidata-label>La tua candidata</span></button>
+        <button class="chip-btn" type="button" data-open-dedica>💌 <span data-dedica-label>Dedica a Linda</span></button>
+      </div>
       <input type="file" id="file" accept="image/*" capture="environment" hidden>
     </section>
 
@@ -81,6 +84,14 @@
         <img id="preview-img" alt="Anteprima">
       </div>
       <p class="preview-mission" id="preview-mission"></p>
+      <label class="star-toggle" for="cand-toggle">
+        <input type="checkbox" id="cand-toggle">
+        <span class="star">⭐</span>
+        <span>
+          <b>È la mia foto migliore</b><br>
+          <small id="cand-note">Candidala al premio (puoi candidarne una sola)</small>
+        </span>
+      </label>
       <div class="row">
         <button class="btn ghost" id="retake" type="button">Rifai</button>
         <button class="btn primary" id="keep" type="button">Metti nel rullino</button>
@@ -103,7 +114,10 @@
         <h2>Rullino finito!</h2>
         <p>Grazie <b data-nome></b>, le tue foto sono al sicuro.</p>
         <p>Tieni aperta questa pagina: a fine festa Linda svilupperà il rullino e qui compariranno tutte le foto.</p>
-        <p class="countdown" id="countdown-done"></p>
+        <div class="extras">
+          <button class="chip-btn" type="button" data-open-candidata>⭐ <span data-candidata-label>La tua candidata</span></button>
+          <button class="chip-btn" type="button" data-open-dedica>💌 <span data-dedica-label>Dedica a Linda</span></button>
+        </div>
       </div>
     </section>
 
@@ -114,24 +128,74 @@
         <p class="subtitle">Il rullino è sviluppato ✨</p>
         <p class="stats" id="stats"></p>
         <div class="row">
-          <button class="btn ghost small" id="slideshow" type="button">▶ Proiezione</button>
+          <button class="btn ghost small" id="slideshow" type="button">▶ Rivivi la serata</button>
           <button class="btn primary small" id="download-all" type="button">Scarica tutte</button>
         </div>
+        <label class="switch">
+          <input type="checkbox" id="fx-toggle" checked>
+          <span class="track"></span>
+          🎞️ Effetto pellicola <small>(le foto scaricate restano originali)</small>
+        </label>
       </div>
+
       <div class="podium" id="podium" hidden>
         <h2>🏆 Il podio</h2>
         <div class="podium-row" id="podium-row"></div>
       </div>
-      <p class="hint" id="regia-hint" hidden>🎬 Regia: tocca una foto per assegnarle un posto sul podio</p>
+
+      <div class="awards" id="awards" hidden>
+        <h3>🏅 I premi della serata</h3>
+        <div class="awards-row" id="awards-row"></div>
+      </div>
+
+      <div class="regia-tools" id="regia-tools" hidden>
+        <p class="hint">🎬 Regia: apri le candidate ⭐, tocca una foto e assegnale 🥇🥈🥉. Poi premi <b>Annuncia</b>.</p>
+        <div class="row">
+          <button class="btn ghost small" id="open-dediche" type="button">💌 Dediche</button>
+          <button class="btn ghost small" id="contact-sheet" type="button">🖨️ Provino a contatto</button>
+        </div>
+      </div>
+
+      <div class="chips" id="filters">
+        <button type="button" data-filter="all" class="on">Tutte <span></span></button>
+        <button type="button" data-filter="cand">⭐ Candidate <span></span></button>
+        <button type="button" data-filter="mine">Le mie <span></span></button>
+      </div>
       <div class="grid" id="grid"></div>
+      <p class="hint" id="grid-empty" hidden></p>
     </section>
 
   </main>
 
+  <!-- Banner del countdown (primi secondi) e countdown a tutto schermo (ultimi 10) -->
+  <div class="cd-banner" id="cd-banner" hidden>🎬 Lo sviluppo inizia tra <b id="cd-banner-n"></b>: ultimi scatti!</div>
+  <div class="cd-big" id="cd-big" hidden><span id="cd-big-n"></span><small>sviluppo in arrivo</small></div>
+
+  <!-- Camera oscura -->
+  <div class="darkroom" id="darkroom" hidden>
+    <div class="dr-light"></div>
+    <p class="dr-title">Sviluppo in corso…</p>
+    <p class="dr-sub">non accendete la luce 🔴</p>
+  </div>
+
+  <!-- Annuncio del podio -->
+  <div class="announce" id="announce" hidden>
+    <div class="confetti" id="confetti"></div>
+    <p class="an-place" id="an-place"></p>
+    <div class="an-photo ph" id="an-photo"><img id="an-img" alt=""><span class="stamp"></span></div>
+    <p class="an-who" id="an-who"></p>
+    <p class="an-mission" id="an-mission"></p>
+    <p class="an-tap">tocca per continuare</p>
+  </div>
+
   <!-- Lightbox -->
   <div class="lightbox" id="lightbox" hidden>
     <button class="close" id="lb-close" aria-label="Chiudi">×</button>
-    <img id="lb-img" alt="">
+    <div class="lb-stage">
+      <button class="lb-nav prev" id="lb-prev" aria-label="Precedente">‹</button>
+      <div class="ph lb-ph"><img id="lb-img" alt=""><span class="stamp" id="lb-stamp"></span></div>
+      <button class="lb-nav next" id="lb-next" aria-label="Successiva">›</button>
+    </div>
     <div class="lb-info">
       <p id="lb-caption"></p>
       <div class="medals" id="lb-medals" hidden>
@@ -143,10 +207,48 @@
     </div>
   </div>
 
-  <!-- Proiezione -->
+  <!-- Rivivi la serata -->
   <div class="slides" id="slides" hidden>
-    <img id="sl-img" alt="">
+    <div class="sl-intro" id="sl-intro"></div>
+    <div class="ph sl-ph" id="sl-ph"><img id="sl-img" alt=""><span class="stamp" id="sl-stamp"></span></div>
     <p id="sl-caption"></p>
+  </div>
+
+  <!-- Fogli a scomparsa: candidata, dedica, dediche ricevute -->
+  <div class="sheet-wrap" id="sheet-cand" hidden>
+    <div class="sheet card">
+      <h2>⭐ La tua candidata</h2>
+      <p class="hint">Scegli la tua foto migliore: è quella che Linda guarderà per il podio. Puoi cambiarla fino allo sviluppo.</p>
+      <div class="mine-grid" id="mine-grid"></div>
+      <button class="link" type="button" id="cand-none">Nessuna candidata</button>
+      <button class="btn primary" type="button" data-close-sheet>Fatto</button>
+    </div>
+  </div>
+
+  <div class="sheet-wrap" id="sheet-dedica" hidden>
+    <div class="sheet card">
+      <h2>💌 Una dedica per Linda</h2>
+      <p class="hint">La leggerà solo Linda, dopo lo sviluppo. Puoi riscriverla fino ad allora.</p>
+      <textarea id="dedica-text" maxlength="1000" rows="6" placeholder="Cara Linda…"></textarea>
+      <div class="row">
+        <button class="btn ghost" type="button" data-close-sheet>Annulla</button>
+        <button class="btn primary" type="button" id="dedica-save">Lascia la dedica</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet-wrap" id="sheet-dediche" hidden>
+    <div class="sheet card tall">
+      <h2>💌 Le tue dediche</h2>
+      <div class="dediche" id="dediche-list"></div>
+      <button class="btn primary" type="button" data-close-sheet>Chiudi</button>
+    </div>
+  </div>
+
+  <!-- Regia: podio in preparazione (visibile solo a Linda) -->
+  <div class="draft-bar" id="draft-bar" hidden>
+    <div class="draft-slots" id="draft-slots"></div>
+    <button class="btn primary small" id="draft-publish" type="button">📣 Annuncia</button>
   </div>
 
   <!-- Regia (solo per Linda, si apre con ?regia=CODICE) -->

@@ -1,21 +1,25 @@
 # Il rullino di Linda — contesto del progetto
 
-Web app tipo "macchina fotografica usa e getta" per la **festa di laurea di Linda**: aperitivo con circa **20 ospiti** a Padova centro, inizio dicembre 2026, fine prevista verso le 21. Il progetto è ispirato all'app Werol, ma è una **web app senza installazione**: chi deve scaricare un'app di solito rinuncia.
+Web app tipo "macchina fotografica usa e getta" per la **festa di laurea di Linda**: aperitivo con **17 ospiti** a Padova centro, inizio dicembre 2026, fine prevista verso le 21. Il progetto è ispirato all'app Werol, ma è una **web app senza installazione**: chi deve scaricare un'app di solito rinuncia.
 
-**Obiettivo principale:** raccogliere quante più foto **belle di Linda** possibile, da postare il giorno dopo.
+**Obiettivo principale:** raccogliere quante più foto **belle di Linda** possibile, da postare il giorno dopo, e rendere lo sviluppo un **momento della festa**.
 
 ## Decisioni prese (non cambiarle senza chiedere)
 
 - **Flusso:** l'ospite scansiona il QR, inserisce il nome (una sola volta, salvato nel localStorage) e si apre la fotocamera **nativa** del telefono (`<input type=file capture=environment>`). Niente fotocamera finta nella pagina.
-- **30 scatti a testa** per tutta la giornata, contati per dispositivo nel localStorage. Solo lo scatto confermato consuma: **"Rifai" è gratis**.
-- **Missioni:** una a caso per ogni scatto, quasi tutte centrate su Linda. Si possono cambiare con "Cambia missione" e quelle già fatte non si ripetono.
+- **20 scatti a testa** per tutta la giornata (17 × 20 ≈ 340 foto), contati per dispositivo nel localStorage. Solo lo scatto confermato consuma: **"Rifai" è gratis**.
+- **20 missioni base**, una a caso per ogni scatto, quasi tutte centrate su Linda, alcune a tema Padova (papiro, coro "Dottore, dottore…"). Si possono cambiare con "Cambia missione" e quelle già fatte non si ripetono. In più ci sono le **missioni d'oro** ✨ (rare, circa 1 su 15, non si ottengono con "Cambia") e le **missioni personali** 💌, abbinate al nome inserito.
 - **Nessuno vede le foto prima dello sviluppo.**
-- **Sviluppo dal vivo:** Linda lo fa con un **link di regia** (`?regia=CODICE`): pulsante 🎬, poi "Sviluppa il rullino ora" con doppio tocco. Tutti i telefoni passano alla galleria entro circa 10 secondi (polling). L'**ora di riserva** è mezzanotte, se nessuno preme.
-- **Podio 🥇🥈🥉 scelto da Linda** (non a voto degli ospiti: secondo lei alla gente non interesserebbe continuare a giocare). Lo assegna dal vivo in galleria e il podio compare a tutti.
-- **Proiezione:** slideshow a schermo intero, una foto ogni 4 secondi, per la TV del locale.
-- **Download:** "Scarica tutte" crea uno zip (JSZip). La foto singola si salva con la Web Share API (su iPhone) o con un download.
-- **Annuncio premio** nell'app: "Le 3 foto più belle vincono un premio".
+- **Sviluppo dal vivo:** Linda usa il **link di regia** (`?regia=CODICE`): 🎬, poi "Sviluppa" con doppio tocco. Il server fissa lo sviluppo a `now() + 30 s` e tutti i telefoni mostrano un **countdown sincronizzato** sull'ora del server. Allo zero parte la **camera oscura** e poi la galleria si "sviluppa". L'**ora di riserva** è mezzanotte, se nessuno preme.
+- **Podio:** **niente proiezione** (al locale non si può proiettare) e **niente voto degli ospiti**. Ogni ospite **candida ⭐ una sola foto**, la sua migliore, mentre scatta (si può cambiare fino allo sviluppo). Linda guarda solo le circa 17 candidate, prepara il podio in privato e poi preme **📣 Annuncia**. Su tutti i telefoni l'annuncio va 🥉 → 🥈 → 🥇, a tutto schermo, con coriandoli.
+- **Dediche:** una per ospite, **le legge solo Linda** e solo dopo lo sviluppo.
+- **Premi automatici** (in aggiunta al podio): primo scatto, ultimo scatto, grilletto più veloce / più instancabile, missione più gettonata, cacciatore d'oro.
+- **Effetto pellicola** solo in visione (CSS); i download restano originali.
+- **Rivivi la serata:** slideshow sul telefono (non per TV).
+- **Provino a contatto:** poster JPEG generato con canvas, in stile striscia di pellicola.
+- **Download:** "Scarica tutte" crea uno zip (JSZip); per la regia include `dediche.txt`. La foto singola si salva con la Web Share API (su iPhone) o con un download.
 - **Tutto gratis:** hosting su **GitHub Pages**, storage su **Supabase free**. Il deploy lo fa **Giulio** (il fidanzato di Linda, studia cybersecurity).
+- **Niente diplomi** "Fotografo Ufficiale" in Canva (scartati).
 
 ## Architettura
 
@@ -23,44 +27,47 @@ Sito statico in HTML, CSS e JS vanilla, senza build. Moduli ES. `@supabase/supab
 
 | File | Ruolo |
 |---|---|
-| `index.html` | schermate: loading, error, welcome, camera, preview, uploading, done, gallery; più lightbox, slides e pannello di regia |
-| `style.css` | palette bordeaux `#7a1f2b`, crema, oro; font Playfair Display + Inter; mobile first, max 480px |
-| `app.js` | tutta la logica. La foto viene compressa a 2048 px in JPEG con qualità 0,86 e caricata nel bucket `rullino`, poi si fa l'insert in `photos` |
-| `config.js` | **unico file da configurare**: URL e anon key di Supabase, titolo, scatti, ora di riserva `SVILUPPO`, lista `MISSIONI` |
-| `supabase.sql` | tabelle `photos`, `settings` (revealed, podio jsonb), `secret` (codice di regia, senza policy). Funzioni `reveal_at()`, `is_revealed()`, `sviluppa(codice, stato)`, `premia(codice, posizione, foto)` (security definer). Policy RLS: insert solo prima dello sviluppo, select solo dopo. Bucket privato `rullino`, che dopo lo sviluppo si legge con signed URL |
-| `LEGGIMI.md` | istruzioni passo passo per Giulio (Supabase, GitHub Pages, test, QR, note) |
+| `index.html` | schermate: loading, error, welcome, camera, preview, uploading, done, gallery. Overlay: countdown, camera oscura, annuncio, lightbox, slides, fogli (candidata, dedica, dediche), barra del podio in preparazione, pannello di regia |
+| `style.css` | palette bordeaux `#7a1f2b`, crema, oro; font Playfair Display, Inter e Share Tech Mono (data stampata); mobile first, max 480px |
+| `app.js` | tutta la logica. Ogni scatto viene caricato a 2048 px (q 0,86) più una miniatura da 640 px (`…-t.jpg`). Una mini-anteprima da 220 px resta nel localStorage per scegliere la candidata. L'id della foto è generato dal client (serve per `candida`, perché prima dello sviluppo gli ospiti non possono rileggere le righe). Polling di `stato()` ogni 10 s più tick locale ogni 250 ms per il countdown |
+| `config.js` | **unico file da configurare**: Supabase, titolo, scatti, `COUNTDOWN_SECONDI`, ora di riserva `SVILUPPO`, `MISSIONI`, `MISSIONI_ORO`, `ORO_OGNI`, `MISSIONI_PERSONALI` |
+| `supabase.sql` | tabelle `photos` (con `thumb`, `golden`, `candidata`), `settings` (`revealed_at`, `podio`), `secret`, `dediche`. Funzioni security definer: `reveal_at()`, `reveal_time()`, `is_revealed()`, `stato()`, `sviluppa(codice, stato, secondi)`, `candida(dispositivo, foto)`, `imposta_podio(codice, scelta)`, `scrivi_dedica(dispositivo, nome, messaggio)`, `leggi_dediche(codice)`. Policy RLS: insert solo prima dello sviluppo (con `candidata = false`), select solo dopo. Bucket privato `rullino`, letto con signed URL dopo lo sviluppo. Lo script si può rieseguire |
+| `LEGGIMI.md` | istruzioni passo passo per Giulio |
 
-**Nei test** (`window.__mockSupabase`) si può iniettare un client finto: se esiste, `app.js` lo usa al posto di Supabase.
+**Nei test** (`window.__mockSupabase`) si può iniettare un client finto: se esiste, `app.js` lo usa al posto di Supabase. Le chiamate usate sono `rpc`, `from().insert`, `from().select().order`, `storage.from().upload` e `storage.from().createSignedUrls`.
 
 ## Stato
 
-- ✅ App completa e testata in Chrome headless con un Supabase **simulato**: nome, scatto, anteprima, upload, contatore, sviluppo da regia, podio, proiezione, schermata dell'ospite.
-- ⏳ **Mai provata con Supabase vero**: è il prossimo passo.
+- ✅ `supabase.sql` eseguito su PostgreSQL 16, con uno schema `storage` simulato. Regole verificate nel ruolo `anon`: niente lettura prima dello sviluppo, niente caricamenti dopo, candidatura solo sulle proprie foto, dediche leggibili solo con il codice e solo dopo, validazione del podio, countdown.
+- ✅ App testata in Chromium headless con un backend simulato condiviso fra 5 "telefoni": scatti, candidata, dedica, missioni personali e d'oro, countdown sincronizzato, camera oscura, galleria, filtri, premi automatici, podio privato e poi annunciato, annuncio ricevuto dagli ospiti e non ripetuto dopo il ricarico, effetto pellicola, Rivivi, provino a contatto, zip con le dediche.
+- ⏳ **Mai provata con Supabase vero né su telefoni veri**: è il prossimo passo.
 
 ## Da fare
 
 1. Creare il progetto Supabase ed eseguire `supabase.sql` dopo aver **cambiato il codice di regia** (`CAMBIAMI-alloro2026`) e impostato la data in `reveal_at()`.
-2. Compilare `config.js` con URL e anon key, e con `SVILUPPO` uguale alla data dell'SQL.
+2. Compilare `config.js`: URL e anon key, `SVILUPPO` uguale alla data dell'SQL, **nomi veri nelle missioni personali**.
 3. Fare il deploy su GitHub Pages (repo pubblico, branch main, root).
-4. Test reale da iPhone e Android: scatto, sviluppo, podio, proiezione, download dello zip. Poi reset (le query sono in fondo all'SQL).
+4. Test reale da iPhone e Android: scatto, candidata, dedica, countdown su due telefoni, podio, provino, zip. Poi reset (le query sono in `LEGGIMI.md`).
 5. Fare il QR con l'URL **senza** `?regia=` e preparare il cartoncino per i tavoli.
-6. (Opzionale) Preparare in Canva i diplomi "Fotografo Ufficiale" per i 3 vincitori.
+6. Dopo la festa: video ricordo di 60 secondi dalle foto migliori (dallo zip).
 
 ## Informazioni ancora da avere
 
 - **Data esatta della festa:** serve per l'ora di riserva, in `config.js` e in `supabase.sql`.
 - **Codice di regia** scelto da Linda e Giulio.
+- **Nomi e testi delle missioni personali.**
 
 ## Premi decisi (budget bassissimo, circa 15 €)
 
 - 🥇 La foto vincitrice stampata e incorniciata, con dedica
 - 🥈 Una bottiglietta di prosecco
 - 🥉 Medaglie di cioccolato
-- Per tutti e tre: il diploma "Fotografo Ufficiale" e il tag nel post su Instagram
+- Per tutti e tre: il tag nel post su Instagram
 
 ## Note e limiti noti
 
 - Supabase free mette in pausa il progetto dopo circa 7 giorni di inattività: fare un test 1-2 giorni prima e scaricare le foto subito dopo la festa.
 - Il limite di scatti è per dispositivo: chi cancella i dati del browser riceve altri scatti. Per una festa è accettabile.
 - Chiunque abbia il link può caricare foto fino allo sviluppo: condividerlo solo tramite il QR.
+- Il provino a contatto su iPhone viene generato più piccolo (limite di circa 16 megapixel per il canvas di Safari): meglio farlo da computer.
 - L'interfaccia è tutta in italiano.
