@@ -147,6 +147,39 @@ rep('const rep = "PATTO N. " + p.rep;', 'const rep = "BENEDIZIONE N. " + p.rep;'
 rep("+ toRoman(year), 540, 1862, 6);", "+ toRoman(year), 540, 1782, 6);")
 rep("const W = 1080, H = 1380,", "const W = 1080, H = 1300,")
 
+# --- Annuncio senza orari: resta solo la data ---
+rep('''        <li>
+          <p class="time" data-k="procOre"></p>
+          <div>
+            <h3>Proclamazione</h3>''', '''        <li style="grid-template-columns: minmax(0, 1fr)">
+          <div>
+            <h3>Proclamazione</h3>''')
+rep('''<h3><span>Art. 3</span>Dell'ora esatta</h3>
+        <p>Alle <span data-k="procInizio"></span> si raccomanda di incrociare le dita, ovunque ci si trovi.</p>''',
+    '''<h3><span>Art. 3</span>Del gran giorno</h3>
+        <p>Il <span data-k="giornoBreve"></span> si raccomanda di incrociare le dita, ovunque ci si trovi.</p>''')
+rep('<p class="count-done" id="count-done" hidden>I pianeti si sono allineati. È Dottoressa.</p>',
+    '<p class="count-done" id="count-done" hidden>Il gran giorno è arrivato. Incrocia le dita.</p>')
+rep("  let ms = P0 - new Date();", "  let ms = new Date(P0.getFullYear(), P0.getMonth(), P0.getDate()) - new Date();")
+rep_between('$("#gcal-proc").href = gcal(', '\n', '''{
+  const d0 = new Date(P0.getFullYear(), P0.getMonth(), P0.getDate()), d1 = new Date(d0.getTime() + 864e5);
+  const day = (d) => d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate());
+  $("#gcal-proc").href = "https://calendar.google.com/calendar/render?action=TEMPLATE"
+    + "&text=" + encodeURIComponent("Laurea della Dottoressa LBS")
+    + "&dates=" + day(d0) + "/" + day(d1)
+    + "&details=" + encodeURIComponent("Oggi LBS diventa Dottoressa in Giurisprudenza: incrocia le dita e mandale un pensiero.");
+}''')
+rep("c.fillText(`${T.giornoCap} · ore ${T.procOre}`, 540, 1306);", "c.fillText(T.giornoCap, 540, 1306);")
+rep('c.fillText("Ovunque tu sia, alle " + T.procInizio + " incrocia le dita.", 540, 1432);',
+    'c.fillText("Ovunque tu sia, quel giorno incrocia le dita.", 540, 1432);')
+rep("+ `\\nPer la proclamazione della Dottoressa LBS, ${T.giorno}, ore ${T.procOre}.`;",
+    "+ `\\nPer la proclamazione della Dottoressa LBS, ${T.giorno}.`;")
+rep('inizio: "2026-12-04T10:00:00", fine: "2026-12-04T12:00:00", luogo: "Palazzo Bo"',
+    'inizio: "2026-12-04T00:00:00", fine: "2026-12-04T23:59:00", luogo: "Palazzo Bo"')
+for leftover in ['data-k="procOre"', 'data-k="procInizio"', 'T.procOre', 'T.procInizio', 'gcal("']:
+    if leftover in s:
+        raise SystemExit("orario rimasto: " + leftover)
+
 for leftover in ['id="warn"', 'id="maps"', 'gcal-festa', 'radioVal("proc")', 'p.festa']:
     if leftover in s:
         raise SystemExit("leftover: " + leftover)

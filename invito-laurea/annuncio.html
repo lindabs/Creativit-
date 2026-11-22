@@ -294,8 +294,7 @@ footer p { margin: 0; font-family: var(--f-label); font-size: 11px; letter-spaci
         <h2 id="prog-title"><span data-k="giornoCap"></span></h2>
       </div>
       <ol class="program">
-        <li>
-          <p class="time" data-k="procOre"></p>
+        <li style="grid-template-columns: minmax(0, 1fr)">
           <div>
             <h3>Proclamazione</h3>
             <p><b data-k="procLuogo"></b>, <span data-k="procIndirizzo"></span></p>
@@ -322,8 +321,8 @@ footer p { margin: 0; font-family: var(--f-label); font-size: 11px; letter-spaci
         <p>La lontananza non costituisce impedimento: chi è lontano partecipa con il pensiero, che ha piena efficacia giuridica.</p>
       </article>
       <article class="art">
-        <h3><span>Art. 3</span>Dell'ora esatta</h3>
-        <p>Alle <span data-k="procInizio"></span> si raccomanda di incrociare le dita, ovunque ci si trovi.</p>
+        <h3><span>Art. 3</span>Del gran giorno</h3>
+        <p>Il <span data-k="giornoBreve"></span> si raccomanda di incrociare le dita, ovunque ci si trovi.</p>
       </article>
       <article class="art">
         <h3><span>Art. 4</span>Della benedizione</h3>
@@ -350,7 +349,7 @@ footer p { margin: 0; font-family: var(--f-label); font-size: 11px; letter-spaci
         <div><b id="c-m">00</b><span>minuti</span></div>
         <div><b id="c-s">00</b><span>secondi</span></div>
       </div>
-      <p class="count-done" id="count-done" hidden>I pianeti si sono allineati. È Dottoressa.</p>
+      <p class="count-done" id="count-done" hidden>Il gran giorno è arrivato. Incrocia le dita.</p>
     </section>
 
     <section aria-labelledby="pact-title">
@@ -432,7 +431,7 @@ footer p { margin: 0; font-family: var(--f-label); font-size: 11px; letter-spaci
    CONFIGURAZIONE — modifica solo questa parte
    ========================================================= */
 const CONFIG = {
-  proclamazione: { inizio: "2026-12-04T10:00:00", fine: "2026-12-04T12:00:00", luogo: "Palazzo Bo", indirizzo: "Via 8 Febbraio, Padova", mappa: "Palazzo Bo, Padova" },
+  proclamazione: { inizio: "2026-12-04T00:00:00", fine: "2026-12-04T23:59:00", luogo: "Palazzo Bo", indirizzo: "Via 8 Febbraio, Padova", mappa: "Palazzo Bo, Padova" },
   festa: { inizio: "2026-12-04T19:00:00", fine: "2026-12-04T23:30:00", luogo: "Agli Amici", indirizzo: "Via Belzoni 22, Padova", mappa: "Agli Amici, Via Belzoni 22, Padova" },
   rsvpEntro: "2026-11-30",
   whatsapp: "393461250608"   // numero con prefisso internazionale, senza + e spazi
@@ -726,7 +725,7 @@ $("#skip").addEventListener("click", () => showVerdict(true));
 
 /* ---------- Conto alla rovescia, calendario, mappa ---------- */
 function tick() {
-  let ms = P0 - new Date();
+  let ms = new Date(P0.getFullYear(), P0.getMonth(), P0.getDate()) - new Date();
   if (ms <= 0) { $("#count-grid").hidden = true; $("#count-done").hidden = false; return; }
   const d = Math.floor(ms / 864e5); ms -= d * 864e5;
   const h = Math.floor(ms / 36e5); ms -= h * 36e5;
@@ -744,7 +743,14 @@ function gcal(title, a, b, details, loc) {
     + "&details=" + encodeURIComponent(details)
     + (loc ? "&location=" + encodeURIComponent(loc) : "");
 }
-$("#gcal-proc").href = gcal("Proclamazione della Dottoressa LBS", P0, P1, "Oggi LBS diventa Dottoressa in Giurisprudenza: incrocia le dita e mandale un pensiero.", CONFIG.proclamazione.luogo + ", " + CONFIG.proclamazione.indirizzo);
+{
+  const d0 = new Date(P0.getFullYear(), P0.getMonth(), P0.getDate()), d1 = new Date(d0.getTime() + 864e5);
+  const day = (d) => d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate());
+  $("#gcal-proc").href = "https://calendar.google.com/calendar/render?action=TEMPLATE"
+    + "&text=" + encodeURIComponent("Laurea della Dottoressa LBS")
+    + "&dates=" + day(d0) + "/" + day(d1)
+    + "&details=" + encodeURIComponent("Oggi LBS diventa Dottoressa in Giurisprudenza: incrocia le dita e mandale un pensiero.");
+}
 
 
 /* ---------- Firma ---------- */
@@ -797,7 +803,7 @@ function messageText(p) {
     + `Da: ${p.name}\n`
     + `${d.emoji} ${d.label}: ${d.frase}\n`
     + (p.msg ? `💬 ${p.msg}\n` : "")
-    + `\nPer la proclamazione della Dottoressa LBS, ${T.giorno}, ore ${T.procOre}.`;
+    + `\nPer la proclamazione della Dottoressa LBS, ${T.giorno}.`;
 }
 
 let currentPact = null, currentBlob = null, downloads = null;
@@ -937,10 +943,10 @@ async function buildKeepsake(p) {
     c.fillStyle = "#d8b46a"; c.font = '600 23px Cinzel, Georgia, serif';
     spaced(c, "PROCLAMAZIONE", 540, 1252, 6);
     c.textAlign = "center"; c.fillStyle = "#f6efe3"; c.font = '400 44px "EB Garamond", Garamond, Georgia, serif';
-    c.fillText(`${T.giornoCap} · ore ${T.procOre}`, 540, 1306);
+    c.fillText(T.giornoCap, 540, 1306);
     if (CONFIG.proclamazione.luogo) { c.fillStyle = "#cfc8dd"; c.font = 'italic 400 38px "EB Garamond", Garamond, Georgia, serif'; c.fillText(CONFIG.proclamazione.luogo + " · " + CONFIG.proclamazione.indirizzo, 540, 1354); }
     c.fillStyle = "#f1dfae"; c.font = 'italic 400 40px "EB Garamond", Garamond, Georgia, serif';
-    c.fillText("Ovunque tu sia, alle " + T.procInizio + " incrocia le dita.", 540, 1432);
+    c.fillText("Ovunque tu sia, quel giorno incrocia le dita.", 540, 1432);
 
     const tx = 130, ty = 1490, tw = 820, th = 240;
     c.save(); c.shadowColor = "rgba(0,0,0,.5)"; c.shadowBlur = 40; c.shadowOffsetY = 14;
