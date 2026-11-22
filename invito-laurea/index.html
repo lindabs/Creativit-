@@ -57,7 +57,7 @@ h1, h2, h3 { text-wrap: balance; font-weight: 400; margin: 0; }
 .stage.enter { animation: rise .8s ease both; }
 .greet { font-family: var(--f-display); font-style: italic; font-size: clamp(42px, 11vw, 88px); line-height: 1; color: var(--ivory); }
 .greet b { font-weight: 500; color: var(--gold-hi); }
-.eye-btn { background: none; border: 0; padding: 0; cursor: pointer; width: min(360px, 88vw); margin-top: 8px; border-radius: 50%; }
+.eye-btn { background: none; border: 0; padding: 0; cursor: pointer; width: min(330px, 82vw); margin-top: 0; border-radius: 50%; }
 .eye-svg { width: 100%; height: auto; display: block; overflow: visible; transition: transform .7s cubic-bezier(.2,.8,.2,1), filter .7s; }
 .eye-btn:hover .eye-svg { filter: drop-shadow(0 0 18px rgba(216,180,106,.35)); }
 .eye-btn.opening .eye-svg { transform: scale(1.35); filter: drop-shadow(0 0 40px rgba(241,223,174,.8)); }
@@ -65,7 +65,18 @@ h1, h2, h3 { text-wrap: balance; font-weight: 400; margin: 0; }
 .lid.blink { transform: scaleY(.06); }
 .rays line { stroke: var(--gold); stroke-linecap: round; }
 .rays { transform-box: view-box; transform-origin: 160px 130px; animation: spin 80s linear infinite; }
-.hint { font-family: var(--f-label); font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); margin: 0; animation: pulse 2.4s ease-in-out infinite; }
+.hint-wrap { display: grid; justify-items: center; gap: 6px; margin-top: 6px; }
+.hint {
+  display: grid; justify-items: center; gap: 2px; padding: 12px 26px; cursor: pointer;
+  border: 1px solid var(--gold); border-radius: 999px; background: rgba(216,180,106,.12);
+  animation: beckon 2.2s ease-in-out infinite; transition: background .2s;
+}
+.hint:hover { background: rgba(216,180,106,.24); }
+.hint b { font-family: var(--f-label); font-weight: 600; font-size: 16px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-hi); }
+.hint small { font-style: italic; font-size: 16px; color: var(--ivory-dim); }
+.hint-arrow { color: var(--gold); font-size: 24px; line-height: 1; animation: bob 1.6s ease-in-out infinite; }
+@keyframes beckon { 0%, 100% { box-shadow: 0 0 0 0 rgba(216,180,106,0); } 50% { box-shadow: 0 0 26px 3px rgba(216,180,106,.45); } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
 .linkish { background: none; border: 0; padding: 6px; cursor: pointer; color: var(--muted); font-size: 15px; text-decoration: underline; text-underline-offset: 4px; }
 .linkish:hover { color: var(--gold-hi); }
 
@@ -177,7 +188,7 @@ h1, h2, h3 { text-wrap: balance; font-weight: 400; margin: 0; }
 .err { margin: 0; color: var(--alert); font-style: italic; min-height: 1.4em; text-align: center; }
 
 .pact-actions { display: grid; gap: 14px; justify-items: center; text-align: center; }
-.last-step { display: grid; gap: 14px; justify-items: center; width: 100%; margin-top: 20px; padding: 28px clamp(18px, 5vw, 36px); border: 1px solid var(--gold); background: rgba(216,180,106,.07); }
+.last-step { display: grid; gap: 14px; justify-items: center; width: 100%; margin-top: 0; padding: 28px clamp(18px, 5vw, 36px); border: 1px solid var(--gold); background: rgba(216,180,106,.07); }
 .last-step .eyebrow { color: var(--gold-hi); }
 .last-text { margin: 0; font-size: 20px; color: var(--ivory); max-width: 34ch; }
 .last-text strong { color: var(--gold-hi); font-weight: 500; }
@@ -189,7 +200,7 @@ h1, h2, h3 { text-wrap: balance; font-weight: 400; margin: 0; }
 #copy-fallback { width: 100%; min-height: 140px; background: var(--night-2); color: var(--ivory); border: 1px solid var(--line); font-family: var(--f-body); font-size: 16px; padding: 10px; }
 .note { margin: 0; color: var(--muted); font-style: italic; font-size: 15px; text-align: center; max-width: 52ch; margin-inline: auto; }
 
-.keep { display: grid; gap: 12px; justify-items: center; width: 100%; animation: rise .7s ease both; }
+.keep { display: grid; gap: 12px; justify-items: center; width: 100%; margin-top: 40px; animation: rise .7s ease both; }
 .keep h3 { font-family: var(--f-display); font-size: clamp(28px, 6vw, 38px); line-height: 1.05; }
 .keep p { margin: 0; color: var(--ivory-dim); font-style: italic; max-width: 40ch; }
 #share-img { width: min(250px, 62vw); height: auto; display: block; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0,0,0,.6), 0 0 60px rgba(216,180,106,.15); -webkit-touch-callout: default; }
@@ -223,6 +234,10 @@ footer p { margin: 0; font-family: var(--f-label); font-size: 11px; letter-spaci
       <p class="eyebrow">Tribunale dell'Universo · Atto di convocazione</p>
       <h1 class="greet" id="greet">Ciao,</h1>
       <p class="lead">l'Universo ha emesso una sentenza che ti riguarda.</p>
+      <div class="hint-wrap">
+        <button class="hint" id="hint-btn" type="button"><b>Tocca l'occhio</b><small>per aprire la sentenza</small></button>
+        <span class="hint-arrow" aria-hidden="true">↓</span>
+      </div>
       <button class="eye-btn" id="eye-btn" type="button" aria-label="Apri l'occhio e scopri la sentenza">
         <svg class="eye-svg" viewBox="0 0 320 260" aria-hidden="true">
           <defs>
@@ -249,7 +264,6 @@ footer p { margin: 0; font-family: var(--f-label); font-size: 11px; letter-spaci
           </g>
         </svg>
       </button>
-      <p class="hint">Tocca l'occhio</p>
       <button class="linkish" id="skip" type="button">Salta il rituale e leggi l'invito</button>
     </div>
 
@@ -322,7 +336,7 @@ footer p { margin: 0; font-family: var(--f-label); font-size: 11px; letter-spaci
       </article>
       <article class="art">
         <h3><span>Art. 4</span>Del rullino</h3>
-        <p>Avrai 30 scatti e una serie di missioni, e il soggetto principale sarà sempre la Dottoressa.</p>
+        <p>Alla festa ci saranno delle missioni da compiere, che scoprirai solo sul momento: soggetto principale, la Dottoressa.</p>
       </article>
       <article class="art">
         <h3><span>Art. 5</span>Del malocchio</h3>
@@ -395,23 +409,23 @@ footer p { margin: 0; font-family: var(--f-label); font-size: 11px; letter-spaci
       </form>
 
       <div class="pact-actions" id="pact-actions" hidden>
+        <div class="last-step">
+          <p class="eyebrow">Patto sigillato · Ultimo passo</p>
+          <p class="last-text" id="send-note"></p>
+          <a class="cta solid big" id="send-wa" target="_blank" rel="noopener" hidden>Invia il patto a LBS su WhatsApp</a>
+          <button type="button" class="cta solid big" id="copy-pact">Copia il testo del patto</button>
+          <p class="status" id="copy-status" role="status"></p>
+          <textarea id="copy-fallback" readonly hidden aria-label="Testo del patto da copiare"></textarea>
+        </div>
+
         <div class="keep" id="keep">
-          <p class="eyebrow">Patto sigillato</p>
+          <p class="eyebrow">Da conservare</p>
           <h3>La tua sentenza</h3>
           <p>Dentro ci sono orari e indirizzi: salvala nelle foto e non te li scorderai.</p>
           <img id="share-img" alt="La tua sentenza: carta della Giustizia, Dottoressa LBS, il programma del giorno e la tua firma" hidden>
           <p class="hint-save" id="hint-save">Tieni premuto sull'immagine per salvarla</p>
           <button type="button" class="cta" id="dl-img" hidden>Scarica l'immagine</button>
           <p class="status" id="dl-status" role="status"></p>
-        </div>
-
-        <div class="last-step">
-          <p class="eyebrow">Ultimo passo</p>
-          <p class="last-text" id="send-note"></p>
-          <a class="cta solid big" id="send-wa" target="_blank" rel="noopener" hidden>Invia il patto a LBS su WhatsApp</a>
-          <button type="button" class="cta solid big" id="copy-pact">Copia il testo del patto</button>
-          <p class="status" id="copy-status" role="status"></p>
-          <textarea id="copy-fallback" readonly hidden aria-label="Testo del patto da copiare"></textarea>
         </div>
 
         <div class="row small-links">
@@ -665,6 +679,8 @@ eyeBtn.addEventListener("click", () => {
     s.classList.add("enter");
   }, reduceMotion ? 0 : 750);
 });
+
+$("#hint-btn").addEventListener("click", () => eyeBtn.click());
 
 function showVerdict(skipRitual) {
   const v = $("#verdict");
