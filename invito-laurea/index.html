@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400;1,6..96,500&family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
 <style>
-/* Layout: a staged ritual (the eye, then the card draw) that opens onto one column: the verdict, the Codice dell'Universo, the countdown, the pact. Single committed night look. */
+/* Layout: a staged ritual (the eye, then the card draw) that opens onto one column: the verdict, the day's programme, the short Codice, the countdown, the pact and a keepsake image. Single committed night look. */
 :root {
   --night: #0b0a1f;
   --night-2: #15133a;
@@ -91,7 +91,7 @@ h1, h2, h3 { text-wrap: balance; font-weight: 400; margin: 0; }
 
 .cta {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  font-family: var(--f-label); font-size: 13px; letter-spacing: .2em; text-transform: uppercase; text-decoration: none;
+  font-family: var(--f-label); font-size: 13px; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; text-align: center;
   padding: 15px 26px; border: 1px solid var(--gold); color: var(--gold-hi); background: rgba(216,180,106,.08);
   cursor: pointer; transition: background .25s, color .25s;
 }
@@ -108,11 +108,21 @@ h1, h2, h3 { text-wrap: balance; font-weight: 400; margin: 0; }
 .dott { font-family: var(--f-display); font-size: clamp(30px, 6vw, 44px); line-height: 1; color: var(--ivory); }
 .dott em { display: block; font-style: italic; font-weight: 500; font-size: clamp(84px, 20vw, 150px); line-height: .9; color: var(--gold-hi); letter-spacing: -.02em; }
 .degree { margin: 0; font-family: var(--f-label); font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--ivory-dim); }
-.thesis { margin: 0; font-style: italic; color: var(--muted); font-size: 17px; }
 
 .section-head { display: grid; gap: 10px; text-align: center; justify-items: center; margin-bottom: 28px; }
 .section-head h2 { font-family: var(--f-display); font-size: clamp(32px, 7vw, 48px); line-height: 1.05; }
-.section-head p { margin: 0; font-style: italic; color: var(--muted); }
+.section-head p { margin: 0; font-style: italic; color: var(--muted); max-width: 44ch; }
+.section-head p strong { color: var(--gold-hi); font-weight: 500; }
+
+.program { list-style: none; margin: 0; padding: 0; display: grid; }
+.program li { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 20px; padding-block: 22px; border-top: 1px solid var(--line); }
+.program li:last-child { border-bottom: 1px solid var(--line); }
+.program .time { margin: 0; font-family: var(--f-display); font-size: 30px; line-height: 1.1; color: var(--gold-hi); font-variant-numeric: lining-nums tabular-nums; }
+.program h3 { font-family: var(--f-label); font-size: 14px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+.program p { margin: 0; }
+.program b { font-weight: 500; color: var(--ivory); }
+.text-link { display: inline-block; margin-top: 6px; color: var(--ice); font-style: italic; text-underline-offset: 4px; }
+.text-link:hover { color: var(--gold-hi); }
 
 .code {
   position: relative; padding: clamp(24px, 6vw, 48px);
@@ -120,14 +130,13 @@ h1, h2, h3 { text-wrap: balance; font-weight: 400; margin: 0; }
   border: 1px solid var(--line); outline: 1px solid var(--line); outline-offset: -9px;
 }
 .code .section-head { margin-bottom: 18px; }
-.art { display: grid; gap: 6px; padding-block: 20px; border-top: 1px solid rgba(216,180,106,.16); }
+.art { display: grid; gap: 6px; padding-block: 18px; border-top: 1px solid rgba(216,180,106,.16); }
 .art h3 { font-family: var(--f-label); font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
 .art h3 span { color: var(--gold-hi); margin-right: .6em; }
 .art p { margin: 0; font-size: 19px; max-width: 60ch; }
 .final { border-top: 1px solid rgba(216,180,106,.16); padding-top: 24px; text-align: center; display: grid; gap: 4px; }
 .final p { margin: 0; font-style: italic; color: var(--ivory-dim); }
 .final .sig { font-family: var(--f-display); font-style: italic; font-size: 22px; color: var(--gold-hi); margin-top: 8px; }
-.todo { color: var(--ice); border-bottom: 1px dashed var(--ice); }
 
 .count-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; text-align: center; }
 .count-grid div { display: grid; gap: 4px; padding-block: 18px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -140,6 +149,7 @@ h1, h2, h3 { text-wrap: balance; font-weight: 400; margin: 0; }
 .pact-form { display: grid; gap: 26px; }
 .field { display: grid; gap: 8px; }
 .field > label, .field > .lbl { font-family: var(--f-label); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+.field > .lbl small { display: block; font-family: var(--f-body); font-size: 16px; letter-spacing: 0; text-transform: none; font-style: italic; color: var(--muted); margin-top: 2px; }
 .field input[type="text"], .field textarea {
   background: transparent; border: 0; border-bottom: 1px solid var(--line); color: var(--ivory);
   font-family: var(--f-body); font-size: 21px; padding: 8px 0; width: 100%; border-radius: 0; resize: vertical;
@@ -149,25 +159,21 @@ h1, h2, h3 { text-wrap: balance; font-weight: 400; margin: 0; }
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .opt { position: relative; display: block; cursor: pointer; }
 .opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.opt span { display: grid; gap: 2px; padding: 16px; border: 1px solid var(--line); height: 100%; transition: border-color .2s, background .2s; }
-.opt b { font-family: var(--f-display); font-weight: 500; font-size: 22px; }
-.opt small { color: var(--muted); font-style: italic; font-size: 15px; line-height: 1.3; }
-.opt input:checked + span { border-color: var(--gold-hi); background: rgba(216,180,106,.1); }
+.opt span { display: block; padding: 14px 16px; border: 1px solid var(--line); text-align: center; transition: border-color .2s, background .2s; }
+.opt b { font-family: var(--f-display); font-weight: 500; font-size: 21px; }
+.opt input:checked + span { border-color: var(--gold-hi); background: rgba(216,180,106,.12); }
+.opt input:checked + span b::before { content: "✓ "; color: var(--gold-hi); }
 .opt input:focus-visible + span { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
-.warn { margin: 0; font-style: italic; color: var(--alert); }
-.stepper { display: inline-flex; align-items: center; border: 1px solid var(--line); width: max-content; }
-.stepper button { width: 46px; height: 46px; background: none; border: 0; cursor: pointer; font-size: 22px; color: var(--gold-hi); }
-.stepper button:hover { background: rgba(216,180,106,.12); }
-.stepper output { min-width: 44px; text-align: center; font-family: var(--f-display); font-size: 24px; font-variant-numeric: tabular-nums; }
+.warn { margin: 0; font-style: italic; color: var(--alert); text-align: center; }
 .pad-wrap { position: relative; }
 #pad {
   display: block; width: 100%; height: 160px; touch-action: none; cursor: crosshair; border-radius: 3px;
   background: linear-gradient(to bottom, transparent 74%, rgba(29,24,48,.35) 74%, rgba(29,24,48,.35) calc(74% + 1px), transparent calc(74% + 1px)), var(--ivory);
 }
 .pad-ph { position: absolute; left: 16px; bottom: 18px; color: rgba(29,24,48,.45); font-style: italic; pointer-events: none; font-size: 17px; }
-.pad-tools { display: flex; justify-content: space-between; align-items: center; }
+.pad-tools { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .pad-tools small { color: var(--muted); font-style: italic; font-size: 15px; }
-.err { margin: 0; color: var(--alert); font-style: italic; min-height: 1.4em; }
+.err { margin: 0; color: var(--alert); font-style: italic; min-height: 1.4em; text-align: center; }
 
 .pact-doc {
   position: relative; background: var(--ivory); color: var(--ink); padding: clamp(24px, 6vw, 44px); padding-bottom: 56px;
@@ -183,11 +189,17 @@ h1, h2, h3 { text-wrap: balance; font-weight: 400; margin: 0; }
 .seal { position: absolute; right: clamp(14px, 5vw, 36px); bottom: -26px; width: 108px; transform: rotate(-12deg); filter: drop-shadow(0 6px 10px rgba(0,0,0,.4)); }
 .seal.stamp { animation: stamp .55s cubic-bezier(.3,1.4,.5,1) both; }
 .seal svg { width: 100%; height: auto; display: block; }
-.pact-actions { display: grid; gap: 12px; justify-items: center; margin-top: 52px; text-align: center; }
+.pact-actions { display: grid; gap: 14px; justify-items: center; margin-top: 52px; text-align: center; }
 .pact-actions .row { margin-top: 0; }
 .status { margin: 0; color: var(--gold-hi); font-style: italic; min-height: 1.4em; }
-#copy-fallback { width: 100%; min-height: 120px; background: var(--night-2); color: var(--ivory); border: 1px solid var(--line); font-family: var(--f-body); font-size: 16px; padding: 10px; }
+#copy-fallback { width: 100%; min-height: 140px; background: var(--night-2); color: var(--ivory); border: 1px solid var(--line); font-family: var(--f-body); font-size: 16px; padding: 10px; }
 .note { margin: 0; color: var(--muted); font-style: italic; font-size: 15px; text-align: center; max-width: 52ch; margin-inline: auto; }
+
+.keep { display: grid; gap: 12px; justify-items: center; margin-top: 36px; padding-top: 36px; border-top: 1px solid var(--line); width: 100%; }
+.keep h3 { font-family: var(--f-display); font-size: clamp(28px, 6vw, 38px); line-height: 1.05; }
+.keep p { margin: 0; color: var(--ivory-dim); font-style: italic; max-width: 40ch; }
+#share-img { width: min(300px, 78vw); height: auto; display: block; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0,0,0,.6), 0 0 60px rgba(216,180,106,.15); -webkit-touch-callout: default; }
+.keep .hint-save { font-family: var(--f-label); font-style: normal; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-hi); }
 
 footer { text-align: center; display: grid; gap: 6px; justify-items: center; padding-bottom: 24px; }
 footer p { margin: 0; font-family: var(--f-label); font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }
@@ -200,7 +212,8 @@ footer p { margin: 0; font-family: var(--f-label); font-size: 11px; letter-spaci
 @media (max-width: 560px) {
   .title-block { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 24px; }
   .title-block .mini-card { width: 150px; }
-  .choices { grid-template-columns: 1fr; }
+  .program li { grid-template-columns: 1fr; gap: 6px; }
+  .program .time { font-size: 28px; }
   .verdict { gap: 72px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -263,7 +276,34 @@ footer p { margin: 0; font-family: var(--f-label); font-size: 11px; letter-spaci
         <p class="eyebrow">XI · La Giustizia ha parlato</p>
         <h2 class="dott" id="dott">Dottoressa <em>LBS</em></h2>
         <p class="degree">Laurea in Giurisprudenza</p>
-        <p class="thesis">Tesi: «<span data-k="tesi"></span>»</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="prog-title">
+      <div class="section-head">
+        <p class="eyebrow">Ordine del giorno</p>
+        <h2 id="prog-title">Programma di <span data-k="giorno"></span></h2>
+      </div>
+      <ol class="program">
+        <li>
+          <p class="time" data-k="procOre"></p>
+          <div>
+            <h3>Proclamazione</h3>
+            <p>Il momento solenne in cui LBS diventa Dottoressa.<span id="proc-luogo"></span></p>
+          </div>
+        </li>
+        <li>
+          <p class="time" data-k="festaOra"></p>
+          <div>
+            <h3>Festa ufficiale</h3>
+            <p><b data-k="festaLuogo"></b>, <span data-k="festaIndirizzo"></span></p>
+            <a class="text-link" id="maps" target="_blank" rel="noopener">Apri in Google Maps</a>
+          </div>
+        </li>
+      </ol>
+      <div class="row">
+        <a class="cta" id="gcal-proc" target="_blank" rel="noopener">Proclamazione in calendario</a>
+        <a class="cta" id="gcal-festa" target="_blank" rel="noopener">Festa in calendario</a>
       </div>
     </section>
 
@@ -271,35 +311,29 @@ footer p { margin: 0; font-family: var(--f-label); font-size: 11px; letter-spaci
       <div class="section-head">
         <p class="eyebrow">Codice dell'Universo</p>
         <h2 id="code-title">Libro I. Della laurea</h2>
-        <p>Disposizioni vincolanti per tutti gli invitati</p>
       </div>
       <article class="art">
         <h3><span>Art. 1</span>Della convocazione</h3>
-        <p>L'Universo dispone che <span data-k="data"></span>, alle ore <span data-k="ora"></span>, presso <span data-k="universita"></span> (<span data-k="luogoLaurea"></span>), la candidata LBS discuta la propria tesi e venga proclamata Dottoressa in Giurisprudenza.</p>
+        <p>Il <span data-k="giornoBreve"></span> l'Universo proclama LBS Dottoressa in Giurisprudenza, e la tua presenza è richiesta.</p>
       </article>
       <article class="art">
         <h3><span>Art. 2</span>Dei festeggiamenti</h3>
-        <p>Alla proclamazione seguono i festeggiamenti, alle ore <span data-k="festaOra"></span> presso <span data-k="festaLuogo"></span>. La presenza è caldamente imposta.</p>
+        <p>Alle <span data-k="festaOra"></span>, da <span data-k="festaLuogo"></span>, la presenza è caldamente imposta.</p>
       </article>
       <article class="art">
         <h3><span>Art. 3</span>Dell'abito</h3>
-        <p>È fatto obbligo di presentarsi eleganti. È vietato, a pena di nullità, essere più belli della Dottoressa. Il suo outfit costituisce fatto notorio e non necessita di prova.</p>
+        <p>È vietato, a pena di nullità, essere più belli della Dottoressa: il suo outfit è fatto notorio.</p>
       </article>
       <article class="art">
         <h3><span>Art. 4</span>Del rullino</h3>
-        <p>Ogni invitato riceverà, tramite QR code, un rullino di 30 scatti e una serie di missioni. Il soggetto principale è la Dottoressa. Le foto venute male sono prove inammissibili.</p>
+        <p>Avrai 30 scatti e una serie di missioni, e il soggetto principale sarà sempre la Dottoressa.</p>
       </article>
       <article class="art">
-        <h3><span>Art. 5</span>Della torta</h3>
-        <p>Sulla torta sarà scritto «Dottoressa LBS». Ogni fetta mangiata vale come riconoscimento formale del titolo.</p>
-      </article>
-      <article class="art">
-        <h3><span>Art. 6</span>Del malocchio</h3>
-        <p>Chi non conferma la propria presenza entro il <span data-k="rsvpEntro"></span> si espone a malocchio di primo grado. Ai presenti verrà consegnato un occhio protettivo, a titolo di immunità.</p>
+        <h3><span>Art. 5</span>Del malocchio</h3>
+        <p>Chi non conferma entro il <span data-k="rsvp"></span> si espone a malocchio di primo grado; chi conferma subito gode del favore delle stelle.</p>
       </article>
       <div class="final">
         <p>La presente sentenza è inappellabile.</p>
-        <p>Così ha deciso l'Universo, così sia.</p>
         <p class="sig">Il Cancelliere Cosmico</p>
       </div>
     </section>
@@ -316,17 +350,13 @@ footer p { margin: 0; font-family: var(--f-label); font-size: 11px; letter-spaci
         <div><b id="c-s">00</b><span>secondi</span></div>
       </div>
       <p class="count-done" id="count-done" hidden>I pianeti si sono allineati. È Dottoressa.</p>
-      <div class="row">
-        <a class="cta" id="gcal" target="_blank" rel="noopener">Aggiungi al calendario</a>
-        <a class="cta" id="maps" target="_blank" rel="noopener" hidden>Come arrivare alla festa</a>
-      </div>
     </section>
 
     <section aria-labelledby="pact-title">
       <div class="section-head">
         <p class="eyebrow">Comparsa di risposta</p>
         <h2 id="pact-title">Il Patto con l'Universo</h2>
-        <p>Firma per confermare. Una volta sigillato, il patto è vincolante.</p>
+        <p>Conferma entro il <strong data-k="rsvp"></strong>. Prima firmi, più le stelle ti saranno favorevoli.</p>
       </div>
 
       <form class="pact-form" id="pact-form" novalidate>
@@ -335,21 +365,20 @@ footer p { margin: 0; font-family: var(--f-label); font-size: 11px; letter-spaci
           <input type="text" id="p-name" autocomplete="name" placeholder="Come ti chiama l'Universo">
         </div>
         <div class="field">
-          <span class="lbl" id="att-lbl">Esito</span>
-          <div class="choices" role="radiogroup" aria-labelledby="att-lbl">
-            <label class="opt"><input type="radio" name="att" id="att-yes" value="si" checked><span><b>Ci sarò</b><small>Accetto il destino e ogni articolo del Codice</small></span></label>
-            <label class="opt"><input type="radio" name="att" id="att-no" value="no"><span><b>Non posso</b><small>Sfido le stelle, a mio rischio</small></span></label>
-          </div>
-          <p class="warn" id="warn" hidden>L'occhio ti sta guardando. Vuoi davvero sfidare il destino?</p>
-        </div>
-        <div class="field" id="count-field">
-          <span class="lbl" id="cnt-lbl">Quante persone, te compreso</span>
-          <div class="stepper" role="group" aria-labelledby="cnt-lbl">
-            <button type="button" id="minus" aria-label="Una persona in meno">−</button>
-            <output id="p-count" aria-live="polite">1</output>
-            <button type="button" id="plus" aria-label="Una persona in più">+</button>
+          <span class="lbl" id="proc-lbl">Proclamazione<small><span data-k="giornoCap"></span>, ore <span data-k="procOre"></span></small></span>
+          <div class="choices" role="radiogroup" aria-labelledby="proc-lbl">
+            <label class="opt"><input type="radio" name="proc" id="proc-si" value="si"><span><b>Ci sarò</b></span></label>
+            <label class="opt"><input type="radio" name="proc" id="proc-no" value="no"><span><b>Non ci sarò</b></span></label>
           </div>
         </div>
+        <div class="field">
+          <span class="lbl" id="festa-lbl">Festa ufficiale<small>Ore <span data-k="festaOra"></span>, <span data-k="festaLuogo"></span>, <span data-k="festaIndirizzo"></span></small></span>
+          <div class="choices" role="radiogroup" aria-labelledby="festa-lbl">
+            <label class="opt"><input type="radio" name="festa" id="festa-si" value="si"><span><b>Ci sarò</b></span></label>
+            <label class="opt"><input type="radio" name="festa" id="festa-no" value="no"><span><b>Non ci sarò</b></span></label>
+          </div>
+        </div>
+        <p class="warn" id="warn" hidden>L'occhio ti sta guardando. Vuoi davvero sfidare il destino?</p>
         <div class="field">
           <label for="p-msg">Un messaggio per la Dottoressa (facoltativo)</label>
           <textarea id="p-msg" rows="2" placeholder="Una profezia, un augurio, una minaccia affettuosa"></textarea>
@@ -361,7 +390,7 @@ footer p { margin: 0; font-family: var(--f-label); font-size: 11px; letter-spaci
             <span class="pad-ph" id="pad-ph">Firma qui con il dito</span>
           </div>
           <div class="pad-tools">
-            <small>La firma resta sul patto, come in ogni atto che si rispetti.</small>
+            <small>La firma comparirà sul patto e sulla tua sentenza.</small>
             <button type="button" class="linkish" id="pad-clear">Cancella</button>
           </div>
         </div>
@@ -379,12 +408,23 @@ footer p { margin: 0; font-family: var(--f-label); font-size: 11px; letter-spaci
       </div>
       <div class="pact-actions" id="pact-actions" hidden>
         <div class="row">
-          <a class="cta solid" id="send-wa" target="_blank" rel="noopener" hidden>Invia il patto su WhatsApp</a>
+          <a class="cta solid" id="send-wa" target="_blank" rel="noopener" hidden>Invia il patto a LBS su WhatsApp</a>
           <button type="button" class="cta" id="copy-pact">Copia il testo del patto</button>
         </div>
         <p class="status" id="copy-status" role="status"></p>
         <textarea id="copy-fallback" readonly hidden aria-label="Testo del patto da copiare"></textarea>
         <p class="note" id="send-note"></p>
+
+        <div class="keep" id="keep">
+          <p class="eyebrow">Da conservare</p>
+          <h3>La tua sentenza</h3>
+          <p>Dentro ci sono orari e indirizzi: salvala nelle foto e non te li scorderai.</p>
+          <img id="share-img" alt="La tua sentenza: carta della Giustizia, Dottoressa LBS, il programma del giorno e la tua firma">
+          <p class="hint-save" id="hint-save">Tieni premuto sull'immagine per salvarla</p>
+          <button type="button" class="cta solid" id="dl-img" hidden>Scarica l'immagine</button>
+          <p class="status" id="dl-status" role="status"></p>
+        </div>
+
         <button type="button" class="linkish" id="edit-pact">Modifica il patto</button>
       </div>
     </section>
@@ -399,41 +439,42 @@ footer p { margin: 0; font-family: var(--f-label); font-size: 11px; letter-spaci
 <script>
 /* =========================================================
    CONFIGURAZIONE — modifica solo questa parte
-   I valori tra [parentesi quadre] sono ancora da inserire.
    ========================================================= */
 const CONFIG = {
-  universita:  "[Università]",
-  luogoLaurea: "[Aula e indirizzo]",
-  tesi:        "[Titolo della tesi]",
-  dataLaurea:  "2027-03-20T10:00:00",   // ESEMPIO: data e ora della discussione
-  festaOra:    "[ora]",
-  festaLuogo:  "[Luogo della festa]",
-  festaMaps:   "",                       // link Google Maps della festa
-  rsvpEntro:   "[data]",
-  whatsapp:    ""                        // numero con prefisso, es. "393331234567"
+  proclamazione: { inizio: "2026-12-04T10:00:00", fine: "2026-12-04T12:00:00", luogo: "" },
+  festa: { inizio: "2026-12-04T19:00:00", fine: "2026-12-04T23:30:00", luogo: "Agli Amici", indirizzo: "Via Belzoni 22, Padova" },
+  rsvpEntro: "2026-11-30",
+  whatsapp: ""   // numero con prefisso, es. "393331234567"
 };
 
 const $ = (s) => document.querySelector(s);
 const pad2 = (n) => String(n).padStart(2, "0");
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const STORE_KEY = "lbs-pact-v2";
 const store = {
   get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
-  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 };
 
 /* ---------- Testi dalla configurazione ---------- */
-const when = new Date(CONFIG.dataLaurea);
-const values = {
-  ...CONFIG,
-  data: isNaN(when) ? "[data]" : "il giorno " + when.toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long", year: "numeric" }),
-  ora: isNaN(when) ? "[ora]" : when.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" })
+const P0 = new Date(CONFIG.proclamazione.inizio), P1 = new Date(CONFIG.proclamazione.fine);
+const F0 = new Date(CONFIG.festa.inizio), F1 = new Date(CONFIG.festa.fine);
+const hm = (d) => d.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
+const giorno = P0.toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" });
+const T = {
+  giorno,
+  giornoCap: cap(giorno),
+  giornoBreve: P0.toLocaleDateString("it-IT", { day: "numeric", month: "long" }),
+  procOre: hm(P0) + "–" + hm(P1),
+  procOreBreve: P0.getHours() + "–" + P1.getHours(),
+  festaOra: hm(F0),
+  festaLuogo: CONFIG.festa.luogo,
+  festaIndirizzo: CONFIG.festa.indirizzo,
+  rsvp: new Date(CONFIG.rsvpEntro + "T23:59:59").toLocaleDateString("it-IT", { day: "numeric", month: "long" })
 };
-document.querySelectorAll("[data-k]").forEach((el) => {
-  const v = values[el.dataset.k] || "";
-  el.textContent = v;
-  if (v.startsWith("[")) el.classList.add("todo");
-});
+document.querySelectorAll("[data-k]").forEach((el) => { el.textContent = T[el.dataset.k] || ""; });
+if (CONFIG.proclamazione.luogo) $("#proc-luogo").textContent = " " + CONFIG.proclamazione.luogo + ".";
 
 function toRoman(n) {
   const m = [[1000,"M"],[900,"CM"],[500,"D"],[400,"CD"],[100,"C"],[90,"XC"],[50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]];
@@ -441,7 +482,7 @@ function toRoman(n) {
   for (const [v, s] of m) while (n >= v) { out += s; n -= v; }
   return out;
 }
-const year = isNaN(when) ? new Date().getFullYear() : when.getFullYear();
+const year = P0.getFullYear();
 $("#roman-year").textContent = "Anno " + toRoman(year);
 
 /* ---------- Nome dell'invitato dal link (#Giulia, #Zia-Maria) ---------- */
@@ -457,13 +498,13 @@ if (guest) {
   $("#p-name").value = guest;
 }
 
-/* ---------- Carte ---------- */
-function justiceSVG(label) {
+/* ---------- Carte e sigillo (SVG) ---------- */
+function justiceSVG(label, noText) {
   return `<svg viewBox="0 0 200 340" xmlns="http://www.w3.org/2000/svg" ${label ? 'role="img" aria-label="Carta dei tarocchi: XI, La Giustizia"' : 'aria-hidden="true"'}>
   <rect width="200" height="340" rx="12" fill="#0f0d2e"/>
   <rect x="7" y="7" width="186" height="326" rx="8" fill="none" stroke="#d8b46a" stroke-width="1.5"/>
   <rect x="12" y="12" width="176" height="316" rx="6" fill="none" stroke="#d8b46a" stroke-width=".6" opacity=".6"/>
-  <text x="100" y="38" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="18" letter-spacing="3" fill="#f1dfae">XI</text>
+  ${noText ? "" : '<text x="100" y="38" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="18" letter-spacing="3" fill="#f1dfae">XI</text>'}
   <line x1="72" y1="46" x2="128" y2="46" stroke="#d8b46a" stroke-width=".6"/>
   <rect x="22" y="56" width="156" height="226" fill="#15133a"/>
   <g fill="#f1dfae"><circle cx="40" cy="70" r="1"/><circle cx="58" cy="92" r=".8"/><circle cx="150" cy="70" r="1"/><circle cx="166" cy="94" r=".8"/><circle cx="128" cy="64" r=".7"/><circle cx="72" cy="66" r=".7"/></g>
@@ -497,7 +538,7 @@ function justiceSVG(label) {
   <circle cx="100" cy="101.5" r="3.4" fill="#2456e0"/><circle cx="100" cy="101.5" r="2.3" fill="#f6efe3"/><circle cx="100" cy="101.5" r="1.5" fill="#9cc7f2"/><circle cx="100" cy="101.5" r=".8" fill="#0b0a1f"/>
   <rect x="22" y="262" width="156" height="20" fill="#1c1a52"/>
   <rect x="22" y="56" width="156" height="226" fill="none" stroke="#d8b46a" stroke-width=".8"/>
-  <text x="100" y="312" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="13" letter-spacing="2.5" fill="#f1dfae">LA GIUSTIZIA</text>
+  ${noText ? "" : '<text x="100" y="312" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="13" letter-spacing="2.5" fill="#f1dfae">LA GIUSTIZIA</text>'}
 </svg>`;
 }
 function backSVG() {
@@ -521,20 +562,20 @@ function backSVG() {
   <text x="100" y="292" text-anchor="middle" font-family="'Bodoni Moda', Didot, Georgia, serif" font-style="italic" font-size="22" letter-spacing="4" fill="#f1dfae">LBS</text>
 </svg>`;
 }
-function sealSVG() {
+function sealSVG(noText) {
   let d = "";
   for (let k = 0; k <= 72; k++) {
     const t = (k / 72) * Math.PI * 2;
     const r = 45 + 2.4 * Math.sin(t * 9) + 1.5 * Math.sin(t * 23 + 1);
     d += (k ? "L" : "M") + (50 + Math.cos(t) * r).toFixed(2) + " " + (50 + Math.sin(t) * r).toFixed(2);
   }
-  return `<svg viewBox="0 0 100 100" aria-hidden="true">
+  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <path d="${d}Z" fill="#7a1730"/>
   <circle cx="50" cy="50" r="35" fill="none" stroke="#560f20" stroke-width="3"/>
   <circle cx="50" cy="50" r="31" fill="none" stroke="#e8b9a0" stroke-width=".6" opacity=".45"/>
   <circle cx="50" cy="31" r="5.2" fill="#2456e0"/><circle cx="50" cy="31" r="3.4" fill="#f6efe3"/><circle cx="50" cy="31" r="2.1" fill="#9cc7f2"/><circle cx="50" cy="31" r="1" fill="#0b0a1f"/>
-  <text x="50" y="62" text-anchor="middle" font-family="'Bodoni Moda', Didot, Georgia, serif" font-style="italic" font-size="21" fill="#f0c8b0">LBS</text>
-  <text x="50" y="74" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="5" letter-spacing="1.5" fill="#f0c8b0" opacity=".8">DOTT.SSA</text>
+  ${noText ? "" : `<text x="50" y="62" text-anchor="middle" font-family="'Bodoni Moda', Didot, Georgia, serif" font-style="italic" font-size="21" fill="#f0c8b0">LBS</text>
+  <text x="50" y="74" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="5" letter-spacing="1.5" fill="#f0c8b0" opacity=".8">DOTT.SSA</text>`}
 </svg>`;
 }
 
@@ -575,20 +616,19 @@ function pick(card) {
 
 /* ---------- L'occhio ---------- */
 (function buildEye() {
-  const rays = $("#rays");
   let s = "";
   for (let i = 0; i < 32; i++) {
     const a = (i / 32) * Math.PI * 2, r1 = 114, r2 = i % 2 ? 124 : 134;
     s += `<line x1="${(160 + Math.cos(a) * r1).toFixed(1)}" y1="${(130 + Math.sin(a) * r1).toFixed(1)}" x2="${(160 + Math.cos(a) * r2).toFixed(1)}" y2="${(130 + Math.sin(a) * r2).toFixed(1)}" stroke-width="${i % 2 ? 1 : 1.8}" opacity="${i % 2 ? .5 : .85}"/>`;
   }
-  rays.innerHTML = s;
-  const P0 = [52, 130], C = [160, 20], P2 = [268, 130];
+  $("#rays").innerHTML = s;
+  const A = [52, 130], C = [160, 20], B = [268, 130];
   let l = "";
   [.16, .25, .34, .43, .5, .57, .66, .75, .84].forEach((t) => {
-    const x = (1 - t) ** 2 * P0[0] + 2 * (1 - t) * t * C[0] + t * t * P2[0];
-    const y = (1 - t) ** 2 * P0[1] + 2 * (1 - t) * t * C[1] + t * t * P2[1];
-    const dx = 2 * (1 - t) * (C[0] - P0[0]) + 2 * t * (P2[0] - C[0]);
-    const dy = 2 * (1 - t) * (C[1] - P0[1]) + 2 * t * (P2[1] - C[1]);
+    const x = (1 - t) ** 2 * A[0] + 2 * (1 - t) * t * C[0] + t * t * B[0];
+    const y = (1 - t) ** 2 * A[1] + 2 * (1 - t) * t * C[1] + t * t * B[1];
+    const dx = 2 * (1 - t) * (C[0] - A[0]) + 2 * t * (B[0] - C[0]);
+    const dy = 2 * (1 - t) * (C[1] - A[1]) + 2 * t * (B[1] - C[1]);
     const len = Math.hypot(dx, dy), nx = dy / len, ny = -dx / len, L = 13;
     l += `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x + nx * L).toFixed(1)}" y2="${(y + ny * L).toFixed(1)}"/>`;
   });
@@ -690,10 +730,9 @@ $("#skip").addEventListener("click", () => showVerdict(true));
   requestAnimationFrame(frame);
 })();
 
-/* ---------- Conto alla rovescia e calendario ---------- */
+/* ---------- Conto alla rovescia, calendario, mappa ---------- */
 function tick() {
-  if (isNaN(when)) return;
-  let ms = when - new Date();
+  let ms = P0 - new Date();
   if (ms <= 0) { $("#count-grid").hidden = true; $("#count-done").hidden = false; return; }
   const d = Math.floor(ms / 864e5); ms -= d * 864e5;
   const h = Math.floor(ms / 36e5); ms -= h * 36e5;
@@ -703,23 +742,18 @@ function tick() {
 }
 tick(); setInterval(tick, 1000);
 
-(function links() {
-  if (!isNaN(when)) {
-    const end = new Date(when.getTime() + 3 * 36e5);
-    const f = (d) => d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + "T" + pad2(d.getHours()) + pad2(d.getMinutes()) + "00";
-    const clean = (v) => (v.startsWith("[") ? "" : v);
-    const details = "Laurea in Giurisprudenza della Dottoressa LBS." + (clean(CONFIG.festaLuogo) ? " Poi festa: " + CONFIG.festaLuogo + (clean(CONFIG.festaOra) ? ", ore " + CONFIG.festaOra : "") + "." : "");
-    const loc = [clean(CONFIG.universita), clean(CONFIG.luogoLaurea)].filter(Boolean).join(", ");
-    $("#gcal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE"
-      + "&text=" + encodeURIComponent("Laurea della Dottoressa LBS")
-      + "&dates=" + f(when) + "/" + f(end) + "&ctz=Europe/Rome"
-      + "&details=" + encodeURIComponent(details)
-      + (loc ? "&location=" + encodeURIComponent(loc) : "");
-  } else {
-    $("#gcal").hidden = true;
-  }
-  if (CONFIG.festaMaps) { $("#maps").href = CONFIG.festaMaps; $("#maps").hidden = false; }
-})();
+const mapsUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.festa.luogo + ", " + CONFIG.festa.indirizzo);
+$("#maps").href = mapsUrl;
+function gcal(title, a, b, details, loc) {
+  const f = (d) => d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + "T" + pad2(d.getHours()) + pad2(d.getMinutes()) + "00";
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE"
+    + "&text=" + encodeURIComponent(title)
+    + "&dates=" + f(a) + "/" + f(b) + "&ctz=Europe/Rome"
+    + "&details=" + encodeURIComponent(details)
+    + (loc ? "&location=" + encodeURIComponent(loc) : "");
+}
+$("#gcal-proc").href = gcal("Proclamazione della Dottoressa LBS", P0, P1, "Laurea in Giurisprudenza della Dottoressa LBS.", CONFIG.proclamazione.luogo);
+$("#gcal-festa").href = gcal("Festa di laurea della Dottoressa LBS", F0, F1, "Festa ufficiale di laurea. Dress code: non essere più belli della Dottoressa.", CONFIG.festa.luogo + ", " + CONFIG.festa.indirizzo);
 
 /* ---------- Firma ---------- */
 const pad = $("#pad"), pctx = pad.getContext("2d");
@@ -757,25 +791,37 @@ $("#pad-clear").addEventListener("click", () => {
 window.addEventListener("resize", () => { if (!inked) { padW = 0; sizePad(); } });
 
 /* ---------- Patto ---------- */
-let count = 1;
-const setCount = (n) => { count = Math.max(1, Math.min(8, n)); $("#p-count").textContent = count; };
-$("#minus").addEventListener("click", () => setCount(count - 1));
-$("#plus").addEventListener("click", () => setCount(count + 1));
-document.querySelectorAll('input[name="att"]').forEach((r) => r.addEventListener("change", () => {
-  const no = $("#att-no").checked;
-  $("#warn").hidden = !no;
-  $("#count-field").hidden = no;
+const radioVal = (name) => { const r = document.querySelector(`input[name="${name}"]:checked`); return r ? r.value : ""; };
+document.querySelectorAll('input[name="proc"], input[name="festa"]').forEach((r) => r.addEventListener("change", () => {
+  $("#warn").hidden = !(radioVal("proc") === "no" && radioVal("festa") === "no");
 }));
 
 function pactText(p) {
-  return p.att === "si"
-    ? `${p.name} dichiara solennemente che sarà presente alla laurea della Dottoressa LBS${p.count > 1 ? `, per un totale di ${p.count} persone` : ""}, e accetta ogni articolo del Codice dell'Universo.`
-    : `${p.name} dichiara, con sommo dolore, di non poter essere presente alla laurea della Dottoressa LBS. Il malocchio resta sospeso, in attesa di un brindisi riparatore.`;
+  const n = p.name;
+  if (p.proc === "si" && p.festa === "si") return `${n} dichiara solennemente che sarà presente alla proclamazione e alla festa della Dottoressa LBS, e accetta ogni articolo del Codice dell'Universo.`;
+  if (p.proc === "si") return `${n} dichiara che sarà presente alla proclamazione della Dottoressa LBS, ma non potrà partecipare alla festa.`;
+  if (p.festa === "si") return `${n} dichiara che non potrà assistere alla proclamazione, ma sarà presente alla festa della Dottoressa LBS, e accetta ogni articolo del Codice dell'Universo.`;
+  return `${n} dichiara, con sommo dolore, di non poter essere presente. Il malocchio resta sospeso, in attesa di un brindisi riparatore.`;
+}
+function shortStatus(p) {
+  if (p.proc === "si" && p.festa === "si") return "Presente alla proclamazione e alla festa";
+  if (p.proc === "si") return "Presente alla proclamazione";
+  if (p.festa === "si") return "Presente alla festa";
+  return "Assente, con dispensa delle stelle";
 }
 function messageText(p) {
-  return `⚖️ PATTO CON L'UNIVERSO, repertorio n. ${p.rep}\n${pactText(p)}${p.msg ? `\n\nMessaggio per la Dottoressa: ${p.msg}` : ""}\n\nFirmato e sigillato.`;
+  const yn = (v) => (v === "si" ? "ci sarò ✅" : "non ci sarò ❌");
+  return `⚖️ PATTO CON L'UNIVERSO n. ${p.rep}\n`
+    + `Nome: ${p.name}\n`
+    + `🎓 Proclamazione (ore ${T.procOre}): ${yn(p.proc)}\n`
+    + `🥂 Festa (ore ${T.festaOra}, ${T.festaLuogo}): ${yn(p.festa)}`
+    + (p.msg ? `\n💬 ${p.msg}` : "")
+    + `\n\nFirmato e sigillato.`;
 }
+
+let currentPact = null, currentBlob = null, downloads = null;
 function renderPact(p, fresh) {
+  currentPact = p;
   $("#pact-form").hidden = true;
   $("#doc-rep").textContent = "Repertorio n. " + p.rep;
   $("#doc-text").textContent = pactText(p);
@@ -797,7 +843,9 @@ function renderPact(p, fresh) {
     $("#send-note").textContent = "Il patto arriva a LBS solo quando le mandi il testo: copialo e incollalo nella vostra chat.";
   }
   $("#copy-status").textContent = "";
+  $("#dl-status").textContent = "";
   $("#copy-fallback").hidden = true;
+  buildKeepsake(p);
   if (fresh) $("#pact-doc").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
 }
 
@@ -805,24 +853,24 @@ $("#pact-form").addEventListener("submit", (e) => {
   e.preventDefault();
   const name = $("#p-name").value.trim();
   const err = $("#err");
+  const proc = radioVal("proc"), festa = radioVal("festa");
   if (!name) { err.textContent = "Scrivi il tuo nome: l'Universo deve sapere con chi sta trattando."; $("#p-name").focus(); return; }
+  if (!proc || !festa) { err.textContent = "Dimmi se ci sarai alla proclamazione e alla festa: all'Universo servono entrambe le risposte."; return; }
   if (!inked) { err.textContent = "Manca la firma. Senza firma il patto è nullo."; return; }
   err.textContent = "";
-  const att = $("#att-no").checked ? "no" : "si";
   const p = {
-    name, att, count: att === "si" ? count : 0,
+    name, proc, festa,
     msg: $("#p-msg").value.trim(),
     sig: pad.toDataURL("image/png"),
-    rep: String(Math.floor(1000 + Math.random() * 9000)).padStart(4, "0") + "/" + year
+    rep: String(Math.floor(1000 + Math.random() * 9000)) + "/" + year
   };
-  store.set("lbs-pact", p);
+  store.set(STORE_KEY, p);
   renderPact(p, true);
 });
 
 $("#copy-pact").addEventListener("click", () => {
-  const p = store.get("lbs-pact") || window.__pact;
-  if (!p) return;
-  const txt = messageText(p);
+  if (!currentPact) return;
+  const txt = messageText(currentPact);
   const fallback = () => {
     const ta = $("#copy-fallback");
     ta.value = txt; ta.hidden = false; ta.focus(); ta.select();
@@ -833,22 +881,163 @@ $("#copy-pact").addEventListener("click", () => {
   } else fallback();
 });
 $("#edit-pact").addEventListener("click", () => {
-  const p = store.get("lbs-pact");
+  const p = currentPact;
   $("#pact-doc").hidden = true;
   $("#pact-actions").hidden = true;
   $("#pact-form").hidden = false;
   if (p) {
     $("#p-name").value = p.name;
     $("#p-msg").value = p.msg || "";
-    (p.att === "no" ? $("#att-no") : $("#att-yes")).click();
-    if (p.count) setCount(p.count);
+    $("#proc-" + p.proc).checked = true;
+    $("#festa-" + p.festa).checked = true;
+    $("#warn").hidden = !(p.proc === "no" && p.festa === "no");
   }
   padW = 0; sizePad();
   $("#pact-form").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
 });
 
+/* ---------- La sentenza da conservare (immagine 1080x1920) ---------- */
+function loadImg(src) {
+  return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+}
+const svgUrl = (svg, w, h) => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.replace("<svg ", `<svg width="${w}" height="${h}" `));
+function spaced(ctx, text, x, y, sp) {
+  const chars = [...text];
+  const ws = chars.map((c) => ctx.measureText(c).width);
+  let cx = x - (ws.reduce((a, b) => a + b, 0) + sp * (chars.length - 1)) / 2;
+  ctx.textAlign = "left";
+  chars.forEach((c, i) => { ctx.fillText(c, cx, y); cx += ws[i] + sp; });
+}
+async function fontsReady() {
+  if (!document.fonts || !document.fonts.load) return;
+  const loads = ['italic 500 100px "Bodoni Moda"', '400 60px "Bodoni Moda"', '600 26px "Cinzel"', '400 26px "Cinzel"', '400 40px "EB Garamond"', 'italic 400 40px "EB Garamond"']
+    .map((f) => document.fonts.load(f).catch(() => {}));
+  await Promise.race([Promise.all(loads), new Promise((r) => setTimeout(r, 2500))]);
+}
+let keepJob = 0;
+async function buildKeepsake(p) {
+  const job = ++keepJob;
+  try {
+    await fontsReady();
+    const [card, seal, sig] = await Promise.all([
+      loadImg(svgUrl(justiceSVG(false, true), 400, 680)),
+      loadImg(svgUrl(sealSVG(true), 300, 300)),
+      loadImg(p.sig)
+    ]);
+    if (job !== keepJob) return;
+    const W = 1080, H = 1920, cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    const c = cv.getContext("2d");
+    const bg = c.createRadialGradient(540, 360, 0, 540, 360, 1500);
+    bg.addColorStop(0, "#1f1c52"); bg.addColorStop(.55, "#0e0c28"); bg.addColorStop(1, "#08071a");
+    c.fillStyle = bg; c.fillRect(0, 0, W, H);
+    let seed = 7;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < 300; i++) {
+      c.globalAlpha = .2 + rnd() * .7;
+      c.fillStyle = rnd() < .2 ? "#f1dfae" : "#dfe6ff";
+      c.beginPath(); c.arc(rnd() * W, rnd() * H, rnd() < .08 ? 2.6 : .8 + rnd() * 1.3, 0, Math.PI * 2); c.fill();
+    }
+    c.globalAlpha = 1;
+    c.strokeStyle = "rgba(216,180,106,.65)"; c.lineWidth = 2; c.strokeRect(36, 36, W - 72, H - 72);
+    c.strokeStyle = "rgba(216,180,106,.3)"; c.lineWidth = 1; c.strokeRect(50, 50, W - 100, H - 100);
+
+    c.textBaseline = "alphabetic";
+    c.fillStyle = "#d8b46a"; c.font = '600 26px Cinzel, Georgia, serif';
+    spaced(c, "TRIBUNALE DELL'UNIVERSO · SENTENZA", 540, 122, 7);
+
+    const cw = 360, ch = 612, cx = (W - cw) / 2, cy = 160;
+    c.save(); c.shadowColor = "rgba(216,180,106,.5)"; c.shadowBlur = 70; c.drawImage(card, cx, cy, cw, ch); c.restore();
+    c.fillStyle = "#f1dfae"; c.font = '400 33px Cinzel, Georgia, serif';
+    spaced(c, "XI", 540, cy + 38 / 340 * ch + 2, 6);
+    c.font = '400 23px Cinzel, Georgia, serif';
+    spaced(c, "LA GIUSTIZIA", 540, cy + 312 / 340 * ch, 5);
+
+    c.textAlign = "center";
+    c.fillStyle = "#f6efe3"; c.font = '400 60px "Bodoni Moda", Didot, Georgia, serif';
+    c.fillText("Dottoressa", 540, 880);
+    c.fillStyle = "#f1dfae"; c.font = 'italic 500 220px "Bodoni Moda", Didot, Georgia, serif';
+    c.fillText("LBS", 540, 1070);
+    c.fillStyle = "#cfc8dd"; c.font = '400 25px Cinzel, Georgia, serif';
+    spaced(c, "LAUREA IN GIURISPRUDENZA", 540, 1130, 7);
+
+    c.strokeStyle = "rgba(216,180,106,.6)"; c.lineWidth = 1.5;
+    c.beginPath(); c.moveTo(380, 1180); c.lineTo(510, 1180); c.moveTo(570, 1180); c.lineTo(700, 1180); c.stroke();
+    [[13, "#2456e0"], [9, "#f6efe3"], [6, "#9cc7f2"], [3, "#0b0a1f"]].forEach(([r, col]) => { c.fillStyle = col; c.beginPath(); c.arc(540, 1180, r, 0, Math.PI * 2); c.fill(); });
+
+    c.fillStyle = "#d8b46a"; c.font = '600 23px Cinzel, Georgia, serif';
+    spaced(c, "PROCLAMAZIONE", 540, 1252, 6);
+    c.textAlign = "center"; c.fillStyle = "#f6efe3"; c.font = '400 44px "EB Garamond", Garamond, Georgia, serif';
+    c.fillText(`${T.giornoCap} · ore ${T.procOre}`, 540, 1306);
+    if (CONFIG.proclamazione.luogo) { c.fillStyle = "#cfc8dd"; c.font = 'italic 400 36px "EB Garamond", Garamond, Georgia, serif'; c.fillText(CONFIG.proclamazione.luogo, 540, 1350); }
+    const fy = CONFIG.proclamazione.luogo ? 1420 : 1395;
+    c.fillStyle = "#d8b46a"; c.font = '600 23px Cinzel, Georgia, serif';
+    spaced(c, "FESTA UFFICIALE", 540, fy, 6);
+    c.textAlign = "center"; c.fillStyle = "#f6efe3"; c.font = '400 44px "EB Garamond", Garamond, Georgia, serif';
+    c.fillText(`Ore ${T.festaOra} · ${T.festaLuogo}`, 540, fy + 54);
+    c.fillStyle = "#cfc8dd"; c.font = 'italic 400 38px "EB Garamond", Garamond, Georgia, serif';
+    c.fillText(T.festaIndirizzo, 540, fy + 102);
+
+    const tx = 130, ty = 1570, tw = 820, th = 240;
+    c.save(); c.shadowColor = "rgba(0,0,0,.5)"; c.shadowBlur = 40; c.shadowOffsetY = 14;
+    c.fillStyle = "#f6efe3"; c.beginPath();
+    if (c.roundRect) c.roundRect(tx, ty, tw, th, 8); else c.rect(tx, ty, tw, th);
+    c.fill(); c.restore();
+    c.fillStyle = "#7a1730"; c.font = '600 19px Cinzel, Georgia, serif'; c.textAlign = "left";
+    const rep = "PATTO N. " + p.rep;
+    let x0 = tx + 40; [...rep].forEach((ch2) => { c.fillText(ch2, x0, ty + 50); x0 += c.measureText(ch2).width + 4; });
+    c.fillStyle = "#1d1830"; c.font = 'italic 500 46px "Bodoni Moda", Didot, Georgia, serif';
+    let nm = p.name; while (c.measureText(nm).width > 520 && nm.length > 3) nm = nm.slice(0, -2) + "…";
+    c.fillText(nm, tx + 40, ty + 106);
+    c.font = 'italic 400 28px "EB Garamond", Garamond, Georgia, serif'; c.fillStyle = "#4a4360";
+    c.fillText(shortStatus(p), tx + 40, ty + 144);
+    const sh = 70, sw = Math.min(420, sig.width / sig.height * sh);
+    c.drawImage(sig, tx + 40, ty + 150, sw, sw / (sig.width / sig.height));
+    c.strokeStyle = "rgba(29,24,48,.35)"; c.lineWidth = 1.5;
+    c.beginPath(); c.moveTo(tx + 40, ty + 218); c.lineTo(tx + 480, ty + 218); c.stroke();
+
+    const sx = tx + tw - 120, sy = ty + th / 2 + 6, ss = 190;
+    c.save(); c.translate(sx, sy); c.rotate(-12 * Math.PI / 180);
+    c.shadowColor = "rgba(0,0,0,.35)"; c.shadowBlur = 16; c.shadowOffsetY = 6;
+    c.drawImage(seal, -ss / 2, -ss / 2, ss, ss);
+    c.shadowColor = "transparent";
+    c.fillStyle = "#f0c8b0"; c.textAlign = "center";
+    c.font = 'italic 400 40px "Bodoni Moda", Didot, Georgia, serif'; c.fillText("LBS", 0, ss * .12 + 12);
+    c.font = '400 10px Cinzel, Georgia, serif'; c.fillText("DOTT.SSA", 0, ss * .24 + 10);
+    c.restore();
+
+    c.fillStyle = "#a39dc2"; c.font = '400 19px Cinzel, Georgia, serif';
+    spaced(c, "SOTTO LO SGUARDO DELL'OCCHIO · ANNO " + toRoman(year), 540, 1862, 6);
+
+    $("#share-img").src = cv.toDataURL("image/png");
+    cv.toBlob((b) => { if (job === keepJob) { currentBlob = b; showDownload(); } }, "image/png");
+  } catch (e) {
+    $("#keep").hidden = true;
+  }
+}
+function showDownload() {
+  const ok = !!(downloads && currentBlob);
+  $("#dl-img").hidden = !ok;
+  $("#hint-save").textContent = ok ? "Oppure tieni premuto sull'immagine per salvarla" : "Tieni premuto sull'immagine per salvarla";
+}
+$("#dl-img").addEventListener("click", async () => {
+  if (!downloads || !currentBlob) return;
+  try {
+    await downloads.save({ filename: "Sentenza-Dottoressa-LBS.png", data: currentBlob });
+    $("#dl-status").textContent = "Sentenza salvata. Ora non hai più scuse.";
+  } catch (e) {
+    if (e && e.code === "declined") return;
+    if (e && e.code === "rate_limited") { $("#dl-status").textContent = "Un momento, poi riprova."; return; }
+    downloads = null; showDownload();
+  }
+});
+(async () => {
+  try { if (window.claude && window.claude.use) downloads = await window.claude.use("downloads"); } catch (e) { downloads = null; }
+  showDownload();
+})();
+
 (function restore() {
-  const p = store.get("lbs-pact");
-  if (p && p.name && p.sig) { window.__pact = p; renderPact(p, false); }
+  const p = store.get(STORE_KEY);
+  if (p && p.name && p.sig && p.proc && p.festa) renderPact(p, false);
 })();
 </script>
