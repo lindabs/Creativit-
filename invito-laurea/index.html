@@ -1015,13 +1015,22 @@ async function buildKeepsake(p) {
     $("#keep").hidden = true;
   }
 }
+const standalone = () => !window.claude;
 function showDownload() {
-  const ok = !!(downloads && currentBlob);
+  const ok = !!((downloads || standalone()) && currentBlob);
   $("#dl-img").hidden = !ok;
   $("#hint-save").textContent = ok ? "Oppure tieni premuto sull'immagine per salvarla" : "Tieni premuto sull'immagine per salvarla";
 }
 $("#dl-img").addEventListener("click", async () => {
-  if (!downloads || !currentBlob) return;
+  if (!currentBlob) return;
+  if (!downloads && standalone()) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(currentBlob);
+    a.download = "Sentenza-Dottoressa-LBS.png";
+    document.body.append(a); a.click(); a.remove();
+    return;
+  }
+  if (!downloads) return;
   try {
     await downloads.save({ filename: "Sentenza-Dottoressa-LBS.png", data: currentBlob });
     $("#dl-status").textContent = "Sentenza salvata. Ora non hai più scuse.";

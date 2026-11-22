@@ -1,0 +1,1068 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La Sentenza di LBS</title>
+<meta name="description" content="L'Universo ha emesso una sentenza che ti riguarda. Apri, tocca l'occhio e firma il patto.">
+<meta property="og:title" content="L'Universo ha emesso una sentenza che ti riguarda">
+<meta property="og:description" content="Tocca l'occhio, scopri la sentenza e firma il patto con la Dottoressa LBS.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0a1f">
+<style>[hidden]{display:none!important}body{margin:0}img{max-width:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+</head>
+<body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400;1,6..96,500&family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+/* Layout: a staged ritual (the eye, then the card draw) that opens onto one column: the verdict, the day's programme, the short Codice, the countdown, the pact and a keepsake image. Single committed night look. */
+:root {
+  --night: #0b0a1f;
+  --night-2: #15133a;
+  --gold: #d8b46a;
+  --gold-hi: #f1dfae;
+  --line: rgba(216, 180, 106, .32);
+  --cobalt: #2456e0;
+  --ice: #9cc7f2;
+  --ivory: #f6efe3;
+  --ivory-dim: #cfc8dd;
+  --muted: #a39dc2;
+  --ink: #1d1830;
+  --wine: #7a1730;
+  --alert: #ff9fb0;
+  --f-display: "Bodoni Moda", "Bodoni 72", Didot, Georgia, serif;
+  --f-label: "Cinzel", "Trajan Pro", Georgia, serif;
+  --f-body: "EB Garamond", Garamond, Georgia, serif;
+  color-scheme: dark;
+}
+html { background: var(--night); }
+body {
+  background: radial-gradient(120% 80% at 50% 0%, var(--night-2) 0%, var(--night) 60%) fixed, var(--night);
+  color: var(--ivory);
+  font-family: var(--f-body);
+  font-size: 18px;
+  line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  overflow-x: hidden;
+}
+#sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+main { position: relative; z-index: 1; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 4px; }
+
+.eyebrow {
+  font-family: var(--f-label);
+  font-size: 12px;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0;
+}
+h1, h2, h3 { text-wrap: balance; font-weight: 400; margin: 0; }
+.lead { font-style: italic; font-size: 21px; color: var(--ivory-dim); margin: 0; max-width: 32ch; }
+
+/* ---------- Ritual ---------- */
+.ritual { min-height: 100svh; display: grid; place-items: center; text-align: center; padding-block: 48px; }
+.stage { display: grid; justify-items: center; gap: 18px; width: 100%; max-width: 760px; }
+.stage.enter { animation: rise .8s ease both; }
+.greet { font-family: var(--f-display); font-style: italic; font-size: clamp(42px, 11vw, 88px); line-height: 1; color: var(--ivory); }
+.greet b { font-weight: 500; color: var(--gold-hi); }
+.eye-btn { background: none; border: 0; padding: 0; cursor: pointer; width: min(330px, 82vw); margin-top: 0; border-radius: 50%; }
+.eye-svg { width: 100%; height: auto; display: block; overflow: visible; transition: transform .7s cubic-bezier(.2,.8,.2,1), filter .7s; }
+.eye-btn:hover .eye-svg { filter: drop-shadow(0 0 18px rgba(216,180,106,.35)); }
+.eye-btn.opening .eye-svg { transform: scale(1.35); filter: drop-shadow(0 0 40px rgba(241,223,174,.8)); }
+.lid { transform-box: view-box; transform-origin: 160px 130px; transition: transform .09s ease-in; }
+.lid.blink { transform: scaleY(.06); }
+.rays line { stroke: var(--gold); stroke-linecap: round; }
+.rays { transform-box: view-box; transform-origin: 160px 130px; animation: spin 80s linear infinite; }
+.hint-wrap { display: grid; justify-items: center; gap: 6px; margin-top: 6px; }
+.hint {
+  display: grid; justify-items: center; gap: 2px; padding: 12px 26px; cursor: pointer;
+  border: 1px solid var(--gold); border-radius: 999px; background: rgba(216,180,106,.12);
+  animation: beckon 2.2s ease-in-out infinite; transition: background .2s;
+}
+.hint:hover { background: rgba(216,180,106,.24); }
+.hint b { font-family: var(--f-label); font-weight: 600; font-size: 16px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-hi); }
+.hint small { font-style: italic; font-size: 16px; color: var(--ivory-dim); }
+.hint-arrow { color: var(--gold); font-size: 24px; line-height: 1; animation: bob 1.6s ease-in-out infinite; }
+@keyframes beckon { 0%, 100% { box-shadow: 0 0 0 0 rgba(216,180,106,0); } 50% { box-shadow: 0 0 26px 3px rgba(216,180,106,.45); } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+.linkish { background: none; border: 0; padding: 6px; cursor: pointer; color: var(--muted); font-size: 15px; text-decoration: underline; text-underline-offset: 4px; }
+.linkish:hover { color: var(--gold-hi); }
+
+.stage h2 { font-family: var(--f-display); font-size: clamp(36px, 8vw, 60px); line-height: 1.05; }
+.deck { display: flex; justify-content: center; align-items: center; gap: clamp(10px, 3vw, 22px); margin-block: 22px 6px; min-height: clamp(170px, 50vw, 450px); }
+.tarot {
+  width: clamp(90px, 26vw, 168px); aspect-ratio: 200 / 340; max-width: 100%;
+  background: none; border: 0; padding: 0; cursor: pointer; perspective: 1100px;
+  transition: transform .35s ease, opacity .45s ease, width .6s cubic-bezier(.2,.8,.2,1);
+}
+.tarot:nth-child(1) { transform: rotate(-7deg) translateY(12px); }
+.tarot:nth-child(3) { transform: rotate(7deg) translateY(12px); }
+.tarot:hover { transform: translateY(-12px); }
+.tarot.gone { opacity: 0; transform: scale(.85) translateY(40px); pointer-events: none; }
+.tarot.chosen { width: clamp(200px, 60vw, 264px); transform: none; cursor: default; }
+.tarot-inner { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 1s cubic-bezier(.3,.7,.2,1); }
+.tarot.flipped .tarot-inner { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 12px; }
+.face svg { width: 100%; height: 100%; display: block; border-radius: 12px; box-shadow: 0 14px 34px rgba(0,0,0,.55); }
+.front { transform: rotateY(180deg); }
+.tarot.flipped .front svg { box-shadow: 0 0 0 1px rgba(241,223,174,.4), 0 0 60px rgba(216,180,106,.45); }
+.fate { font-style: italic; font-size: 20px; color: var(--gold-hi); margin: 0; max-width: 34ch; animation: rise .8s ease both; }
+
+.cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  font-family: var(--f-label); font-size: 13px; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; text-align: center;
+  padding: 15px 26px; border: 1px solid var(--gold); color: var(--gold-hi); background: rgba(216,180,106,.08);
+  cursor: pointer; transition: background .25s, color .25s;
+}
+.cta:hover { background: var(--gold); color: var(--night); }
+.cta.solid { background: var(--gold); color: var(--night); }
+.cta.solid:hover { background: var(--gold-hi); }
+.cta[hidden] { display: none !important; }
+
+/* ---------- Verdict ---------- */
+.verdict { max-width: 720px; margin-inline: auto; display: grid; gap: 88px; padding-block: 56px 96px; animation: rise .9s ease both; }
+.title-block { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 32px; align-items: center; }
+.title-block .mini-card svg { width: 100%; height: auto; display: block; border-radius: 10px; box-shadow: 0 0 50px rgba(216,180,106,.25); transform: rotate(-4deg); }
+.title-block > div { display: grid; gap: 12px; min-width: 0; }
+.dott { font-family: var(--f-display); font-size: clamp(30px, 6vw, 44px); line-height: 1; color: var(--ivory); }
+.dott em { display: block; font-style: italic; font-weight: 500; font-size: clamp(84px, 20vw, 150px); line-height: .9; color: var(--gold-hi); letter-spacing: -.02em; }
+.degree { margin: 0; font-family: var(--f-label); font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--ivory-dim); }
+
+.section-head { display: grid; gap: 10px; text-align: center; justify-items: center; margin-bottom: 28px; }
+.section-head h2 { font-family: var(--f-display); font-size: clamp(32px, 7vw, 48px); line-height: 1.05; }
+.section-head p { margin: 0; font-style: italic; color: var(--muted); max-width: 44ch; }
+.section-head p strong { color: var(--gold-hi); font-weight: 500; }
+
+.program { list-style: none; margin: 0; padding: 0; display: grid; }
+.program li { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 20px; padding-block: 22px; border-top: 1px solid var(--line); }
+.program li:last-child { border-bottom: 1px solid var(--line); }
+.program .time { margin: 0; font-family: var(--f-display); font-size: 30px; line-height: 1.1; color: var(--gold-hi); font-variant-numeric: lining-nums tabular-nums; }
+.program h3 { font-family: var(--f-label); font-size: 14px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+.program p { margin: 0; }
+.program b { font-weight: 500; color: var(--ivory); }
+.program .aside { color: var(--muted); font-style: italic; font-size: 17px; }
+.text-link { display: inline-block; margin-top: 6px; color: var(--ice); font-style: italic; text-underline-offset: 4px; }
+.text-link:hover { color: var(--gold-hi); }
+
+.code {
+  position: relative; padding: clamp(24px, 6vw, 48px);
+  background: linear-gradient(180deg, rgba(21,19,58,.92), rgba(11,10,31,.92));
+  border: 1px solid var(--line); outline: 1px solid var(--line); outline-offset: -9px;
+}
+.code .section-head { margin-bottom: 18px; }
+.art { display: grid; gap: 6px; padding-block: 18px; border-top: 1px solid rgba(216,180,106,.16); }
+.art h3 { font-family: var(--f-label); font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+.art h3 span { color: var(--gold-hi); margin-right: .6em; }
+.art p { margin: 0; font-size: 19px; max-width: 60ch; }
+.final { border-top: 1px solid rgba(216,180,106,.16); padding-top: 24px; text-align: center; display: grid; gap: 4px; }
+.final p { margin: 0; font-style: italic; color: var(--ivory-dim); }
+.final .sig { font-family: var(--f-display); font-style: italic; font-size: 22px; color: var(--gold-hi); margin-top: 8px; }
+
+.count-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; text-align: center; }
+.count-grid div { display: grid; gap: 4px; padding-block: 18px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.count-grid b { font-family: var(--f-display); font-weight: 400; font-size: clamp(38px, 10vw, 72px); line-height: 1; font-variant-numeric: lining-nums tabular-nums; color: var(--ivory); }
+.count-grid span { font-family: var(--f-label); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
+.count-done { text-align: center; font-family: var(--f-display); font-style: italic; font-size: 28px; color: var(--gold-hi); margin: 0; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 28px; }
+
+/* ---------- Pact ---------- */
+.pact-form { display: grid; gap: 26px; }
+.field { display: grid; gap: 8px; }
+.field > label, .field > .lbl { font-family: var(--f-label); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+.field > .lbl small { display: block; font-family: var(--f-body); font-size: 16px; letter-spacing: 0; text-transform: none; font-style: italic; color: var(--muted); margin-top: 2px; }
+.field input[type="text"], .field textarea {
+  background: transparent; border: 0; border-bottom: 1px solid var(--line); color: var(--ivory);
+  font-family: var(--f-body); font-size: 21px; padding: 8px 0; width: 100%; border-radius: 0; resize: vertical;
+}
+.field input[type="text"]:focus, .field textarea:focus { outline: none; border-bottom-color: var(--gold-hi); }
+.field input::placeholder, .field textarea::placeholder { color: rgba(163,157,194,.6); font-style: italic; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.opt { position: relative; display: block; cursor: pointer; }
+.opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.opt span { display: block; padding: 14px 16px; border: 1px solid var(--line); text-align: center; transition: border-color .2s, background .2s; }
+.opt b { font-family: var(--f-display); font-weight: 500; font-size: 21px; }
+.opt input:checked + span { border-color: var(--gold-hi); background: rgba(216,180,106,.12); }
+.opt input:checked + span b::before { content: "✓ "; color: var(--gold-hi); }
+.opt input:focus-visible + span { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
+.warn { margin: 0; font-style: italic; color: var(--alert); text-align: center; }
+.pad-wrap { position: relative; }
+#pad {
+  display: block; width: 100%; height: 160px; touch-action: none; cursor: crosshair; border-radius: 3px;
+  background: linear-gradient(to bottom, transparent 74%, rgba(29,24,48,.35) 74%, rgba(29,24,48,.35) calc(74% + 1px), transparent calc(74% + 1px)), var(--ivory);
+}
+.pad-ph { position: absolute; left: 16px; bottom: 18px; color: rgba(29,24,48,.45); font-style: italic; pointer-events: none; font-size: 17px; }
+.pad-tools { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.pad-tools small { color: var(--muted); font-style: italic; font-size: 15px; }
+.err { margin: 0; color: var(--alert); font-style: italic; min-height: 1.4em; text-align: center; }
+
+.pact-actions { display: grid; gap: 14px; justify-items: center; text-align: center; }
+.last-step { display: grid; gap: 14px; justify-items: center; width: 100%; margin-top: 0; padding: 28px clamp(18px, 5vw, 36px); border: 1px solid var(--gold); background: rgba(216,180,106,.07); }
+.last-step .eyebrow { color: var(--gold-hi); }
+.last-text { margin: 0; font-size: 20px; color: var(--ivory); max-width: 34ch; }
+.last-text strong { color: var(--gold-hi); font-weight: 500; }
+.cta.big { font-size: 15px; padding: 20px 26px; width: min(100%, 420px); animation: glow 2.2s ease-in-out infinite; }
+.small-links { margin-top: 4px; gap: 4px 18px; }
+@keyframes glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(216,180,106,0); } 50% { box-shadow: 0 0 28px 4px rgba(216,180,106,.45); } }
+.pact-actions .row { margin-top: 0; }
+.status { margin: 0; color: var(--gold-hi); font-style: italic; min-height: 1.4em; }
+#copy-fallback { width: 100%; min-height: 140px; background: var(--night-2); color: var(--ivory); border: 1px solid var(--line); font-family: var(--f-body); font-size: 16px; padding: 10px; }
+.note { margin: 0; color: var(--muted); font-style: italic; font-size: 15px; text-align: center; max-width: 52ch; margin-inline: auto; }
+
+.keep { display: grid; gap: 12px; justify-items: center; width: 100%; margin-top: 40px; animation: rise .7s ease both; }
+.keep h3 { font-family: var(--f-display); font-size: clamp(28px, 6vw, 38px); line-height: 1.05; }
+.keep p { margin: 0; color: var(--ivory-dim); font-style: italic; max-width: 40ch; }
+#share-img { width: min(250px, 62vw); height: auto; display: block; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0,0,0,.6), 0 0 60px rgba(216,180,106,.15); -webkit-touch-callout: default; }
+.keep .hint-save { font-family: var(--f-label); font-style: normal; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-hi); }
+
+footer { text-align: center; display: grid; gap: 6px; justify-items: center; padding-bottom: 24px; }
+footer p { margin: 0; font-family: var(--f-label); font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes pulse { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes stamp { from { opacity: 0; transform: rotate(-30deg) scale(2.4); } to { opacity: 1; transform: rotate(-12deg) scale(1); } }
+
+@media (max-width: 560px) {
+  .title-block { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 24px; }
+  .title-block .mini-card { width: 150px; }
+  .program li { grid-template-columns: 1fr; gap: 6px; }
+  .program .time { font-size: 28px; }
+  .verdict { gap: 72px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+</style>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<main>
+  <section class="ritual" id="ritual">
+    <div class="stage" id="stage-eye">
+      <p class="eyebrow">Tribunale dell'Universo · Atto di convocazione</p>
+      <h1 class="greet" id="greet">Ciao,</h1>
+      <p class="lead">l'Universo ha emesso una sentenza che ti riguarda.</p>
+      <div class="hint-wrap">
+        <button class="hint" id="hint-btn" type="button"><b>Tocca l'occhio</b><small>per aprire la sentenza</small></button>
+        <span class="hint-arrow" aria-hidden="true">↓</span>
+      </div>
+      <button class="eye-btn" id="eye-btn" type="button" aria-label="Apri l'occhio e scopri la sentenza">
+        <svg class="eye-svg" viewBox="0 0 320 260" aria-hidden="true">
+          <defs>
+            <clipPath id="almond"><path d="M52 130 Q160 20 268 130 Q160 240 52 130 Z"/></clipPath>
+            <radialGradient id="glass" cx="38%" cy="32%" r="75%">
+              <stop offset="0" stop-color="#4a7dff"/>
+              <stop offset="1" stop-color="#0e2a86"/>
+            </radialGradient>
+          </defs>
+          <g class="rays" id="rays"></g>
+          <g class="lid" id="lid">
+            <path d="M52 130 Q160 20 268 130 Q160 240 52 130 Z" fill="#f6efe3"/>
+            <g clip-path="url(#almond)">
+              <g id="iris">
+                <circle cx="160" cy="130" r="47" fill="url(#glass)"/>
+                <circle cx="160" cy="130" r="33" fill="#f6efe3"/>
+                <circle cx="160" cy="130" r="22" fill="#8fc3f5"/>
+                <circle cx="160" cy="130" r="11" fill="#0b0a1f"/>
+                <circle cx="150" cy="118" r="5" fill="#ffffff" opacity=".85"/>
+              </g>
+            </g>
+            <path d="M52 130 Q160 20 268 130 Q160 240 52 130 Z" fill="none" stroke="#d8b46a" stroke-width="3"/>
+            <g id="lashes" stroke="#d8b46a" stroke-width="2.4" stroke-linecap="round"></g>
+          </g>
+        </svg>
+      </button>
+      <button class="linkish" id="skip" type="button">Salta il rituale e leggi l'invito</button>
+    </div>
+
+    <div class="stage" id="stage-cards" hidden>
+      <p class="eyebrow">Udienza preliminare</p>
+      <h2>Scegli una carta</h2>
+      <p class="lead">Il destino ha già deciso. Tu fai finta di scegliere.</p>
+      <div class="deck" id="deck"></div>
+      <p class="fate" id="fate" hidden>Era scritto. Qualunque carta avessi scelto, sarebbe uscita lei.</p>
+      <button class="cta solid" id="to-verdict" type="button" hidden>Leggi la sentenza</button>
+    </div>
+  </section>
+
+  <div class="verdict" id="verdict" hidden>
+    <section class="title-block" aria-labelledby="dott">
+      <div class="mini-card" id="mini-card"></div>
+      <div>
+        <p class="eyebrow">XI · La Giustizia ha parlato</p>
+        <h2 class="dott" id="dott">Dottoressa <em>LBS</em></h2>
+        <p class="degree">Laurea in Giurisprudenza</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="prog-title">
+      <div class="section-head">
+        <p class="eyebrow">Ordine del giorno</p>
+        <h2 id="prog-title">Programma di <span data-k="giorno"></span></h2>
+      </div>
+      <ol class="program">
+        <li>
+          <p class="time" data-k="procOre"></p>
+          <div>
+            <h3>Proclamazione</h3>
+            <p><b data-k="procLuogo"></b>, <span data-k="procIndirizzo"></span></p>
+            <p class="aside">Il momento solenne in cui LBS diventa Dottoressa.</p>
+            <a class="text-link" id="maps-proc" target="_blank" rel="noopener">Apri in Google Maps</a>
+          </div>
+        </li>
+        <li>
+          <p class="time" data-k="festaOra"></p>
+          <div>
+            <h3>Festa ufficiale</h3>
+            <p><b data-k="festaLuogo"></b>, <span data-k="festaIndirizzo"></span></p>
+            <a class="text-link" id="maps" target="_blank" rel="noopener">Apri in Google Maps</a>
+          </div>
+        </li>
+      </ol>
+      <div class="row">
+        <a class="cta" id="gcal-proc" target="_blank" rel="noopener">Proclamazione in calendario</a>
+        <a class="cta" id="gcal-festa" target="_blank" rel="noopener">Festa in calendario</a>
+      </div>
+    </section>
+
+    <section class="code" aria-labelledby="code-title">
+      <div class="section-head">
+        <p class="eyebrow">Codice dell'Universo</p>
+        <h2 id="code-title">Libro I. Della laurea</h2>
+      </div>
+      <article class="art">
+        <h3><span>Art. 1</span>Della convocazione</h3>
+        <p>Il <span data-k="giornoBreve"></span> l'Universo proclama LBS Dottoressa in Giurisprudenza, e la tua presenza è richiesta.</p>
+      </article>
+      <article class="art">
+        <h3><span>Art. 2</span>Dei festeggiamenti</h3>
+        <p>Alle <span data-k="festaOra"></span>, da <span data-k="festaLuogo"></span>, la presenza è caldamente imposta.</p>
+      </article>
+      <article class="art">
+        <h3><span>Art. 3</span>Dell'abito</h3>
+        <p>È vietato, a pena di nullità, essere più belli della Dottoressa: il suo outfit è fatto notorio.</p>
+      </article>
+      <article class="art">
+        <h3><span>Art. 4</span>Del rullino</h3>
+        <p>Alla festa ci saranno delle missioni da compiere, che scoprirai solo sul momento: soggetto principale, la Dottoressa.</p>
+      </article>
+      <article class="art">
+        <h3><span>Art. 5</span>Del malocchio</h3>
+        <p>Chi non conferma entro il <span data-k="rsvp"></span> si espone a malocchio di primo grado; chi conferma subito gode del favore delle stelle.</p>
+      </article>
+      <div class="final">
+        <p>La presente sentenza è inappellabile.</p>
+        <p class="sig">Il Cancelliere Cosmico</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="count-title">
+      <div class="section-head">
+        <p class="eyebrow">Effemeridi</p>
+        <h2 id="count-title">All'allineamento dei pianeti mancano</h2>
+      </div>
+      <div class="count-grid" id="count-grid">
+        <div><b id="c-d">00</b><span>giorni</span></div>
+        <div><b id="c-h">00</b><span>ore</span></div>
+        <div><b id="c-m">00</b><span>minuti</span></div>
+        <div><b id="c-s">00</b><span>secondi</span></div>
+      </div>
+      <p class="count-done" id="count-done" hidden>I pianeti si sono allineati. È Dottoressa.</p>
+    </section>
+
+    <section aria-labelledby="pact-title">
+      <div class="section-head">
+        <p class="eyebrow">Comparsa di risposta</p>
+        <h2 id="pact-title">Il Patto con l'Universo</h2>
+        <p>Conferma entro il <strong data-k="rsvp"></strong>. Prima firmi, più le stelle ti saranno favorevoli.</p>
+      </div>
+
+      <form class="pact-form" id="pact-form" novalidate>
+        <div class="field">
+          <label for="p-name">Nome e cognome</label>
+          <input type="text" id="p-name" autocomplete="name" placeholder="Come ti chiama l'Universo">
+        </div>
+        <div class="field">
+          <span class="lbl" id="proc-lbl">Proclamazione<small><span data-k="giornoCap"></span>, ore <span data-k="procOre"></span>, <span data-k="procLuogo"></span></small></span>
+          <div class="choices" role="radiogroup" aria-labelledby="proc-lbl">
+            <label class="opt"><input type="radio" name="proc" id="proc-si" value="si"><span><b>Ci sarò</b></span></label>
+            <label class="opt"><input type="radio" name="proc" id="proc-no" value="no"><span><b>Non ci sarò</b></span></label>
+          </div>
+        </div>
+        <div class="field">
+          <span class="lbl" id="festa-lbl">Festa ufficiale<small>Ore <span data-k="festaOra"></span>, <span data-k="festaLuogo"></span>, <span data-k="festaIndirizzo"></span></small></span>
+          <div class="choices" role="radiogroup" aria-labelledby="festa-lbl">
+            <label class="opt"><input type="radio" name="festa" id="festa-si" value="si"><span><b>Ci sarò</b></span></label>
+            <label class="opt"><input type="radio" name="festa" id="festa-no" value="no"><span><b>Non ci sarò</b></span></label>
+          </div>
+        </div>
+        <p class="warn" id="warn" hidden>L'occhio ti sta guardando. Vuoi davvero sfidare il destino?</p>
+        <div class="field">
+          <label for="p-msg">Un messaggio per la Dottoressa (facoltativo)</label>
+          <textarea id="p-msg" rows="2" placeholder="Una profezia, un augurio, una minaccia affettuosa"></textarea>
+        </div>
+        <div class="field">
+          <span class="lbl">Firma della parte</span>
+          <div class="pad-wrap">
+            <canvas id="pad" aria-label="Spazio per la firma: disegna con il dito o il mouse"></canvas>
+            <span class="pad-ph" id="pad-ph">Firma qui con il dito</span>
+          </div>
+          <div class="pad-tools">
+            <small>La firma comparirà sul patto e sulla tua sentenza.</small>
+            <button type="button" class="linkish" id="pad-clear">Cancella</button>
+          </div>
+        </div>
+        <p class="err" id="err" role="alert"></p>
+        <div class="row" style="margin-top:0"><button type="submit" class="cta solid">Sigilla il patto</button></div>
+      </form>
+
+      <div class="pact-actions" id="pact-actions" hidden>
+        <div class="last-step">
+          <p class="eyebrow">Patto sigillato · Ultimo passo</p>
+          <p class="last-text" id="send-note"></p>
+          <a class="cta solid big" id="send-wa" target="_blank" rel="noopener" hidden>Invia il patto a LBS su WhatsApp</a>
+          <button type="button" class="cta solid big" id="copy-pact">Copia il testo del patto</button>
+          <p class="status" id="copy-status" role="status"></p>
+          <textarea id="copy-fallback" readonly hidden aria-label="Testo del patto da copiare"></textarea>
+        </div>
+
+        <div class="keep" id="keep">
+          <p class="eyebrow">Da conservare</p>
+          <h3>La tua sentenza</h3>
+          <p>Dentro ci sono orari e indirizzi: salvala nelle foto e non te li scorderai.</p>
+          <img id="share-img" alt="La tua sentenza: carta della Giustizia, Dottoressa LBS, il programma del giorno e la tua firma" hidden>
+          <p class="hint-save" id="hint-save">Tieni premuto sull'immagine per salvarla</p>
+          <button type="button" class="cta" id="dl-img" hidden>Scarica l'immagine</button>
+          <p class="status" id="dl-status" role="status"></p>
+        </div>
+
+        <div class="row small-links">
+          <button type="button" class="linkish" id="copy-alt" hidden>Non usi WhatsApp? Copia il testo</button>
+          <button type="button" class="linkish" id="edit-pact">Modifica il patto</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Sotto lo sguardo dell'occhio</p>
+      <p id="roman-year"></p>
+    </footer>
+  </div>
+</main>
+
+<script>
+/* =========================================================
+   CONFIGURAZIONE — modifica solo questa parte
+   ========================================================= */
+const CONFIG = {
+  proclamazione: { inizio: "2026-12-04T10:00:00", fine: "2026-12-04T12:00:00", luogo: "Palazzo Bo", indirizzo: "Via 8 Febbraio, Padova", mappa: "Palazzo Bo, Padova" },
+  festa: { inizio: "2026-12-04T19:00:00", fine: "2026-12-04T23:30:00", luogo: "Agli Amici", indirizzo: "Via Belzoni 22, Padova", mappa: "Agli Amici, Via Belzoni 22, Padova" },
+  rsvpEntro: "2026-11-30",
+  whatsapp: "393461250608"   // numero con prefisso internazionale, senza + e spazi
+};
+
+const $ = (s) => document.querySelector(s);
+const pad2 = (n) => String(n).padStart(2, "0");
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const STORE_KEY = "lbs-pact-v2";
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+
+/* ---------- Testi dalla configurazione ---------- */
+const P0 = new Date(CONFIG.proclamazione.inizio), P1 = new Date(CONFIG.proclamazione.fine);
+const F0 = new Date(CONFIG.festa.inizio), F1 = new Date(CONFIG.festa.fine);
+const hm = (d) => d.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
+const giorno = P0.toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" });
+const T = {
+  giorno,
+  giornoCap: cap(giorno),
+  giornoBreve: P0.toLocaleDateString("it-IT", { day: "numeric", month: "long" }),
+  procOre: hm(P0) + "–" + hm(P1),
+  procOreBreve: P0.getHours() + "–" + P1.getHours(),
+  procLuogo: CONFIG.proclamazione.luogo,
+  procIndirizzo: CONFIG.proclamazione.indirizzo,
+  festaOra: hm(F0),
+  festaLuogo: CONFIG.festa.luogo,
+  festaIndirizzo: CONFIG.festa.indirizzo,
+  rsvp: new Date(CONFIG.rsvpEntro + "T23:59:59").toLocaleDateString("it-IT", { day: "numeric", month: "long" })
+};
+document.querySelectorAll("[data-k]").forEach((el) => { el.textContent = T[el.dataset.k] || ""; });
+
+function toRoman(n) {
+  const m = [[1000,"M"],[900,"CM"],[500,"D"],[400,"CD"],[100,"C"],[90,"XC"],[50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]];
+  let out = "";
+  for (const [v, s] of m) while (n >= v) { out += s; n -= v; }
+  return out;
+}
+const year = P0.getFullYear();
+$("#roman-year").textContent = "Anno " + toRoman(year);
+
+/* ---------- Nome dell'invitato dal link (#Giulia, #Zia-Maria) ---------- */
+function guestName() {
+  let h = "";
+  try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+  return h.split(/[-_ ]+/).filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1).toLowerCase()).join(" ");
+}
+const guest = guestName();
+if (guest) {
+  $("#greet").textContent = "";
+  $("#greet").append("Ciao ", Object.assign(document.createElement("b"), { textContent: guest }), ",");
+  $("#p-name").value = guest;
+}
+
+/* ---------- Carte e sigillo (SVG) ---------- */
+function justiceSVG(label, noText) {
+  return `<svg viewBox="0 0 200 340" xmlns="http://www.w3.org/2000/svg" ${label ? 'role="img" aria-label="Carta dei tarocchi: XI, La Giustizia"' : 'aria-hidden="true"'}>
+  <rect width="200" height="340" rx="12" fill="#0f0d2e"/>
+  <rect x="7" y="7" width="186" height="326" rx="8" fill="none" stroke="#d8b46a" stroke-width="1.5"/>
+  <rect x="12" y="12" width="176" height="316" rx="6" fill="none" stroke="#d8b46a" stroke-width=".6" opacity=".6"/>
+  ${noText ? "" : '<text x="100" y="38" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="18" letter-spacing="3" fill="#f1dfae">XI</text>'}
+  <line x1="72" y1="46" x2="128" y2="46" stroke="#d8b46a" stroke-width=".6"/>
+  <rect x="22" y="56" width="156" height="226" fill="#15133a"/>
+  <g fill="#f1dfae"><circle cx="40" cy="70" r="1"/><circle cx="58" cy="92" r=".8"/><circle cx="150" cy="70" r="1"/><circle cx="166" cy="94" r=".8"/><circle cx="128" cy="64" r=".7"/><circle cx="72" cy="66" r=".7"/></g>
+  <circle cx="100" cy="80" r="9" fill="#f1dfae"/><circle cx="104" cy="77" r="8" fill="#15133a"/>
+  <path d="M30 112 Q100 50 170 112" fill="none" stroke="#d8b46a" stroke-width="1.2"/>
+  <rect x="46" y="112" width="108" height="150" fill="#7a1730" opacity=".7"/>
+  <rect x="30" y="112" width="16" height="150" fill="#1c1a52" stroke="#d8b46a" stroke-width=".8"/>
+  <rect x="154" y="112" width="16" height="150" fill="#1c1a52" stroke="#d8b46a" stroke-width=".8"/>
+  <rect x="27" y="106" width="22" height="6" fill="#d8b46a"/><rect x="151" y="106" width="22" height="6" fill="#d8b46a"/>
+  <rect x="72" y="126" width="56" height="128" rx="3" fill="#24205e" stroke="#d8b46a" stroke-width=".8"/>
+  <circle cx="72" cy="126" r="3" fill="#d8b46a"/><circle cx="128" cy="126" r="3" fill="#d8b46a"/>
+  <path d="M100 134 L62 262 L138 262 Z" fill="#2456e0"/>
+  <path d="M86 136 Q100 129 114 136 L134 262 L123 262 L104 152 L96 152 L77 262 L66 262 Z" fill="#7a1730"/>
+  <line x1="100" y1="152" x2="100" y2="262" stroke="#d8b46a" stroke-width=".8"/>
+  <path d="M90 142 L70 176" stroke="#2456e0" stroke-width="6" stroke-linecap="round"/>
+  <path d="M110 142 L130 176" stroke="#2456e0" stroke-width="6" stroke-linecap="round"/>
+  <polygon points="67,70 70,60 73,70" fill="#e9e4f5"/>
+  <line x1="70" y1="68" x2="70" y2="166" stroke="#e9e4f5" stroke-width="3"/>
+  <line x1="61" y1="166" x2="79" y2="166" stroke="#d8b46a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="70" y1="166" x2="70" y2="181" stroke="#7a1730" stroke-width="3"/>
+  <circle cx="70" cy="184" r="3" fill="#d8b46a"/>
+  <circle cx="70" cy="175" r="4" fill="#f3e2c7"/>
+  <line x1="130" y1="174" x2="130" y2="150" stroke="#d8b46a" stroke-width="1.5"/>
+  <line x1="112" y1="150" x2="148" y2="150" stroke="#d8b46a" stroke-width="1.8" stroke-linecap="round"/>
+  <g stroke="#d8b46a" stroke-width=".7"><line x1="112" y1="150" x2="105" y2="171"/><line x1="112" y1="150" x2="119" y2="171"/><line x1="148" y1="150" x2="141" y2="171"/><line x1="148" y1="150" x2="155" y2="171"/></g>
+  <path d="M103 171 Q112 180 121 171 Z" fill="#d8b46a"/><path d="M139 171 Q148 180 157 171 Z" fill="#d8b46a"/>
+  <circle cx="130" cy="175" r="4" fill="#f3e2c7"/>
+  <circle cx="100" cy="118" r="11" fill="#f3e2c7"/>
+  <path d="M88 124 Q87 105 100 105 Q113 105 112 124 L112 129 Q107 124 108 116 Q100 111 92 116 Q93 124 88 129 Z" fill="#1b1430"/>
+  <path d="M88 107 L91 96 L95 103 L100 92 L105 103 L109 96 L112 107 Z" fill="#d8b46a"/>
+  <circle cx="100" cy="101.5" r="3.4" fill="#2456e0"/><circle cx="100" cy="101.5" r="2.3" fill="#f6efe3"/><circle cx="100" cy="101.5" r="1.5" fill="#9cc7f2"/><circle cx="100" cy="101.5" r=".8" fill="#0b0a1f"/>
+  <rect x="22" y="262" width="156" height="20" fill="#1c1a52"/>
+  <rect x="22" y="56" width="156" height="226" fill="none" stroke="#d8b46a" stroke-width=".8"/>
+  ${noText ? "" : '<text x="100" y="312" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="13" letter-spacing="2.5" fill="#f1dfae">LA GIUSTIZIA</text>'}
+</svg>`;
+}
+function backSVG() {
+  let rays = "";
+  for (let i = 0; i < 24; i++) {
+    const a = (i / 24) * Math.PI * 2, r1 = 44, r2 = i % 2 ? 62 : 74;
+    rays += `<line x1="${(100 + Math.cos(a) * r1).toFixed(1)}" y1="${(170 + Math.sin(a) * r1).toFixed(1)}" x2="${(100 + Math.cos(a) * r2).toFixed(1)}" y2="${(170 + Math.sin(a) * r2).toFixed(1)}"/>`;
+  }
+  const star = (x, y, s) => `<path d="M${x} ${y - s} L${x + s * .25} ${y - s * .25} L${x + s} ${y} L${x + s * .25} ${y + s * .25} L${x} ${y + s} L${x - s * .25} ${y + s * .25} L${x - s} ${y} L${x - s * .25} ${y - s * .25} Z" fill="#f1dfae"/>`;
+  return `<svg viewBox="0 0 200 340" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <rect width="200" height="340" rx="12" fill="#0f0d2e"/>
+  <rect x="7" y="7" width="186" height="326" rx="8" fill="none" stroke="#d8b46a" stroke-width="1.5"/>
+  <rect x="12" y="12" width="176" height="316" rx="6" fill="none" stroke="#d8b46a" stroke-width=".6" opacity=".6"/>
+  <circle cx="100" cy="52" r="9" fill="#f1dfae"/><circle cx="104" cy="49" r="8" fill="#0f0d2e"/>
+  ${star(36, 44, 6)}${star(164, 44, 6)}${star(36, 296, 6)}${star(164, 296, 6)}${star(54, 120, 3)}${star(150, 226, 3)}${star(148, 112, 2.5)}${star(52, 232, 2.5)}
+  <g stroke="#d8b46a" stroke-width="1" stroke-linecap="round" opacity=".8">${rays}</g>
+  <circle cx="100" cy="170" r="40" fill="none" stroke="#d8b46a" stroke-width=".8"/>
+  <circle cx="100" cy="170" r="34" fill="#2456e0"/><circle cx="100" cy="170" r="24" fill="#f6efe3"/>
+  <circle cx="100" cy="170" r="16" fill="#9cc7f2"/><circle cx="100" cy="170" r="8" fill="#0b0a1f"/>
+  <circle cx="93" cy="162" r="3" fill="#ffffff" opacity=".8"/>
+  <text x="100" y="292" text-anchor="middle" font-family="'Bodoni Moda', Didot, Georgia, serif" font-style="italic" font-size="22" letter-spacing="4" fill="#f1dfae">LBS</text>
+</svg>`;
+}
+function sealSVG(noText) {
+  let d = "";
+  for (let k = 0; k <= 72; k++) {
+    const t = (k / 72) * Math.PI * 2;
+    const r = 45 + 2.4 * Math.sin(t * 9) + 1.5 * Math.sin(t * 23 + 1);
+    d += (k ? "L" : "M") + (50 + Math.cos(t) * r).toFixed(2) + " " + (50 + Math.sin(t) * r).toFixed(2);
+  }
+  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="${d}Z" fill="#7a1730"/>
+  <circle cx="50" cy="50" r="35" fill="none" stroke="#560f20" stroke-width="3"/>
+  <circle cx="50" cy="50" r="31" fill="none" stroke="#e8b9a0" stroke-width=".6" opacity=".45"/>
+  <circle cx="50" cy="31" r="5.2" fill="#2456e0"/><circle cx="50" cy="31" r="3.4" fill="#f6efe3"/><circle cx="50" cy="31" r="2.1" fill="#9cc7f2"/><circle cx="50" cy="31" r="1" fill="#0b0a1f"/>
+  ${noText ? "" : `<text x="50" y="62" text-anchor="middle" font-family="'Bodoni Moda', Didot, Georgia, serif" font-style="italic" font-size="21" fill="#f0c8b0">LBS</text>
+  <text x="50" y="74" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="5" letter-spacing="1.5" fill="#f0c8b0" opacity=".8">DOTT.SSA</text>`}
+</svg>`;
+}
+
+const deck = $("#deck");
+for (let i = 0; i < 3; i++) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "tarot";
+  b.setAttribute("aria-label", "Scegli la carta " + (i + 1));
+  b.innerHTML = `<span class="tarot-inner"><span class="face back">${backSVG()}</span><span class="face front">${justiceSVG(true)}</span></span>`;
+  b.addEventListener("click", () => pick(b));
+  deck.append(b);
+}
+$("#mini-card").innerHTML = justiceSVG(true);
+
+let picked = false;
+function pick(card) {
+  if (picked) return;
+  picked = true;
+  const others = [...deck.children].filter((c) => c !== card);
+  others.forEach((c) => c.classList.add("gone"));
+  const t = reduceMotion ? 0 : 1;
+  setTimeout(() => {
+    others.forEach((c) => (c.hidden = true));
+    card.classList.add("chosen");
+    card.setAttribute("aria-label", "La carta scelta: XI, La Giustizia");
+    setTimeout(() => {
+      card.classList.add("flipped");
+      setTimeout(() => {
+        $("#fate").hidden = false;
+        $("#to-verdict").hidden = false;
+        $("#to-verdict").focus({ preventScroll: true });
+      }, 1050 * t);
+    }, 450 * t);
+  }, 450 * t);
+}
+
+/* ---------- L'occhio ---------- */
+(function buildEye() {
+  let s = "";
+  for (let i = 0; i < 32; i++) {
+    const a = (i / 32) * Math.PI * 2, r1 = 114, r2 = i % 2 ? 124 : 134;
+    s += `<line x1="${(160 + Math.cos(a) * r1).toFixed(1)}" y1="${(130 + Math.sin(a) * r1).toFixed(1)}" x2="${(160 + Math.cos(a) * r2).toFixed(1)}" y2="${(130 + Math.sin(a) * r2).toFixed(1)}" stroke-width="${i % 2 ? 1 : 1.8}" opacity="${i % 2 ? .5 : .85}"/>`;
+  }
+  $("#rays").innerHTML = s;
+  const A = [52, 130], C = [160, 20], B = [268, 130];
+  let l = "";
+  [.16, .25, .34, .43, .5, .57, .66, .75, .84].forEach((t) => {
+    const x = (1 - t) ** 2 * A[0] + 2 * (1 - t) * t * C[0] + t * t * B[0];
+    const y = (1 - t) ** 2 * A[1] + 2 * (1 - t) * t * C[1] + t * t * B[1];
+    const dx = 2 * (1 - t) * (C[0] - A[0]) + 2 * t * (B[0] - C[0]);
+    const dy = 2 * (1 - t) * (C[1] - A[1]) + 2 * t * (B[1] - C[1]);
+    const len = Math.hypot(dx, dy), nx = dy / len, ny = -dx / len, L = 13;
+    l += `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x + nx * L).toFixed(1)}" y2="${(y + ny * L).toFixed(1)}"/>`;
+  });
+  $("#lashes").innerHTML = l;
+})();
+
+const iris = $("#iris"), lid = $("#lid"), eyeBtn = $("#eye-btn");
+let target = { x: 0, y: 0 }, cur = { x: 0, y: 0 }, lastMove = 0;
+window.addEventListener("pointermove", (e) => {
+  const r = eyeBtn.getBoundingClientRect();
+  if (!r.width) return;
+  const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  target.x = Math.max(-1, Math.min(1, (e.clientX - cx) / (window.innerWidth / 2))) * 36;
+  target.y = Math.max(-1, Math.min(1, (e.clientY - cy) / (window.innerHeight / 2))) * 18;
+  lastMove = performance.now();
+});
+function eyeLoop(now) {
+  if (now - lastMove > 2500) {
+    target.x = Math.sin(now / 1700) * 26;
+    target.y = Math.sin(now / 2300) * 9;
+  }
+  cur.x += (target.x - cur.x) * .08;
+  cur.y += (target.y - cur.y) * .08;
+  iris.setAttribute("transform", `translate(${cur.x.toFixed(2)} ${cur.y.toFixed(2)})`);
+  if (!$("#stage-eye").hidden) requestAnimationFrame(eyeLoop);
+}
+if (!reduceMotion) requestAnimationFrame(eyeLoop);
+function blink() {
+  if ($("#stage-eye").hidden) return;
+  lid.classList.add("blink");
+  setTimeout(() => lid.classList.remove("blink"), 130);
+  setTimeout(blink, 2600 + Math.random() * 3200);
+}
+if (!reduceMotion) setTimeout(blink, 1800);
+
+eyeBtn.addEventListener("click", () => {
+  eyeBtn.classList.add("opening");
+  setTimeout(() => {
+    $("#stage-eye").hidden = true;
+    const s = $("#stage-cards");
+    s.hidden = false;
+    s.classList.add("enter");
+  }, reduceMotion ? 0 : 750);
+});
+
+$("#hint-btn").addEventListener("click", () => eyeBtn.click());
+
+function showVerdict(skipRitual) {
+  const v = $("#verdict");
+  if (skipRitual) $("#ritual").hidden = true;
+  v.hidden = false;
+  sizePad();
+  v.scrollIntoView({ behavior: reduceMotion || skipRitual ? "auto" : "smooth", block: "start" });
+}
+$("#to-verdict").addEventListener("click", () => showVerdict(false));
+$("#skip").addEventListener("click", () => showVerdict(true));
+
+/* ---------- Cielo stellato ---------- */
+(function sky() {
+  const cv = $("#sky"), ctx = cv.getContext("2d");
+  let W, H, stars = [], shoot = null;
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round((W * H) / 4200);
+    stars = Array.from({ length: n }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      r: Math.random() < .08 ? 1.5 : Math.random() * .9 + .3,
+      p: Math.random() * Math.PI * 2, s: .6 + Math.random() * 1.6,
+      gold: Math.random() < .18
+    }));
+  }
+  function frame(t) {
+    ctx.clearRect(0, 0, W, H);
+    for (const st of stars) {
+      const a = reduceMotion ? .7 : .45 + Math.sin(t / 1000 * st.s + st.p) * .35;
+      ctx.globalAlpha = Math.max(.08, a);
+      ctx.fillStyle = st.gold ? "#f1dfae" : "#dfe6ff";
+      ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2); ctx.fill();
+    }
+    if (!reduceMotion) {
+      if (!shoot && Math.random() < .004) shoot = { x: Math.random() * W * .7, y: Math.random() * H * .4, life: 0 };
+      if (shoot) {
+        shoot.life += 1;
+        const len = 90, x = shoot.x + shoot.life * 7, y = shoot.y + shoot.life * 3;
+        const g = ctx.createLinearGradient(x - len, y - len * .43, x, y);
+        g.addColorStop(0, "rgba(241,223,174,0)"); g.addColorStop(1, "rgba(241,223,174,.9)");
+        ctx.globalAlpha = 1 - shoot.life / 50;
+        ctx.strokeStyle = g; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(x - len, y - len * .43); ctx.lineTo(x, y); ctx.stroke();
+        if (shoot.life > 50) shoot = null;
+      }
+      requestAnimationFrame(frame);
+    }
+    ctx.globalAlpha = 1;
+  }
+  resize();
+  window.addEventListener("resize", () => { resize(); if (reduceMotion) frame(0); });
+  requestAnimationFrame(frame);
+})();
+
+/* ---------- Conto alla rovescia, calendario, mappa ---------- */
+function tick() {
+  let ms = P0 - new Date();
+  if (ms <= 0) { $("#count-grid").hidden = true; $("#count-done").hidden = false; return; }
+  const d = Math.floor(ms / 864e5); ms -= d * 864e5;
+  const h = Math.floor(ms / 36e5); ms -= h * 36e5;
+  const m = Math.floor(ms / 6e4); ms -= m * 6e4;
+  $("#c-d").textContent = pad2(d); $("#c-h").textContent = pad2(h);
+  $("#c-m").textContent = pad2(m); $("#c-s").textContent = pad2(Math.floor(ms / 1000));
+}
+tick(); setInterval(tick, 1000);
+
+const mapsUrl = (q) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+$("#maps").href = mapsUrl(CONFIG.festa.mappa);
+$("#maps-proc").href = mapsUrl(CONFIG.proclamazione.mappa);
+function gcal(title, a, b, details, loc) {
+  const f = (d) => d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + "T" + pad2(d.getHours()) + pad2(d.getMinutes()) + "00";
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE"
+    + "&text=" + encodeURIComponent(title)
+    + "&dates=" + f(a) + "/" + f(b) + "&ctz=Europe/Rome"
+    + "&details=" + encodeURIComponent(details)
+    + (loc ? "&location=" + encodeURIComponent(loc) : "");
+}
+$("#gcal-proc").href = gcal("Proclamazione della Dottoressa LBS", P0, P1, "Laurea in Giurisprudenza della Dottoressa LBS.", CONFIG.proclamazione.luogo + ", " + CONFIG.proclamazione.indirizzo);
+$("#gcal-festa").href = gcal("Festa di laurea della Dottoressa LBS", F0, F1, "Festa ufficiale di laurea. Dress code: non essere più belli della Dottoressa.", CONFIG.festa.luogo + ", " + CONFIG.festa.indirizzo);
+
+/* ---------- Firma ---------- */
+const pad = $("#pad"), pctx = pad.getContext("2d");
+let inked = false, drawing = false, lastPt = null, padW = 0;
+function sizePad() {
+  const r = pad.getBoundingClientRect();
+  if (!r.width || (r.width === padW && pad.width)) return;
+  padW = r.width;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  pad.width = r.width * dpr; pad.height = r.height * dpr;
+  pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  pctx.lineCap = "round"; pctx.lineJoin = "round";
+  pctx.strokeStyle = "#1d1830"; pctx.lineWidth = 2.4;
+  inked = false; $("#pad-ph").hidden = false;
+}
+function pt(e) { const r = pad.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+pad.addEventListener("pointerdown", (e) => {
+  sizePad();
+  drawing = true; lastPt = pt(e);
+  try { pad.setPointerCapture(e.pointerId); } catch (err) {}
+  pctx.beginPath(); pctx.arc(lastPt.x, lastPt.y, 1.1, 0, Math.PI * 2); pctx.fillStyle = "#1d1830"; pctx.fill();
+});
+pad.addEventListener("pointermove", (e) => {
+  if (!drawing) return;
+  const p = pt(e);
+  const mid = { x: (lastPt.x + p.x) / 2, y: (lastPt.y + p.y) / 2 };
+  pctx.beginPath(); pctx.moveTo(lastPt.x, lastPt.y); pctx.quadraticCurveTo(lastPt.x, lastPt.y, mid.x, mid.y); pctx.lineTo(p.x, p.y); pctx.stroke();
+  lastPt = p;
+  if (!inked) { inked = true; $("#pad-ph").hidden = true; }
+});
+["pointerup", "pointercancel", "pointerleave"].forEach((ev) => pad.addEventListener(ev, () => (drawing = false)));
+$("#pad-clear").addEventListener("click", () => {
+  pctx.clearRect(0, 0, pad.width, pad.height); inked = false; $("#pad-ph").hidden = false;
+});
+window.addEventListener("resize", () => { if (!inked) { padW = 0; sizePad(); } });
+
+/* ---------- Patto ---------- */
+const radioVal = (name) => { const r = document.querySelector(`input[name="${name}"]:checked`); return r ? r.value : ""; };
+document.querySelectorAll('input[name="proc"], input[name="festa"]').forEach((r) => r.addEventListener("change", () => {
+  $("#warn").hidden = !(radioVal("proc") === "no" || radioVal("festa") === "no");
+}));
+
+function shortStatus(p) {
+  if (p.proc === "si" && p.festa === "si") return "Presente alla proclamazione e alla festa";
+  if (p.proc === "si") return "Presente alla proclamazione";
+  if (p.festa === "si") return "Presente alla festa";
+  return "Assente, con dispensa delle stelle";
+}
+function messageText(p) {
+  const yn = (v) => (v === "si" ? "ci sarò ✅" : "non ci sarò ❌");
+  return `⚖️ PATTO CON L'UNIVERSO n. ${p.rep}\n`
+    + `Nome: ${p.name}\n`
+    + `🎓 Proclamazione (ore ${T.procOre}, ${T.procLuogo}): ${yn(p.proc)}\n`
+    + `🥂 Festa (ore ${T.festaOra}, ${T.festaLuogo}): ${yn(p.festa)}`
+    + (p.msg ? `\n💬 ${p.msg}` : "")
+    + `\n\nFirmato e sigillato.`;
+}
+
+let currentPact = null, currentBlob = null, downloads = null;
+function renderPact(p, fresh) {
+  currentPact = p;
+  $("#pact-form").hidden = true;
+  $("#pact-actions").hidden = false;
+  const wa = $("#send-wa");
+  if (CONFIG.whatsapp) {
+    wa.href = "https://wa.me/" + CONFIG.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(messageText(p));
+    wa.hidden = false;
+    $("#copy-pact").hidden = true;
+    $("#copy-alt").hidden = false;
+    $("#send-note").innerHTML = "Premi il pulsante e poi <strong>Invia</strong> su WhatsApp: solo così LBS riceve la tua conferma.";
+  } else {
+    wa.hidden = true;
+    $("#copy-pact").hidden = false;
+    $("#copy-alt").hidden = true;
+    $("#send-note").innerHTML = "Copia il testo del patto e <strong>incollalo nella chat con LBS</strong>: solo così riceve la tua conferma.";
+  }
+  $("#copy-status").textContent = "";
+  $("#dl-status").textContent = "";
+  $("#copy-fallback").hidden = true;
+  $("#share-img").hidden = true;
+  buildKeepsake(p);
+  if (fresh) $("#pact-actions").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+}
+
+$("#pact-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = $("#p-name").value.trim();
+  const err = $("#err");
+  const proc = radioVal("proc"), festa = radioVal("festa");
+  if (!name) { err.textContent = "Scrivi il tuo nome: l'Universo deve sapere con chi sta trattando."; $("#p-name").focus(); return; }
+  if (!proc || !festa) { err.textContent = "Dimmi se ci sarai alla proclamazione e alla festa: all'Universo servono entrambe le risposte."; return; }
+  if (!inked) { err.textContent = "Manca la firma. Senza firma il patto è nullo."; return; }
+  err.textContent = "";
+  const p = {
+    name, proc, festa,
+    msg: $("#p-msg").value.trim(),
+    sig: pad.toDataURL("image/png"),
+    rep: String(Math.floor(1000 + Math.random() * 9000)) + "/" + year
+  };
+  store.set(STORE_KEY, p);
+  renderPact(p, true);
+});
+
+const doCopy = () => {
+  if (!currentPact) return;
+  const txt = messageText(currentPact);
+  const fallback = () => {
+    const ta = $("#copy-fallback");
+    ta.value = txt; ta.hidden = false; ta.focus(); ta.select();
+    $("#copy-status").textContent = "Seleziona e copia il testo qui sotto.";
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => { $("#copy-status").textContent = "Copiato. Ora incollalo nella chat con LBS."; }, fallback);
+  } else fallback();
+};
+$("#copy-pact").addEventListener("click", doCopy);
+$("#copy-alt").addEventListener("click", doCopy);
+$("#edit-pact").addEventListener("click", () => {
+  const p = currentPact;
+  $("#pact-actions").hidden = true;
+  $("#pact-form").hidden = false;
+  if (p) {
+    $("#p-name").value = p.name;
+    $("#p-msg").value = p.msg || "";
+    $("#proc-" + p.proc).checked = true;
+    $("#festa-" + p.festa).checked = true;
+    $("#warn").hidden = !(p.proc === "no" || p.festa === "no");
+  }
+  padW = 0; sizePad();
+  $("#pact-form").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+});
+
+/* ---------- La sentenza da conservare (immagine 1080x1920) ---------- */
+function loadImg(src) {
+  return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+}
+const svgUrl = (svg, w, h) => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.replace("<svg ", `<svg width="${w}" height="${h}" `));
+function spaced(ctx, text, x, y, sp) {
+  const chars = [...text];
+  const ws = chars.map((c) => ctx.measureText(c).width);
+  let cx = x - (ws.reduce((a, b) => a + b, 0) + sp * (chars.length - 1)) / 2;
+  ctx.textAlign = "left";
+  chars.forEach((c, i) => { ctx.fillText(c, cx, y); cx += ws[i] + sp; });
+}
+async function fontsReady() {
+  if (!document.fonts || !document.fonts.load) return;
+  const loads = ['italic 500 100px "Bodoni Moda"', '400 60px "Bodoni Moda"', '600 26px "Cinzel"', '400 26px "Cinzel"', '400 40px "EB Garamond"', 'italic 400 40px "EB Garamond"']
+    .map((f) => document.fonts.load(f).catch(() => {}));
+  await Promise.race([Promise.all(loads), new Promise((r) => setTimeout(r, 2500))]);
+}
+let keepJob = 0;
+async function buildKeepsake(p) {
+  const job = ++keepJob;
+  try {
+    await fontsReady();
+    const [card, seal, sig] = await Promise.all([
+      loadImg(svgUrl(justiceSVG(false, true), 400, 680)),
+      loadImg(svgUrl(sealSVG(true), 300, 300)),
+      loadImg(p.sig)
+    ]);
+    if (job !== keepJob) return;
+    const W = 1080, H = 1920, cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    const c = cv.getContext("2d");
+    const bg = c.createRadialGradient(540, 360, 0, 540, 360, 1500);
+    bg.addColorStop(0, "#1f1c52"); bg.addColorStop(.55, "#0e0c28"); bg.addColorStop(1, "#08071a");
+    c.fillStyle = bg; c.fillRect(0, 0, W, H);
+    let seed = 7;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < 300; i++) {
+      c.globalAlpha = .2 + rnd() * .7;
+      c.fillStyle = rnd() < .2 ? "#f1dfae" : "#dfe6ff";
+      c.beginPath(); c.arc(rnd() * W, rnd() * H, rnd() < .08 ? 2.6 : .8 + rnd() * 1.3, 0, Math.PI * 2); c.fill();
+    }
+    c.globalAlpha = 1;
+    c.strokeStyle = "rgba(216,180,106,.65)"; c.lineWidth = 2; c.strokeRect(36, 36, W - 72, H - 72);
+    c.strokeStyle = "rgba(216,180,106,.3)"; c.lineWidth = 1; c.strokeRect(50, 50, W - 100, H - 100);
+
+    c.textBaseline = "alphabetic";
+    c.fillStyle = "#d8b46a"; c.font = '600 26px Cinzel, Georgia, serif';
+    spaced(c, "TRIBUNALE DELL'UNIVERSO · SENTENZA", 540, 122, 7);
+
+    const cw = 360, ch = 612, cx = (W - cw) / 2, cy = 160;
+    c.save(); c.shadowColor = "rgba(216,180,106,.5)"; c.shadowBlur = 70; c.drawImage(card, cx, cy, cw, ch); c.restore();
+    c.fillStyle = "#f1dfae"; c.font = '400 33px Cinzel, Georgia, serif';
+    spaced(c, "XI", 540, cy + 38 / 340 * ch + 2, 6);
+    c.font = '400 23px Cinzel, Georgia, serif';
+    spaced(c, "LA GIUSTIZIA", 540, cy + 312 / 340 * ch, 5);
+
+    c.textAlign = "center";
+    c.fillStyle = "#f6efe3"; c.font = '400 60px "Bodoni Moda", Didot, Georgia, serif';
+    c.fillText("Dottoressa", 540, 880);
+    c.fillStyle = "#f1dfae"; c.font = 'italic 500 220px "Bodoni Moda", Didot, Georgia, serif';
+    c.fillText("LBS", 540, 1070);
+    c.fillStyle = "#cfc8dd"; c.font = '400 25px Cinzel, Georgia, serif';
+    spaced(c, "LAUREA IN GIURISPRUDENZA", 540, 1130, 7);
+
+    c.strokeStyle = "rgba(216,180,106,.6)"; c.lineWidth = 1.5;
+    c.beginPath(); c.moveTo(380, 1180); c.lineTo(510, 1180); c.moveTo(570, 1180); c.lineTo(700, 1180); c.stroke();
+    [[13, "#2456e0"], [9, "#f6efe3"], [6, "#9cc7f2"], [3, "#0b0a1f"]].forEach(([r, col]) => { c.fillStyle = col; c.beginPath(); c.arc(540, 1180, r, 0, Math.PI * 2); c.fill(); });
+
+    c.fillStyle = "#d8b46a"; c.font = '600 23px Cinzel, Georgia, serif';
+    spaced(c, "PROCLAMAZIONE", 540, 1252, 6);
+    c.textAlign = "center"; c.fillStyle = "#f6efe3"; c.font = '400 44px "EB Garamond", Garamond, Georgia, serif';
+    c.fillText(`${T.giornoCap} · ore ${T.procOre}`, 540, 1306);
+    if (CONFIG.proclamazione.luogo) { c.fillStyle = "#cfc8dd"; c.font = 'italic 400 38px "EB Garamond", Garamond, Georgia, serif'; c.fillText(CONFIG.proclamazione.luogo + " · " + CONFIG.proclamazione.indirizzo, 540, 1354); }
+    const fy = CONFIG.proclamazione.luogo ? 1416 : 1395;
+    c.fillStyle = "#d8b46a"; c.font = '600 23px Cinzel, Georgia, serif';
+    spaced(c, "FESTA UFFICIALE", 540, fy, 6);
+    c.textAlign = "center"; c.fillStyle = "#f6efe3"; c.font = '400 44px "EB Garamond", Garamond, Georgia, serif';
+    c.fillText(`Ore ${T.festaOra} · ${T.festaLuogo}`, 540, fy + 54);
+    c.fillStyle = "#cfc8dd"; c.font = 'italic 400 38px "EB Garamond", Garamond, Georgia, serif';
+    c.fillText(T.festaIndirizzo, 540, fy + 102);
+
+    const tx = 130, ty = 1570, tw = 820, th = 240;
+    c.save(); c.shadowColor = "rgba(0,0,0,.5)"; c.shadowBlur = 40; c.shadowOffsetY = 14;
+    c.fillStyle = "#f6efe3"; c.beginPath();
+    if (c.roundRect) c.roundRect(tx, ty, tw, th, 8); else c.rect(tx, ty, tw, th);
+    c.fill(); c.restore();
+    c.fillStyle = "#7a1730"; c.font = '600 19px Cinzel, Georgia, serif'; c.textAlign = "left";
+    const rep = "PATTO N. " + p.rep;
+    let x0 = tx + 40; [...rep].forEach((ch2) => { c.fillText(ch2, x0, ty + 50); x0 += c.measureText(ch2).width + 4; });
+    c.fillStyle = "#1d1830"; c.font = 'italic 500 46px "Bodoni Moda", Didot, Georgia, serif';
+    let nm = p.name; while (c.measureText(nm).width > 520 && nm.length > 3) nm = nm.slice(0, -2) + "…";
+    c.fillText(nm, tx + 40, ty + 106);
+    c.font = 'italic 400 28px "EB Garamond", Garamond, Georgia, serif'; c.fillStyle = "#4a4360";
+    c.fillText(shortStatus(p), tx + 40, ty + 144);
+    const sh = 70, sw = Math.min(420, sig.width / sig.height * sh);
+    c.drawImage(sig, tx + 40, ty + 150, sw, sw / (sig.width / sig.height));
+    c.strokeStyle = "rgba(29,24,48,.35)"; c.lineWidth = 1.5;
+    c.beginPath(); c.moveTo(tx + 40, ty + 218); c.lineTo(tx + 480, ty + 218); c.stroke();
+
+    const sx = tx + tw - 120, sy = ty + th / 2 + 6, ss = 190;
+    c.save(); c.translate(sx, sy); c.rotate(-12 * Math.PI / 180);
+    c.shadowColor = "rgba(0,0,0,.35)"; c.shadowBlur = 16; c.shadowOffsetY = 6;
+    c.drawImage(seal, -ss / 2, -ss / 2, ss, ss);
+    c.shadowColor = "transparent";
+    c.fillStyle = "#f0c8b0"; c.textAlign = "center";
+    c.font = 'italic 400 40px "Bodoni Moda", Didot, Georgia, serif'; c.fillText("LBS", 0, ss * .12 + 12);
+    c.font = '400 10px Cinzel, Georgia, serif'; c.fillText("DOTT.SSA", 0, ss * .24 + 10);
+    c.restore();
+
+    c.fillStyle = "#a39dc2"; c.font = '400 19px Cinzel, Georgia, serif';
+    spaced(c, "SOTTO LO SGUARDO DELL'OCCHIO · ANNO " + toRoman(year), 540, 1862, 6);
+
+    $("#share-img").src = cv.toDataURL("image/png");
+    $("#share-img").hidden = false;
+    cv.toBlob((b) => { if (job === keepJob) { currentBlob = b; showDownload(); } }, "image/png");
+  } catch (e) {
+    $("#keep").hidden = true;
+  }
+}
+const standalone = () => !window.claude;
+function showDownload() {
+  const ok = !!((downloads || standalone()) && currentBlob);
+  $("#dl-img").hidden = !ok;
+  $("#hint-save").textContent = ok ? "Oppure tieni premuto sull'immagine per salvarla" : "Tieni premuto sull'immagine per salvarla";
+}
+$("#dl-img").addEventListener("click", async () => {
+  if (!currentBlob) return;
+  if (!downloads && standalone()) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(currentBlob);
+    a.download = "Sentenza-Dottoressa-LBS.png";
+    document.body.append(a); a.click(); a.remove();
+    return;
+  }
+  if (!downloads) return;
+  try {
+    await downloads.save({ filename: "Sentenza-Dottoressa-LBS.png", data: currentBlob });
+    $("#dl-status").textContent = "Sentenza salvata. Ora non hai più scuse.";
+  } catch (e) {
+    if (e && e.code === "declined") return;
+    if (e && e.code === "rate_limited") { $("#dl-status").textContent = "Un momento, poi riprova."; return; }
+    downloads = null; showDownload();
+  }
+});
+(async () => {
+  try { if (window.claude && window.claude.use) downloads = await window.claude.use("downloads"); } catch (e) { downloads = null; }
+  showDownload();
+})();
+
+(function restore() {
+  const p = store.get(STORE_KEY);
+  if (p && p.name && p.sig && p.proc && p.festa) renderPact(p, false);
+})();
+</script>
+
+</body>
+</html>
