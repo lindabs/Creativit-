@@ -160,12 +160,14 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); box-sh
 
 /* ---------- Fotocamera ---------- */
 .topbar { display: flex; justify-content: space-between; align-items: center; }
-.brand { font-family: var(--f-display); color: var(--heading); font-size: 1.25rem; font-style: italic; }
-.counter { font-family: var(--f-label); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--label); border: 1px solid var(--line-strong); padding: 7px 12px; border-radius: var(--radius-btn); }
+.topbar-l { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.topbar-l .kicker { font-size: .62rem; letter-spacing: .2em; }
+.brand { font-family: var(--f-display); color: var(--heading); font-size: 1.2rem; font-style: italic; line-height: 1.15; }
+.counter { white-space: nowrap; flex: 0 0 auto; font-family: var(--f-label); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--label); border: 1px solid var(--line-strong); padding: 7px 12px; border-radius: var(--radius-btn); }
 .counter b { font-family: var(--f-display); font-size: 1rem; letter-spacing: 0; color: var(--heading); margin-right: 2px; }
 
 .film { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; padding: 9px 10px; background: var(--film); border-radius: 3px; }
-.film i { flex: 0 0 calc((100% - 9 * 4px) / 10); height: 12px; border-radius: 1px; background: var(--frame-on); }
+.film i { --n: var(--per-row, 10); flex: 0 0 calc((100% - (var(--n) - 1) * 4px) / var(--n)); height: 12px; border-radius: 1px; background: var(--frame-on); }
 .film i.used { background: var(--frame-off); }
 
 .mission { text-align: center; display: flex; flex-direction: column; gap: 10px; align-items: center; padding: 26px 20px 18px; }
@@ -374,3 +376,15 @@ button.award { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* ---------- Giornata: apertura e capitoli ---------- */
+.center-text { text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center; }
+.closed-when { font-family: var(--f-display); font-style: italic; font-size: 1.45rem; color: var(--heading); line-height: 1.25; }
+.closed-when::first-letter { text-transform: uppercase; }
+.closed-left { font-family: var(--f-label); font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; color: var(--label); }
+.grid-wrap { display: flex; flex-direction: column; gap: 10px; }
+.chapter { display: flex; align-items: baseline; justify-content: center; gap: 10px; margin: 14px 0 2px; }
+.chapter span { font-family: var(--f-label); font-size: .68rem; letter-spacing: .24em; text-transform: uppercase; color: var(--label); }
+.chapter b { font-family: var(--f-display); font-style: italic; font-weight: 400; font-size: 1.35rem; color: var(--heading); }
+.sl-intro .kicker { color: var(--gold); margin: 0 0 10px; font-style: normal; opacity: 1; font-size: .72rem; }
+.sl-intro .sl-sub { margin-top: 12px; font-style: italic; font-size: 1.15rem; opacity: .85; }

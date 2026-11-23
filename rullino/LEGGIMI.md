@@ -1,6 +1,13 @@
 # 📸 Il rullino di Linda — istruzioni per Giulio
 
-Una web app tipo "macchina usa e getta" per la festa di laurea. Gli ospiti scansionano un QR, scrivono il nome e hanno **20 scatti**, con una **missione** a caso per ogni scatto. Nessuno vede le foto finché **Linda non sviluppa il rullino dal vivo** a fine festa:
+Una web app tipo "macchina usa e getta" per **tutta la giornata di laurea** (venerdì 4 dicembre: proclamazione al mattino, festa alle 19). Gli ospiti scansionano un QR o aprono il link, scrivono il nome e trovano **due rullini**, ciascuno con una **missione** a caso per ogni scatto:
+
+- **il rullino della proclamazione**: 10 scatti, valido fino alle 17, con missioni da mattina (Palazzo Bo, corona, papiro, coro, famiglia);
+- **il rullino della festa**: 15 scatti, dalle 17 allo sviluppo, con missioni da festa (brindisi, amiche, look, balli).
+
+Chi c'è tutto il giorno ha 25 scatti; chi viene solo la sera ne ha comunque 15. Gli scatti non usati al mattino non passano alla sera. Alle 17 i telefoni passano da soli al nuovo rullino. Prima dell'**apertura** (7:30 del 4 dicembre) il link mostra solo un conto alla rovescia.
+
+Nessuno vede le foto finché **Linda non sviluppa tutto dal vivo** a fine festa:
 
 1. Linda preme 🎬 **Sviluppa**: su tutti i telefoni parte un **countdown sincronizzato di 30 secondi** (negli ultimi 10 i numeri sono a tutto schermo). Durante il countdown si può ancora scattare.
 2. Allo zero compare la **camera oscura** 🔴 e poi la galleria, con le foto che "affiorano" dal buio.
@@ -12,16 +19,16 @@ Altre cose:
 - **Dediche** 💌 per Linda: una per ospite, le legge solo lei dopo lo sviluppo.
 - **Premi automatici** 🏅: primo e ultimo scatto, il grilletto più veloce, la missione più gettonata, il cacciatore d'oro.
 - **Effetto pellicola** (grana, toni caldi, data arancione) solo in visione: i file scaricati restano originali.
-- **Rivivi la serata**: slideshow sul telefono. **Provino a contatto** 🖨️: un poster con tutte le foto in stile striscia di pellicola, da stampare.
+- **Capitoli**: in galleria, nello slideshow "Rivivi la serata" e nel **provino a contatto** 🖨️ (il poster da stampare) le foto sono divise in *Capitolo I · Proclamazione* e *Capitolo II · Festa*.
 
-Il resto: **Hosting** su GitHub Pages (gratis, https). **Storage** su Supabase, piano free: 1 GB, e 340 foto da circa 0,6 MB più le miniature fanno circa 230 MB. **Niente build**: HTML, CSS e JS puri; Supabase-js e JSZip arrivano da jsDelivr.
+Il resto: **Hosting** su GitHub Pages (gratis, https). **Storage** su Supabase, piano free: 1 GB; anche se tutti e 17 usassero tutti i 25 scatti, sarebbero circa 425 foto da 0,6 MB più le miniature, circa 290 MB. **Niente build**: HTML, CSS e JS puri; Supabase-js e JSZip arrivano da jsDelivr.
 
 ## File
 
 | File | Cosa fa |
 |---|---|
 | `index.html`, `style.css`, `app.js` | l'app |
-| `config.js` | **l'unico file da modificare**: chiavi Supabase, data di riserva, numero di scatti, missioni (normali, d'oro, personali) |
+| `config.js` | **l'unico file da modificare**: chiavi Supabase, tema, apertura, ora di riserva, i due rullini (orari, scatti, missioni normali e d'oro), missioni personali |
 | `supabase.sql` | crea tabelle, funzioni, bucket e regole di sicurezza. Si può rieseguire senza perdere dati |
 
 ## 1. Supabase (10 min)
@@ -29,7 +36,7 @@ Il resto: **Hosting** su GitHub Pages (gratis, https). **Storage** su Supabase, 
 1. Crea un account su supabase.com e poi un nuovo progetto (piano Free, regione EU).
 2. Apri `supabase.sql` e:
    - **cambia il codice di regia** (`CAMBIAMI-alloro2026`) con una parola che sapete solo voi
-   - imposta l'**ora di riserva** nella funzione `reveal_at()` (es. festa il 5/12, quindi `2026-12-06 00:00:00+01`)
+   - controlla l'**ora di riserva** nella funzione `reveal_at()`: è già impostata a mezzanotte dopo la festa, `2026-12-05 00:00:00+01`
 3. Incollalo in **SQL Editor** e premi **Run**.
 4. Da **Project Settings → API** copia la **Project URL** e la **anon / publishable key** in `config.js`. La chiave è pubblica per design: la sicurezza la fanno le policy RLS e le funzioni.
 5. In `config.js` imposta `SVILUPPO` alla **stessa data** dell'SQL.
@@ -64,22 +71,24 @@ Se un ospite non ha candidato niente, Linda può comunque premiare qualsiasi fot
 
 ## 3. Test (da fare qualche giorno prima)
 
-1. Apri il link da due telefoni (iPhone e Android), inserisci un nome e fai 2-3 scatti, candidandone uno. Lascia una dedica. Controlla in Supabase (Table Editor → `photos`, `dediche`; Storage → `rullino`).
+0. **Prima dei test** il rullino è chiuso fino al 4 dicembre. In `config.js` metti `APERTURA` a una data passata e, per provare anche il cambio di rullino, il `fino` del primo rullino a pochi minuti da adesso. **Dopo i test rimetti `2026-12-04T07:30:00+01:00` e `2026-12-04T17:00:00+01:00`.**
+1. Apri il link da due telefoni (iPhone e Android), inserisci un nome e fai 2-3 scatti, candidandone uno. Lascia una dedica. Controlla in Supabase (Table Editor → `photos`, con la colonna `rullino`, e `dediche`; Storage → `rullino`). Allo scadere del primo rullino il telefono deve passare da solo al rullino della festa.
 2. Scrivi come nome una delle chiavi di `MISSIONI_PERSONALI` e controlla che esca la missione 💌.
 3. Apri il link di regia e premi "Sviluppa": il countdown deve comparire anche sull'altro telefono, allineato al secondo. Poi prova il podio con "Annuncia".
 4. Per ripartire da zero esegui in SQL Editor:
    `update public.settings set revealed_at = null, podio = '{}' where id = 1; delete from public.photos; delete from public.dediche;`
    poi svuota il bucket da Storage.
-5. Sui telefoni usati per il test cancella i dati del sito dal browser: contatore, candidata, dedica e "podio già visto" stanno nel localStorage.
+5. Sui telefoni usati per il test cancella i dati del sito dal browser: contatori dei rullini, candidata, dedica e "podio già visto" stanno nel localStorage.
 
 ## 4. QR code
 
-Genera un QR con l'URL di GitHub Pages e stampalo sui cartoncini per i tavoli, con una frase tipo *"Hai 20 scatti per tutta la serata 📸 Candida la tua migliore ⭐"*.
+Genera un QR con l'URL di GitHub Pages. Per la mattina conviene **mandare il link su WhatsApp** a chi viene alla proclamazione (anche la sera prima: fino alle 7:30 vedranno solo il conto alla rovescia). Per la festa stampa il QR sui cartoncini dei tavoli, con una frase tipo *"Il rullino della festa: 15 scatti 📸 Candida la tua migliore ⭐"*.
 
 ## Note
 
 - **Pausa del piano free:** Supabase mette in pausa i progetti free dopo circa 7 giorni senza attività. Fai un test 1-2 giorni prima della festa e **scarica le foto nei giorni subito dopo**.
-- **Limite di scatti:** è per dispositivo, salvato nel localStorage. Chi cancella i dati del browser riceve altri scatti, cosa accettabile per una festa.
+- **Orari:** sono sempre mostrati in ora italiana e seguono l'orologio del server, non quello del telefono.
+- **Limite di scatti:** è per dispositivo e per rullino, salvato nel localStorage. Chi cancella i dati del browser riceve altri scatti, cosa accettabile per una festa.
 - **Chiunque abbia il link può caricare foto** finché il rullino non viene sviluppato, quindi condividilo solo tramite il QR.
 - **Foto:** vengono salvate a 2048 px sul lato lungo (JPEG, qualità 0,86) più una miniatura da 640 px, usata da galleria e provino. Si modifica in cima ad `app.js`.
 - **"Rifai" non consuma scatti:** viene contato solo lo scatto confermato.

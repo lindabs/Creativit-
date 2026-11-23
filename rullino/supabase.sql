@@ -19,10 +19,11 @@ drop function if exists public.premia(text, text, uuid);
 drop function if exists public.sviluppa(text, boolean);
 
 -- 1) SVILUPPO DI RISERVA: se Linda si dimentica di premere il pulsante,
---    il rullino si sviluppa comunque a questa ora. (Deve coincidere con SVILUPPO in config.js)
+--    il rullino si sviluppa comunque a questa ora: mezzanotte dopo la festa del 4 dicembre.
+--    (Deve coincidere con SVILUPPO in config.js)
 create or replace function public.reveal_at()
 returns timestamptz language sql immutable
-as $$ select '2026-12-06 00:00:00+01'::timestamptz $$;
+as $$ select '2026-12-05 00:00:00+01'::timestamptz $$;
 
 -- 2) STATO DELLA FESTA: quando si sviluppa (revealed_at, fissato dal pulsante di regia) + podio pubblicato
 create table if not exists public.settings (
@@ -83,6 +84,8 @@ create table if not exists public.photos (
 alter table public.photos add column if not exists thumb text check (char_length(thumb) <= 200);
 alter table public.photos add column if not exists golden boolean not null default false;
 alter table public.photos add column if not exists candidata boolean not null default false;
+-- da quale rullino della giornata arriva la foto ("proclamazione", "festa", come in config.js)
+alter table public.photos add column if not exists rullino text check (char_length(rullino) <= 40);
 create index if not exists photos_device on public.photos (device_id);
 alter table public.photos enable row level security;
 

@@ -34,6 +34,7 @@ let podio = {};               // podio pubblicato
 let draft = {};               // podio in preparazione (solo regia, sul telefono di Linda)
 let slideTimer = null;
 let announcing = false;
+let shownRoll = null;          // rullino mostrato in fotocamera (per accorgersi del cambio)
 
 const regia = (() => {
   const q = new URLSearchParams(location.search).get("regia");
@@ -97,13 +98,33 @@ function deviceId() {
   return id;
 }
 
-const used = () => parseInt(store.get("used", "0"), 10) || 0;
-const left = () => Math.max(0, CONFIG.SCATTI_PER_OSPITE - used());
+/* ---------- rullini della giornata ---------- */
+
+const ROLLS = (CONFIG.RULLINI || []).map((r, idx) => ({
+  ...r, idx, missioni: r.missioni || [], oro: r.oro || [],
+  endMs: r.fino ? new Date(r.fino).getTime() : Infinity,
+}));
+const TOTAL_SHOTS = ROLLS.reduce((a, r) => a + r.scatti, 0);
+const openMs = CONFIG.APERTURA ? new Date(CONFIG.APERTURA).getTime() : -Infinity;
+const rollAt = (t) => ROLLS.find((r) => t < r.endMs) || ROLLS[ROLLS.length - 1];
+const currentRoll = () => rollAt(now());
+const nextRoll = (r) => ROLLS[r.idx + 1] || null;
+const rollById = (id) => ROLLS.find((r) => r.id === id);
+const isOpen = () => !!regia || now() >= openMs;
+const lcFirst = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+
+const used = (r = currentRoll()) => parseInt(store.get("used_" + r.id, "0"), 10) || 0;
+const left = (r = currentRoll()) => Math.max(0, r.scatti - used(r));
+const usedTotal = () => ROLLS.reduce((a, r) => a + used(r), 0);
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
-const hhmm = (ts) => new Date(ts).toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
+// orari e date sempre nell'ora italiana, qualunque sia il fuso del telefono
+const TZ = "Europe/Rome";
+const hhmm = (ts) => new Date(ts).toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit", timeZone: TZ });
+const dayText = (ts, opts) => new Date(ts).toLocaleDateString("it-IT", { ...opts, timeZone: TZ });
 const stampText = (ts) => {
-  const d = new Date(ts);
-  return `${d.getDate()} ${d.getMonth() + 1} '${String(d.getFullYear()).slice(2)}`;
+  const p = Object.fromEntries(new Intl.DateTimeFormat("it-IT", { day: "numeric", month: "numeric", year: "2-digit", timeZone: TZ })
+    .formatToParts(new Date(ts)).map((x) => [x.type, x.value]));
+  return `${p.day} ${p.month} '${p.year}`;
 };
 const normName = (s) => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim().replace(/\s+/g, " ");
 
@@ -146,34 +167,35 @@ function personalMissions() {
   return out;
 }
 
-function missionKind(t) {
+function missionKind(t, r = currentRoll()) {
   if (personalMissions().includes(t)) return "pers";
-  if ((CONFIG.MISSIONI_ORO || []).includes(t)) return "oro";
-  if (CONFIG.MISSIONI.includes(t)) return "base";
+  if (r.oro.includes(t)) return "oro";
+  if (r.missioni.includes(t)) return "base";
   return null;
 }
 
 const doneMissions = () => store.json("missions", []);
 
 function pickMission(allowGold = true) {
+  const r = currentRoll();
   let done = doneMissions();
   const free = (list) => list.filter((m) => !done.includes(m) && m !== mission.t);
   const pers = free(personalMissions());
-  const gold = free(CONFIG.MISSIONI_ORO || []);
-  let base = free(CONFIG.MISSIONI);
+  const gold = free(r.oro);
+  let base = free(r.missioni);
   if (pers.length && (Math.random() < 0.4 || left() <= pers.length)) {
     mission = { t: pick(pers), k: "pers" };
   } else if (allowGold && gold.length && Math.random() < 1 / (CONFIG.ORO_OGNI || 15)) {
     mission = { t: pick(gold), k: "oro" };
   } else {
     if (!base.length) {
-      done = done.filter((m) => !CONFIG.MISSIONI.includes(m));
+      done = done.filter((m) => !r.missioni.includes(m));
       store.setJson("missions", done);
-      base = CONFIG.MISSIONI.filter((m) => m !== mission.t);
+      base = r.missioni.filter((m) => m !== mission.t);
     }
-    mission = { t: pick(base) || CONFIG.MISSIONI[0] || "", k: "base" };
+    mission = { t: pick(base) || r.missioni[0] || "", k: "base" };
   }
-  store.setJson("mission", mission);
+  store.setJson("mission", { ...mission, r: r.id });
   renderMission();
 }
 
@@ -194,16 +216,22 @@ function markMissionDone() {
 /* ---------- fotocamera ---------- */
 
 function renderCamera() {
-  $("left").textContent = left();
+  const r = currentRoll();
+  shownRoll = r.id;
+  $("left").textContent = left(r);
+  $("roll-name").textContent = r.nome;
+  $("roll-kicker").textContent = r.fino ? `Fino alle ${hhmm(r.endMs)}` : "Fino allo sviluppo";
+  $("consiglio").textContent = r.consiglio || "";
   const film = $("film");
   film.innerHTML = "";
-  for (let i = 0; i < CONFIG.SCATTI_PER_OSPITE; i++) {
+  film.style.setProperty("--per-row", r.scatti <= 12 ? r.scatti : Math.ceil(r.scatti / 2));
+  for (let i = 0; i < r.scatti; i++) {
     const f = document.createElement("i");
-    if (i < used()) f.className = "used";
+    if (i < used(r)) f.className = "used";
     film.appendChild(f);
   }
   const saved = store.json("mission", null);
-  const kind = saved && missionKind(saved.t);
+  const kind = saved && saved.r === r.id && missionKind(saved.t, r);
   if (kind) { mission = { t: saved.t, k: kind }; renderMission(); }
   else pickMission();
   renderExtras();
@@ -212,13 +240,35 @@ function renderCamera() {
 function renderExtras() {
   const cand = store.get("cand");
   $$("[data-candidata-label]").forEach((e) => (e.textContent = cand ? "Candidata scelta ✓" : "Candida la tua migliore"));
-  $$("[data-open-candidata]").forEach((e) => e.classList.toggle("todo", !cand && used() > 0));
+  $$("[data-open-candidata]").forEach((e) => e.classList.toggle("todo", !cand && usedTotal() > 0));
   const ded = store.get("dedica");
   $$("[data-dedica-label]").forEach((e) => (e.textContent = ded ? "Dedica scritta ✓" : "Dedica a Linda"));
 }
 
+function goStart() {
+  if (isRevealed()) return triggerReveal();
+  if (!isOpen()) return showClosed();
+  if (!store.get("name")) return show("welcome");
+  goCamera();
+}
+
+function showClosed() {
+  $("closed-when").textContent = "Si apre " + dayText(openMs, { weekday: "long", day: "numeric", month: "long" }) + ", alle " + hhmm(openMs);
+  updateClosed();
+  show("closed");
+}
+
+function updateClosed() {
+  const ms = Math.max(0, openMs - now());
+  const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, sec = Math.floor(ms / 1000) % 60;
+  const parts = d ? [`${d} ${d === 1 ? "giorno" : "giorni"}`, `${h} ${h === 1 ? "ora" : "ore"}`]
+    : h ? [`${h} ${h === 1 ? "ora" : "ore"}`, `${m} min`] : [`${m} min`, `${sec} s`];
+  $("closed-left").textContent = "Mancano " + parts.join(" e ");
+}
+
 function goCamera() {
   if (isRevealed()) return triggerReveal();
+  if (!isOpen()) return showClosed();
   if (left() <= 0) return goDone();
   renderCamera();
   show("camera");
@@ -226,7 +276,15 @@ function goCamera() {
 
 function goDone() {
   if (inGallery || revealing) return;
+  const r = currentRoll();
+  shownRoll = r.id;
+  const next = nextRoll(r);
   $$("[data-nome]").forEach((e) => (e.textContent = store.get("name", "")));
+  $("done-kicker").textContent = next ? r.nome : "Rullino completo";
+  $("done-title").textContent = next ? "Rullino finito!" : "Ultimo scatto!";
+  $("done-text").textContent = next
+    ? `Alle ${hhmm(r.endMs)} si apre ${lcFirst(next.nome)}: ${next.scatti} nuovi scatti e nuove missioni. Ci vediamo lì!`
+    : "Tieni aperta questa pagina: a fine festa Linda svilupperà il rullino e qui compariranno tutte le foto.";
   renderExtras();
   show("done");
 }
@@ -285,6 +343,8 @@ async function onFile(e) {
 async function keepPhoto() {
   if (!pending) return;
   if (isRevealed()) return triggerReveal();
+  const roll = currentRoll();
+  if (left(roll) <= 0) { pending = null; return goCamera(); }
   shutterSound();
   const candidate = $("cand-toggle").checked;
   show("uploading");
@@ -306,6 +366,7 @@ async function keepPhoto() {
       device_id: dev,
       mission: mission.t.slice(0, 200),
       golden: mission.k === "oro",
+      rullino: roll.id,
       path,
       thumb,
     });
@@ -325,7 +386,7 @@ async function keepPhoto() {
     store.setJson("mine", mine);
   }
   pending = null;
-  store.set("used", String(used() + 1));
+  store.set("used_" + roll.id, String(used(roll) + 1));
   markMissionDone();
   if (candidate) await setCandidate(id, true);
   pickMission();
@@ -410,6 +471,17 @@ async function saveDedica() {
 /* ---------- countdown e sviluppo ---------- */
 
 function tick() {
+  const scr = activeScreen();
+  if (scr === "closed") {
+    if (isOpen()) goStart();
+    else updateClosed();
+  }
+  // a fine mattina si apre da solo il rullino della festa
+  if (!inGallery && !revealing && shownRoll && (scr === "camera" || scr === "done") && currentRoll().id !== shownRoll && !isRevealed()) {
+    const r = currentRoll();
+    goCamera();
+    toast(`🎞️ Si apre ${lcFirst(r.nome)}: ${r.scatti} nuovi scatti!`, 5000);
+  }
   const ms = revealMs - now();
   const counting = !inGallery && !revealing && ms > 0 && ms <= 120000;
   $("cd-banner").hidden = !counting || ms <= 10500;
@@ -441,7 +513,7 @@ async function triggerReveal() {
   if (lag > 3000) { // sviluppo annullato (succede solo nei test)
     $("darkroom").hidden = true;
     revealing = false;
-    return store.get("name") ? goCamera() : show("welcome");
+    return goStart();
   }
   if (lag > 0) await sleep(lag + 400);
   let ok = false;
@@ -466,7 +538,7 @@ async function triggerReveal() {
 async function loadGallery() {
   try {
     const { data, error } = await sb.from("photos")
-      .select("id, guest_name, device_id, mission, golden, candidata, path, thumb, created_at")
+      .select("id, guest_name, device_id, mission, golden, candidata, rullino, path, thumb, created_at")
       .order("created_at", { ascending: true });
     if (error) throw error;
     const rows = data || [];
@@ -478,7 +550,10 @@ async function loadGallery() {
       (signed.data || []).forEach((s, i) => s?.signedUrl && map.set(s.path || paths[i], s.signedUrl));
     }
     galleryItems = rows
-      .map((r) => ({ ...r, url: map.get(r.path), thumbUrl: map.get(r.thumb) || map.get(r.path), ts: parseTs(r.created_at) }))
+      .map((r) => {
+        const ts = parseTs(r.created_at);
+        return { ...r, url: map.get(r.path), thumbUrl: map.get(r.thumb) || map.get(r.path), ts, rullino: rollById(r.rullino) ? r.rullino : rollAt(ts).id };
+      })
       .filter((r) => r.url);
     return true;
   } catch (err) {
@@ -513,6 +588,7 @@ function showGallery(develop = false) {
 }
 
 function viewItems(f = filter) {
+  if (f.startsWith("r:")) return galleryItems.filter((r) => r.rullino === f.slice(2));
   if (f === "cand") return galleryItems.filter((r) => r.candidata);
   if (f === "mine") return galleryItems.filter((r) => r.device_id === store.get("device"));
   return galleryItems;
@@ -547,19 +623,40 @@ function photoEl(tag, it, { thumb = true, stamp = false } = {}) {
   return el;
 }
 
+const ROMAN = ["I", "II", "III", "IV", "V", "VI"];
+
 function renderGrid(develop = false) {
-  const grid = $("grid");
+  const wrap = $("grid");
   const list = viewItems();
-  grid.innerHTML = "";
-  grid.classList.toggle("developing", develop);
-  list.forEach((it, i) => {
-    const b = photoEl("button", it);
-    b.type = "button";
-    if (develop) b.style.setProperty("--d", `${Math.min(i * 70, 4000)}ms`);
-    if (it.candidata) b.insertAdjacentHTML("beforeend", `<span class="badge">⭐</span>`);
-    if (it.golden) b.insertAdjacentHTML("beforeend", `<span class="badge gold">✨</span>`);
-    b.onclick = () => openLightbox(list, i);
-    grid.appendChild(b);
+  wrap.innerHTML = "";
+  // in "Tutte" le foto sono divise in capitoli, uno per rullino
+  const groups = filter === "all"
+    ? ROLLS.map((r) => ({ r, items: list.filter((it) => it.rullino === r.id) })).filter((g) => g.items.length)
+    : [{ r: null, items: list }];
+  const chapters = groups.length > 1;
+  let n = 0;
+  groups.forEach(({ r, items }) => {
+    if (chapters) {
+      const h = document.createElement("p");
+      h.className = "chapter";
+      h.innerHTML = `<span></span><b></b>`;
+      h.querySelector("span").textContent = `Capitolo ${ROMAN[r.idx] || r.idx + 1}`;
+      h.querySelector("b").textContent = r.breve;
+      wrap.appendChild(h);
+    }
+    const grid = document.createElement("div");
+    grid.className = "grid" + (develop ? " developing" : "");
+    items.forEach((it) => {
+      const i = list.indexOf(it);
+      const b = photoEl("button", it);
+      b.type = "button";
+      if (develop) b.style.setProperty("--d", `${Math.min(n++ * 70, 4000)}ms`);
+      if (it.candidata) b.insertAdjacentHTML("beforeend", `<span class="badge">⭐</span>`);
+      if (it.golden) b.insertAdjacentHTML("beforeend", `<span class="badge gold">✨</span>`);
+      b.onclick = () => openLightbox(list, i);
+      grid.appendChild(b);
+    });
+    wrap.appendChild(grid);
   });
   $("grid-empty").hidden = list.length > 0;
   $("grid-empty").textContent = "Nessuna foto qui.";
@@ -599,7 +696,7 @@ function computeAwards(items) {
   const out = [];
   const first = items[0];
   const last = items[items.length - 1];
-  out.push({ e: "🌅", t: "Il primo scatto della serata", who: first.guest_name, d: `alle ${hhmm(first.ts)}`, item: first });
+  out.push({ e: "🌅", t: "Il primo scatto della giornata", who: first.guest_name, d: `alle ${hhmm(first.ts)}`, item: first });
   if (items.length > 1) out.push({ e: "⏱️", t: "L'ultimo scatto prima dello sviluppo", who: last.guest_name, d: `alle ${hhmm(last.ts)}`, item: last });
 
   const byDev = new Map();
@@ -611,16 +708,17 @@ function computeAwards(items) {
   const groups = [...byDev.values()];
   const max = Math.max(...groups.map((g) => g.items.length));
   const top = groups.filter((g) => g.items.length === max);
-  if (max >= CONFIG.SCATTI_PER_OSPITE && groups.length > 1) {
+  if (max >= TOTAL_SHOTS && groups.length > 1) {
     const fastest = top.sort((a, b) => a.items[a.items.length - 1].ts - b.items[b.items.length - 1].ts)[0];
     const lastShot = fastest.items[fastest.items.length - 1];
-    out.push({ e: "⚡", t: "Il grilletto più veloce", who: fastest.name, d: `ha finito il rullino per primo, alle ${hhmm(lastShot.ts)}` });
+    out.push({ e: "⚡", t: "Il grilletto più veloce", who: fastest.name, d: `ha finito tutti i rullini per primo, alle ${hhmm(lastShot.ts)}` });
   } else if (top.length === 1 && groups.length > 1) {
     out.push({ e: "📸", t: "Il più instancabile", who: top[0].name, d: `${max} scatti` });
   }
 
   const counts = new Map();
-  for (const it of items) if (CONFIG.MISSIONI.includes(it.mission)) counts.set(it.mission, (counts.get(it.mission) || 0) + 1);
+  const baseMissions = ROLLS.flatMap((r) => r.missioni);
+  for (const it of items) if (baseMissions.includes(it.mission)) counts.set(it.mission, (counts.get(it.mission) || 0) + 1);
   const best = [...counts.entries()].sort((a, b) => b[1] - a[1])[0];
   if (best && best[1] >= 2) out.push({ e: "🎯", t: "La missione più gettonata", who: `«${best[0]}»`, d: `${best[1]} foto` });
 
@@ -784,38 +882,48 @@ function setFx(on) {
 
 function startSlideshow() {
   if (!galleryItems.length) return;
-  const list = [...galleryItems].sort(() => Math.random() - 0.5);
+  // la giornata in ordine: titolo, poi ogni capitolo con le sue foto
   const guests = new Set(galleryItems.map((r) => r.device_id)).size;
+  const seq = [{ card: true, h: CONFIG.TITOLO, p: `${galleryItems.length} scatti · ${guests} fotografi · una giornata sola` }];
+  const groups = ROLLS.map((r) => ({ r, items: galleryItems.filter((it) => it.rullino === r.id) })).filter((g) => g.items.length);
+  groups.forEach(({ r, items }) => {
+    if (groups.length > 1) seq.push({ card: true, k: `Capitolo ${ROMAN[r.idx] || r.idx + 1}`, h: r.breve, p: `${items.length} scatti` });
+    seq.push(...items);
+  });
   const intro = $("sl-intro");
-  intro.innerHTML = `<h2></h2><p></p>`;
-  intro.querySelector("h2").textContent = CONFIG.TITOLO;
-  intro.querySelector("p").textContent = `${galleryItems.length} scatti · ${guests} fotografi · una serata sola`;
-  intro.hidden = false;
-  $("sl-ph").hidden = true;
-  $("sl-caption").textContent = "";
   $("slides").hidden = false;
   document.documentElement.requestFullscreen?.().catch(() => {});
   let i = 0;
-  const preload = (it) => { if (it) new Image().src = it.url; };
-  preload(list[0]);
+  const preload = (it) => { if (it && !it.card) new Image().src = it.url; };
   const step = () => {
-    const it = list[i % list.length];
-    intro.hidden = true;
-    $("sl-ph").hidden = false;
-    const img = $("sl-img");
-    img.style.animation = "none"; void img.offsetWidth; img.style.animation = "";
-    img.src = it.url;
-    $("sl-stamp").textContent = stampText(it.ts);
-    $("sl-caption").textContent = `📸 ${it.guest_name}${it.mission ? " · " + it.mission : ""}`;
-    preload(list[(i + 1) % list.length]);
+    const it = seq[i % seq.length];
+    if (it.card) {
+      intro.innerHTML = `<p class="kicker"></p><h2></h2><p class="sl-sub"></p>`;
+      intro.querySelector(".kicker").textContent = it.k || "";
+      intro.querySelector("h2").textContent = it.h;
+      intro.querySelector(".sl-sub").textContent = it.p;
+      intro.style.animation = "none"; void intro.offsetWidth; intro.style.animation = "";
+      intro.hidden = false;
+      $("sl-ph").hidden = true;
+      $("sl-caption").textContent = "";
+    } else {
+      intro.hidden = true;
+      $("sl-ph").hidden = false;
+      const img = $("sl-img");
+      img.style.animation = "none"; void img.offsetWidth; img.style.animation = "";
+      img.src = it.url;
+      $("sl-stamp").textContent = stampText(it.ts);
+      $("sl-caption").textContent = `📸 ${it.guest_name}${it.mission ? " · " + it.mission : ""}`;
+    }
+    preload(seq[(i + 1) % seq.length]);
     i++;
+    slideTimer = setTimeout(step, it.card ? 3000 : 2600);
   };
-  slideTimer = setTimeout(() => { step(); slideTimer = setInterval(step, 2600); }, 3000);
+  step();
 }
 
 function stopSlideshow() {
   clearTimeout(slideTimer);
-  clearInterval(slideTimer);
   $("slides").hidden = true;
   if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
 }
@@ -950,10 +1058,12 @@ async function contactSheet() {
   if (!n) return;
   btn.disabled = true;
   try {
-    const FW = 240, FH = 360, GAP = 26, EDGE = 58, PAD = 22, MARGIN = 100, HEADER = 300, FOOTER = 150, ROWGAP = 36;
+    const FW = 240, FH = 360, GAP = 26, EDGE = 58, PAD = 22, MARGIN = 100, HEADER = 300, FOOTER = 150, ROWGAP = 36, CHAPTER = 90;
+    const groups = ROLLS.map((r) => ({ r, items: items.filter((it) => it.rullino === r.id) })).filter((g) => g.items.length);
+    const chapters = groups.length > 1;
     const size = (c) => {
-      const rows = Math.ceil(n / c);
-      return [2 * MARGIN + 2 * PAD + c * FW + (c - 1) * GAP, HEADER + rows * (FH + 2 * EDGE) + (rows - 1) * ROWGAP + FOOTER];
+      const rows = groups.reduce((a, g) => a + Math.ceil(g.items.length / c), 0);
+      return [2 * MARGIN + 2 * PAD + c * FW + (c - 1) * GAP, HEADER + rows * (FH + 2 * EDGE) + (rows - 1) * ROWGAP + (chapters ? groups.length * CHAPTER : 0) + FOOTER];
     };
     let cols = 6;
     let bestDiff = Infinity;
@@ -982,16 +1092,28 @@ async function contactSheet() {
     ctx.font = "500 92px 'Bodoni Moda', serif";
     ctx.fillText(CONFIG.TITOLO, W / 2, 150);
     const guests = new Set(items.map((r) => r.device_id)).size;
-    const day = new Date(items[0].ts).toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" });
+    const day = dayText(items[0].ts, { day: "numeric", month: "long", year: "numeric" });
     ctx.fillStyle = "#8a6a2c";
     ctx.font = "italic 400 40px 'Bodoni Moda', serif";
-    ctx.fillText(`${CONFIG.SOTTOTITOLO} · ${day} · ${n} scatti di ${guests} fotografi`, W / 2, 220);
+    ctx.fillText(`${day} · ${n} scatti di ${guests} fotografi`, W / 2, 220);
 
     const frames = [];
     const stripW = (k) => 2 * PAD + k * FW + (k - 1) * GAP;
-    for (let r = 0; r * cols < n; r++) {
-      const k = Math.min(cols, n - r * cols);
-      const y = HEADER + r * (FH + 2 * EDGE + ROWGAP);
+    let y = HEADER;
+    let idx = 0;
+    for (const g of groups) {
+      if (chapters) {
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#8a6a2c";
+        ctx.font = "26px 'Cinzel', serif";
+        ctx.fillText(`CAPITOLO ${ROMAN[g.r.idx] || g.r.idx + 1}`, MARGIN, y + 34);
+        ctx.fillStyle = "#7a1730";
+        ctx.font = "italic 400 44px 'Bodoni Moda', serif";
+        ctx.fillText(g.r.breve, MARGIN + 250, y + 36);
+        y += CHAPTER;
+      }
+     for (let r = 0; r * cols < g.items.length; r++) {
+      const k = Math.min(cols, g.items.length - r * cols);
       const x = MARGIN;
       ctx.fillStyle = "#1b1511";
       ctx.fillRect(x, y, stripW(k), FH + 2 * EDGE);
@@ -1001,8 +1123,7 @@ async function contactSheet() {
         rrect(ctx, hx, y + 12, 16, 22, 4);
         rrect(ctx, hx, y + FH + 2 * EDGE - 34, 16, 22, 4);
       }
-      for (let j = 0; j < k; j++) {
-        const idx = r * cols + j;
+      for (let j = 0; j < k; j++, idx++) {
         const fx = x + PAD + j * (FW + GAP);
         const fy = y + EDGE;
         ctx.fillStyle = "#2b231d";
@@ -1012,9 +1133,11 @@ async function contactSheet() {
         ctx.textAlign = "left";
         ctx.fillText(`${idx + 1}`, fx + 4, fy + FH + 22);
         ctx.fillText(`▸${idx + 1}A`, fx + FW / 2, fy + FH + 22);
-        if (j % 3 === 0) ctx.fillText("LINDA 400", fx + 4, fy - 8);
-        frames.push({ it: items[idx], fx, fy });
+        if (j % 3 === 0 && j < k - 1) ctx.fillText(`LINDA 400 · ${g.r.breve.toUpperCase()}`, fx + 4, fy - 8);
+        frames.push({ it: g.items[r * cols + j], fx, fy });
       }
+      y += FH + 2 * EDGE + ROWGAP;
+     }
     }
     ctx.textAlign = "center";
     ctx.fillStyle = "#7a6265";
@@ -1105,7 +1228,32 @@ async function init() {
   document.title = CONFIG.TITOLO;
   $$("[data-titolo]").forEach((e) => (e.textContent = CONFIG.TITOLO));
   $$("[data-sottotitolo]").forEach((e) => (e.textContent = CONFIG.SOTTOTITOLO));
-  $$("[data-scatti]").forEach((e) => (e.textContent = CONFIG.SCATTI_PER_OSPITE));
+  $$("[data-rullini]").forEach((e) => {
+    e.textContent = "";
+    if (ROLLS.length === 1) {
+      e.append("Hai ");
+      e.appendChild(Object.assign(document.createElement("b"), { textContent: ROLLS[0].scatti }));
+      e.append(" scatti per tutta la giornata.");
+      return;
+    }
+    e.append(ROLLS.length === 2 ? "Hai due rullini: " : `Hai ${ROLLS.length} rullini: `);
+    ROLLS.forEach((r, i) => {
+      if (i) e.append(i === ROLLS.length - 1 ? " e " : ", ");
+      e.appendChild(Object.assign(document.createElement("b"), { textContent: r.scatti }));
+      e.append(` scatti per ${r.per}`);
+    });
+    e.append(".");
+  });
+  // filtri della galleria: uno per rullino
+  const allBtn = document.querySelector('#filters [data-filter="all"]');
+  [...ROLLS].reverse().forEach((r) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.dataset.filter = "r:" + r.id;
+    b.append(r.breve + " ");
+    b.appendChild(document.createElement("span"));
+    allBtn.after(b);
+  });
   setFx(store.get("fx", "1") === "1");
 
   if (CONFIG.SUPABASE_URL.includes("INSERISCI") || isNaN(fallbackReveal)) {
@@ -1186,8 +1334,7 @@ async function init() {
       return show("error");
     }
     showGallery(false);
-  } else if (!store.get("name")) show("welcome");
-  else goCamera();
+  } else goStart();
 
   // Il countdown gira sul telefono; ogni 10 secondi si chiede al server se Linda ha premuto (e il podio)
   setInterval(tick, 250);

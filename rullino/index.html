@@ -30,6 +30,21 @@
     </section>
 
     <!-- Benvenuto + nome -->
+    <!-- Prima dell'apertura -->
+    <section class="screen" id="s-closed">
+      <div class="hero">
+        <p class="kicker" data-sottotitolo></p>
+        <h1 class="title" data-titolo></h1>
+        <div class="orn"><span></span></div>
+      </div>
+      <div class="card center-text">
+        <p class="kicker">Il rullino non è ancora aperto</p>
+        <p class="closed-when" id="closed-when"></p>
+        <p class="closed-left" id="closed-left"></p>
+        <p class="hint">Tieni questo link: quel giorno ritroverai qui i tuoi scatti e le tue missioni.</p>
+      </div>
+    </section>
+
     <section class="screen" id="s-welcome">
       <div class="hero">
         <p class="kicker" data-sottotitolo></p>
@@ -38,7 +53,7 @@
       </div>
       <div class="card">
         <ul class="rules">
-          <li><span class="n">I</span><span>Hai <b data-scatti></b> scatti per tutta la serata.</span></li>
+          <li><span class="n">I</span><span data-rullini></span></li>
           <li><span class="n">II</span><span>Ogni scatto ha una missione, e qualcuna è d'oro.</span></li>
           <li><span class="n">III</span><span>Candida ⭐ la tua foto migliore: le tre più belle vincono un premio.</span></li>
           <li><span class="n">IV</span><span>Le foto si sviluppano tutte insieme, a fine festa.</span></li>
@@ -54,7 +69,10 @@
     <!-- Fotocamera -->
     <section class="screen" id="s-camera">
       <header class="topbar">
-        <span class="brand" data-titolo></span>
+        <div class="topbar-l">
+          <p class="kicker" id="roll-kicker"></p>
+          <span class="brand" id="roll-name"></span>
+        </div>
         <span class="counter"><b id="left"></b> scatti</span>
       </header>
       <div class="film" id="film"></div>
@@ -69,7 +87,7 @@
         <button class="shutter" id="shutter" type="button" aria-label="Scatta">
           <span></span>
         </button>
-        <p class="hint">Come una vera usa e getta: flash acceso ⚡<br>e telefono ben fermo</p>
+        <p class="hint" id="consiglio"></p>
       </div>
       <div class="extras">
         <button class="chip-btn" type="button" data-open-candidata>⭐ <span data-candidata-label>La tua candidata</span></button>
@@ -110,11 +128,11 @@
     <!-- Rullino finito -->
     <section class="screen" id="s-done">
       <div class="center card">
-        <p class="kicker">Rullino completo</p>
-        <h2>Ultimo scatto!</h2>
+        <p class="kicker" id="done-kicker">Rullino completo</p>
+        <h2 id="done-title">Ultimo scatto!</h2>
         <div class="orn"><span></span></div>
         <p>Grazie <b data-nome></b>, le tue foto sono al sicuro.</p>
-        <p>Tieni aperta questa pagina: a fine festa Linda svilupperà il rullino e qui compariranno tutte le foto.</p>
+        <p id="done-text">Tieni aperta questa pagina: a fine festa Linda svilupperà il rullino e qui compariranno tutte le foto.</p>
         <div class="extras">
           <button class="chip-btn" type="button" data-open-candidata>⭐ <span data-candidata-label>La tua candidata</span></button>
           <button class="chip-btn" type="button" data-open-dedica>💌 <span data-dedica-label>Dedica a Linda</span></button>
@@ -163,7 +181,7 @@
         <button type="button" data-filter="cand">⭐ Candidate <span></span></button>
         <button type="button" data-filter="mine">Le mie <span></span></button>
       </div>
-      <div class="grid" id="grid"></div>
+      <div class="grid-wrap" id="grid"></div>
       <p class="hint" id="grid-empty" hidden></p>
     </section>
 
