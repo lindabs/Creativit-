@@ -199,6 +199,12 @@ h1, h2, h3 { font-family: var(--f-display); font-weight: 400; margin: 0; line-he
 .n-cta { font-family: Georgia, serif; font-style: italic; font-size: max(10px, 4cqw); color: #cfc8dd; }
 .n-stars { background: radial-gradient(1.5px 1.5px at 20% 30%, #f1dfae, transparent), radial-gradient(1.5px 1.5px at 75% 20%, #f1dfae, transparent), radial-gradient(1px 1px at 60% 80%, #f1dfae, transparent), radial-gradient(1px 1px at 30% 75%, #f1dfae, transparent), radial-gradient(120% 90% at 30% 100%, #2a1f55 0%, #0b0a1f 70%); color: #f6efe3; }
 .n-big { font-family: "Bodoni Moda", Didot, Georgia, serif; font-style: italic; font-size: 12cqw; line-height: .95; color: #f1dfae; }
+/* mock: atelier */
+.atelier { background: linear-gradient(160deg, #f3e6df, #e6cfc6); color: #4a0d22; gap: 1.5cqw; }
+.a-kick { font-size: max(9px, 3.4cqw); letter-spacing: .3em; text-transform: uppercase; color: #8f2647; }
+.a-title { font-family: var(--f-display); font-style: italic; font-size: 17cqw; line-height: .9; }
+.a-thread { width: 46cqw; height: 6cqw; background: radial-gradient(circle at 50% 50%, #8f2647 0 1.2cqw, transparent 1.3cqw), linear-gradient(#8f2647, #8f2647) center / 100% 1px no-repeat; }
+.a-cta { font-family: var(--f-hand); font-size: 6.5cqw; color: #8f2647; }
 /* mock: presentazioni */
 .slide-dark { background: #17141f; color: #f4efe6; justify-items: start; text-align: left; padding: 9cqw; }
 .s-kick { font-size: max(9px, 3.4cqw); letter-spacing: .2em; text-transform: uppercase; color: #e9b4c0; }
@@ -355,65 +361,33 @@ h1, h2, h3 { font-family: var(--f-display); font-weight: 400; margin: 0; line-he
       <ul class="services">
         <li class="svc">
           <button class="svc-btn" type="button" aria-expanded="false" aria-controls="p-esp" id="b-esp">
-            <span><h3>Esperienze interattive</h3><p>Inviti e pagine-evento che si aprono come un rito.</p></span>
+            <span><h3>Esperienze interattive</h3><p>Inviti, pagine-evento e giochi che si aprono come un rito.</p></span>
             <span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2v12M2 8h12"/></svg></span>
           </button>
           <div class="svc-panel" id="p-esp" role="region" aria-labelledby="b-esp"><div><div class="examples">
             <div class="example">
-              <div class="shot night" aria-hidden="true"><p class="n-eyebrow">4 · XII · Padova</p><p class="n-title">La Sentenza<br><i>di LBS</i></p><svg class="n-eye" viewBox="0 0 120 60"><path d="M6 30C26 6 94 6 114 30C94 54 26 54 6 30Z" fill="none" stroke="#d8b46a" stroke-width="2"/><circle cx="60" cy="30" r="13" fill="none" stroke="#f1dfae" stroke-width="2"/><circle cx="60" cy="30" r="5" fill="#f1dfae"/></svg></div>
-              <p><b>La Sentenza <em>reale</em></b><span>L'invito alla mia laurea: si tocca l'occhio, si sceglie una carta, si conferma su WhatsApp.</span></p>
+              <div class="shot atelier" aria-hidden="true"><p class="a-kick">Invito</p><p class="a-title">Atelier</p><div class="a-thread" aria-hidden="true"></div><p class="a-cta">apri l'invito</p></div>
+              <p><b>L'invito dell'atelier <em>a breve</em></b><span>Un invito da aprire e sfogliare, con la conferma in un tocco.</span></p>
             </div>
             <div class="example">
-              <div class="shot n-stars" aria-hidden="true"><p class="n-eyebrow">Annuncio</p><p class="n-big">LBS diventa<br>Dottoressa</p><p class="n-cta">un ricordo da condividere</p></div>
-              <p><b>L'annuncio <em>reale</em></b><span>Un'immagine-ricordo per chi non poteva esserci.</span></p>
-            </div>
-          </div></div></div>
-        </li>
-        <li class="svc">
-          <button class="svc-btn" type="button" aria-expanded="false" aria-controls="p-pre" id="b-pre">
-            <span><h3>Presentazioni d'impatto</h3><p>Slide che raccontano invece di elencare.</p></span>
-            <span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2v12M2 8h12"/></svg></span>
-          </button>
-          <div class="svc-panel" id="p-pre" role="region" aria-labelledby="b-pre"><div><div class="examples">
-            <div class="example">
-              <div class="shot slide-dark" aria-hidden="true"><p class="s-kick">Progetto · 01</p><p class="s-big">Una slide,<br><i>un'idea.</i></p><div class="s-dots"><i></i><i></i><i></i><i></i></div></div>
-              <p><b>Pitch di un progetto <em>esempio</em></b><span>Poche parole, grandi, e un filo che si segue.</span></p>
-            </div>
-            <div class="example">
-              <div class="shot slide-light" aria-hidden="true"><p class="s-q">Cosa ricordi della tua prima lezione?</p><div class="notes"><i></i><i></i><i></i></div></div>
-              <p><b>Formazione che coinvolge <em>esempio</em></b><span>Domande e momenti in cui la sala partecipa.</span></p>
+              <div class="shot game" aria-hidden="true"><p class="quest"><small>missione a squadre</small>Operazione Goccia</p><div class="levels"><div class="lvl">Sali in cielo</div><div class="lvl">Diventa nuvola</div><div class="lvl">Torna giù</div><div class="lvl">Sfida finale</div></div></div>
+              <p><b>Una lezione diventa un gioco <em>esempio</em></b><span>Il ciclo dell'acqua come missione a livelli, da giocare in squadre.</span></p>
             </div>
           </div></div></div>
         </li>
         <li class="svc">
           <button class="svc-btn" type="button" aria-expanded="false" aria-controls="p-ide" id="b-ide">
-            <span><h3>Identità visive</h3><p>Un segno, dei colori, uno stile riconoscibile.</p></span>
+            <span><h3>Identità visive</h3><p>Loghi, colori e presentazioni con uno stile riconoscibile.</p></span>
             <span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2v12M2 8h12"/></svg></span>
           </button>
           <div class="svc-panel" id="p-ide" role="region" aria-labelledby="b-ide"><div><div class="examples">
             <div class="example">
-              <div class="shot self" aria-hidden="true"><div class="mini-card satin"><strong class="foil">LBS</strong><small>idee · design · IA</small></div></div>
-              <p><b>Questo biglietto <em>reale</em></b><span>La mia identità: bordeaux satinato, corsivo e un tocco di lamina.</span></p>
-            </div>
-            <div class="example">
               <div class="shot brand" aria-hidden="true"><div class="b-mark"><i></i><i></i><i></i></div><p class="b-name">salvia<span>.</span></p><p class="b-tag">erbe che raccontano storie</p></div>
               <p><b>Una piccola attività <em>esempio</em></b><span>Logo, palette e tono per un'erboristeria di quartiere.</span></p>
             </div>
-          </div></div></div>
-        </li>
-        <li class="svc">
-          <button class="svc-btn" type="button" aria-expanded="false" aria-controls="p-mat" id="b-mat">
-            <span><h3>Materiali che si giocano</h3><p>Per docenti e formatori che vogliono una classe sveglia.</p></span>
-            <span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2v12M2 8h12"/></svg></span>
-          </button>
-          <div class="svc-panel" id="p-mat" role="region" aria-labelledby="b-mat"><div><div class="examples">
             <div class="example">
-              <div class="shot game" aria-hidden="true"><p class="quest"><small>missione a squadre</small>Operazione Goccia</p><div class="levels"><div class="lvl">Sali in cielo</div><div class="lvl">Diventa nuvola</div><div class="lvl">Torna giù</div><div class="lvl">Sfida finale</div></div></div>
-              <p><b>Una scheda diventa un gioco <em>esempio</em></b><span>Il ciclo dell'acqua come missione a livelli.</span></p>
-            </div>
-            <div class="example">
-              <div class="shot quiz" aria-hidden="true"><div class="fan"><i></i><i></i><i>Vero o falso?</i></div></div>
-              <p><b>Quiz a carte <em>esempio</em></b><span>Domande da pescare, per ripassare giocando.</span></p>
+              <div class="shot slide-dark" aria-hidden="true"><p class="s-kick">Progetto · 01</p><p class="s-big">Una slide,<br><i>un'idea.</i></p><div class="s-dots"><i></i><i></i><i></i><i></i></div></div>
+              <p><b>Presentazione d'impatto <em>esempio</em></b><span>Poche parole, grandi, e uno stile che si riconosce a ogni slide.</span></p>
             </div>
           </div></div></div>
         </li>
@@ -437,14 +411,13 @@ h1, h2, h3 { font-family: var(--f-display); font-weight: 400; margin: 0; line-he
 </div>
 
 <script>
-/* ---------- Contatti: riempi questi tre campi ---------- */
+/* ---------- Contatti ---------- */
 const CONTACTS = [
-  { key: "whatsapp", label: "WhatsApp", value: "", href: v => "https://wa.me/" + v.replace(/\D/g, ""), cta: "Scrivi",
+  { key: "whatsapp", label: "WhatsApp", value: "+39 346 125 0608", cta: "Scrivi",
+    href: v => "https://wa.me/" + v.replace(/\D/g, "") + "?text=" + encodeURIComponent("Ciao! Ho visto il tuo biglietto e vorrei parlarti di un'idea."),
     icon: '<path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/>' },
-  { key: "email", label: "Email", value: "", href: v => "mailto:" + v, cta: "Scrivi",
-    icon: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>' },
-  { key: "instagram", label: "Instagram", value: "", href: v => "https://instagram.com/" + v.replace(/^@/, ""), cta: "Apri",
-    icon: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/>' }
+  { key: "email", label: "Email", value: "buscemalinda@gmail.com", href: v => "mailto:" + v, cta: "Scrivi",
+    icon: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>' }
 ];
 const $ = s => document.querySelector(s);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
