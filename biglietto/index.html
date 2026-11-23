@@ -171,70 +171,77 @@ h1, h2, h3 { font-family: var(--f-display); font-weight: 400; margin: 0; line-he
 .steps span { color: var(--muted); font-size: 15px; }
 
 /* what */
-.make { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
-.make li { display: grid; gap: 6px; align-content: start; padding: 20px 0 22px; border-top: 1px solid var(--line); min-width: 0; }
-.make h3 { font-size: 28px; font-style: italic; color: var(--ivory); }
-.make p { color: var(--muted); font-size: 15.5px; }
-.make .tag { justify-self: start; margin-top: 6px; font-size: 12.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--champagne); }
-
-.ba-block { display: grid; gap: 12px; }
-.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-.tab { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 8px 16px; font-size: 15px; font-weight: 500; color: var(--muted); }
-.tab[aria-selected="true"] { background: var(--champagne); color: var(--wine-deep); border-color: var(--champagne); }
-.ba { position: relative; height: 400px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); --pos: 50%; user-select: none; touch-action: pan-y; }
-.ex { position: absolute; inset: 0; }
-.layer { position: absolute; inset: 0; padding: 26px; display: grid; align-content: start; gap: 12px; }
-.after { clip-path: inset(0 0 0 var(--pos)); }
-.before { background: #e3e1e6; color: #4b4a57; font-family: "Times New Roman", Times, serif; font-size: 15px; }
-.before .doc-title { font-size: 17px; font-weight: 700; }
-.before ol { margin: 0; padding-left: 20px; display: grid; gap: 12px; }
-.before li::after { content: ""; display: block; height: 1px; margin-top: 18px; background: #b9b8c4; }
-.chat { font-family: var(--f-body); align-content: center; justify-items: start; }
-.chat-head { font-size: 12.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
-.bubble { max-width: 28ch; background: #ffffff; color: #222222; padding: 12px 15px; border-radius: 4px 16px 16px 16px; font-size: 15.5px; line-height: 1.45; }
-.chat-meta { font-size: 13px; opacity: .65; }
-.night { background: radial-gradient(120% 90% at 70% 0%, #1f1c4a 0%, #0b0a1f 70%); color: #f6efe3; align-content: center; justify-items: center; text-align: center; gap: 14px; }
-.n-eyebrow { font-family: "Cinzel", Georgia, serif; font-size: 12px; letter-spacing: .3em; color: #d8b46a; }
-.n-title { font-family: "Bodoni Moda", Didot, Georgia, serif; font-size: 40px; line-height: 1; }
-.n-title i { color: #f1dfae; font-size: 30px; }
-.n-eye { width: 140px; height: auto; }
-.n-cta { font-family: Georgia, serif; font-style: italic; font-size: 15px; color: #cfc8dd; }
-.plain { background: #ffffff; color: #222222; font-family: Arial, Helvetica, sans-serif; font-size: 15px; align-content: center; justify-items: center; text-align: center; gap: 6px; }
-.p-title { font-size: 22px; font-weight: 700; text-decoration: underline; margin-bottom: 8px; }
-.brand { background: #e8efe2; color: #23402f; align-content: center; justify-items: center; text-align: center; gap: 6px; }
-.b-mark { position: relative; width: 74px; height: 74px; margin-bottom: 8px; }
-.b-mark i { position: absolute; width: 30px; height: 52px; left: 22px; top: 4px; background: #5f8f6b; border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%; transform-origin: 50% 100%; }
+.services { margin: 0; padding: 0; list-style: none; display: grid; }
+.svc { border-top: 1px solid var(--line); }
+.svc:last-child { border-bottom: 1px solid var(--line); }
+.svc-btn { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 40px; align-items: center; gap: 16px; padding: 22px 0; background: none; border: 0; text-align: left; }
+.svc-btn h3 { font-size: clamp(28px, 5.4vw, 38px); font-style: italic; }
+.svc-btn p { color: var(--muted); font-size: 15.5px; margin-top: 4px; }
+.plus { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; transition: transform .45s cubic-bezier(.2, .8, .2, 1), background .3s; }
+.plus svg { width: 16px; height: 16px; }
+.svc-btn:hover .plus { background: var(--surface); }
+.svc-btn[aria-expanded="true"] .plus { transform: rotate(45deg); background: var(--champagne); color: var(--wine-deep); border-color: var(--champagne); }
+.svc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .55s cubic-bezier(.2, .8, .2, 1); }
+.svc-panel > div { overflow: hidden; min-height: 0; }
+.svc.open .svc-panel { grid-template-rows: 1fr; }
+.examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding: 2px 0 28px; }
+.example { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.shot { position: relative; aspect-ratio: 4 / 3; max-width: 100%; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); display: grid; place-items: center; align-content: center; text-align: center; gap: 2cqw; padding: 14px; container-type: inline-size; }
+.example b { display: block; font-weight: 600; font-size: 15.5px; }
+.example span { color: var(--muted); font-size: 14px; line-height: 1.45; }
+.example em { font-style: normal; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--rose); margin-left: 6px; }
+/* mock: inviti */
+.night { background: radial-gradient(120% 90% at 70% 0%, #1f1c4a 0%, #0b0a1f 70%); color: #f6efe3; }
+.n-eyebrow { font-family: "Cinzel", Georgia, serif; font-size: max(9px, 3.6cqw); letter-spacing: .3em; color: #d8b46a; }
+.n-title { font-family: "Bodoni Moda", Didot, Georgia, serif; font-size: 11cqw; line-height: 1; }
+.n-title i { color: #f1dfae; font-size: .7em; }
+.n-eye { width: 34cqw; height: auto; }
+.n-cta { font-family: Georgia, serif; font-style: italic; font-size: max(10px, 4cqw); color: #cfc8dd; }
+.n-stars { background: radial-gradient(1.5px 1.5px at 20% 30%, #f1dfae, transparent), radial-gradient(1.5px 1.5px at 75% 20%, #f1dfae, transparent), radial-gradient(1px 1px at 60% 80%, #f1dfae, transparent), radial-gradient(1px 1px at 30% 75%, #f1dfae, transparent), radial-gradient(120% 90% at 30% 100%, #2a1f55 0%, #0b0a1f 70%); color: #f6efe3; }
+.n-big { font-family: "Bodoni Moda", Didot, Georgia, serif; font-style: italic; font-size: 12cqw; line-height: .95; color: #f1dfae; }
+/* mock: presentazioni */
+.slide-dark { background: #17141f; color: #f4efe6; justify-items: start; text-align: left; padding: 9cqw; }
+.s-kick { font-size: max(9px, 3.4cqw); letter-spacing: .2em; text-transform: uppercase; color: #e9b4c0; }
+.s-big { font-family: var(--f-display); font-size: 13cqw; line-height: .95; }
+.s-big i { color: #efd6b8; }
+.s-dots { display: flex; gap: 5px; margin-top: 3cqw; }
+.s-dots i { width: 7cqw; height: 1.4cqw; border-radius: 9px; background: rgba(244, 239, 230, .25); }
+.s-dots i:first-child { background: #e9b4c0; }
+.slide-light { background: #f4ede4; color: #3a0818; }
+.s-q { font-family: var(--f-display); font-style: italic; font-size: 8.4cqw; line-height: 1.05; max-width: 15ch; }
+.notes { display: flex; gap: 3cqw; margin-top: 3cqw; }
+.notes i { width: 15cqw; height: 15cqw; background: #ffd98a; transform: rotate(-5deg); box-shadow: 0 3px 6px -3px rgba(0, 0, 0, .3); }
+.notes i:nth-child(2) { background: #e9b4c0; transform: rotate(4deg); }
+.notes i:nth-child(3) { background: #bfe0c8; transform: rotate(-2deg); }
+/* mock: identita */
+.brand { background: #e8efe2; color: #23402f; gap: 0; }
+.b-mark { position: relative; width: 20cqw; height: 20cqw; }
+.b-mark i { position: absolute; width: 40%; height: 70%; left: 30%; top: 5%; background: #5f8f6b; border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%; transform-origin: 50% 100%; }
 .b-mark i:nth-child(1) { transform: rotate(-38deg); background: #9cbf8f; }
 .b-mark i:nth-child(3) { transform: rotate(38deg); background: #c98a5e; }
-.b-name { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 60px; line-height: .9; }
+.b-name { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 16cqw; line-height: .9; }
 .b-name span { color: #c98a5e; }
-.b-tag { font-family: var(--f-hand); font-size: 24px; color: #5f8f6b; }
-.game { background: linear-gradient(150deg, #8f2647, #4a0d22); color: #fbf1f2; font-family: var(--f-body); }
-.quest { font-family: var(--f-display); font-style: italic; font-size: 34px; line-height: 1; }
-.quest small { display: block; font-family: var(--f-hand); font-style: normal; font-size: 22px; color: #efd6b8; margin-bottom: 4px; }
-.levels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 6px; }
-.lvl { border-radius: 12px; padding: 12px 13px; display: grid; gap: 2px; color: #3a0818; min-width: 0; }
-.lvl b { font-size: 15px; line-height: 1.2; font-weight: 600; }
-.lvl span { font-size: 11.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; opacity: .7; }
+.b-tag { font-family: var(--f-hand); font-size: 7cqw; color: #5f8f6b; }
+.self { background: radial-gradient(90% 80% at 30% 0%, #4a0d22, #22050e); }
+.mini-card { width: 74%; aspect-ratio: 85 / 55; border-radius: 8px; display: grid; align-content: center; justify-items: start; padding: 0 8%; gap: 2px; transform: rotate(-5deg); box-shadow: 0 14px 24px -12px rgba(0, 0, 0, .8); }
+.mini-card strong { font-family: var(--f-display); font-style: italic; font-weight: 400; font-size: 14cqw; line-height: .85; }
+.mini-card small { font-size: max(7px, 2.4cqw); letter-spacing: .14em; text-transform: uppercase; color: var(--champagne); }
+/* mock: materiali */
+.game { background: linear-gradient(150deg, #8f2647, #4a0d22); color: #fbf1f2; gap: 3cqw; }
+.quest { font-family: var(--f-display); font-style: italic; font-size: 10cqw; line-height: 1; }
+.quest small { display: block; font-family: var(--f-hand); font-style: normal; font-size: 6.5cqw; color: #efd6b8; }
+.levels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4cqw; width: 88%; }
+.lvl { border-radius: 2.4cqw; padding: 2.4cqw; font-size: max(9px, 3.6cqw); font-weight: 600; line-height: 1.15; color: #3a0818; text-align: left; }
 .lvl:nth-child(1) { background: #efd6b8; }
 .lvl:nth-child(2) { background: #e9b4c0; transform: rotate(1.5deg); }
 .lvl:nth-child(3) { background: #fbf1f2; transform: rotate(-1deg); }
 .lvl:nth-child(4) { background: #22050e; color: #fbf1f2; }
-.team { justify-self: start; margin-top: 4px; font-size: 13.5px; font-weight: 600; background: rgba(255, 255, 255, .14); padding: 5px 12px; border-radius: 999px; }
-.handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 0; pointer-events: none; }
-.handle::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1.5px; width: 3px; background: #efd6b8; }
-.handle i { position: absolute; top: 50%; left: -22px; width: 44px; height: 44px; margin-top: -22px; border-radius: 50%; background: #efd6b8; box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .6); display: grid; place-items: center; }
-.handle i svg { width: 22px; height: 22px; }
-.ba input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
-.ba-labels { display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; color: var(--muted); }
-.ba-labels b { color: var(--ivory); font-weight: 600; }
-
-/* quote */
-.quote { margin: 0; position: relative; display: grid; gap: 18px; padding: 36px 30px 30px; border-radius: 18px; }
-.quote blockquote { margin: 0; font-family: var(--f-display); font-style: italic; font-size: clamp(24px, 4.4vw, 32px); line-height: 1.22; }
-.quote figcaption { font-size: 15px; color: var(--champagne); }
-.placeholder { border-bottom: 1.5px dashed currentColor; opacity: .8; }
-.quote .note { position: absolute; right: 22px; top: -16px; background: var(--bg); padding: 0 10px; transform: rotate(3deg); font-size: 21px; }
+.quiz { background: #efe3d6; }
+.fan { position: relative; width: 56cqw; height: 52cqw; }
+.fan i { position: absolute; inset: 0; margin: auto; width: 54%; height: 100%; border-radius: 3cqw; background: #8f2647; box-shadow: 0 8px 16px -8px rgba(0, 0, 0, .5); transform-origin: 50% 110%; }
+.fan i:nth-child(1) { transform: rotate(-16deg); background: #e9b4c0; }
+.fan i:nth-child(2) { transform: rotate(16deg); background: #4a0d22; }
+.fan i:nth-child(3) { display: grid; place-items: center; color: #fbf1f2; font-family: var(--f-display); font-style: italic; font-size: 7cqw; line-height: 1; text-align: center; padding: 6%; }
 
 /* contacts */
 .contacts { display: grid; gap: 10px; }
@@ -257,11 +264,7 @@ h1, h2, h3 { font-family: var(--f-display); font-weight: 400; margin: 0; line-he
   .close span { display: none; }
   .close { padding: 8px; }
   .who { grid-template-columns: minmax(0, 1fr); gap: 26px; }
-  .make { grid-template-columns: minmax(0, 1fr); }
   .w-body { gap: 80px; }
-  .ba { height: 430px; }
-  .layer { padding: 20px 18px; }
-  .lvl b { font-size: 14px; }
   .contact { grid-template-columns: 40px minmax(0, 1fr); }
   .contact .ico { width: 40px; height: 40px; }
   .contact .actions { grid-column: 2; }
@@ -281,7 +284,7 @@ h1, h2, h3 { font-family: var(--f-display); font-weight: 400; margin: 0; line-he
         <span class="front-top"><span>Creatività</span><span id="edition">N. 0000</span></span>
         <span class="monogram"><strong class="foil">LBS</strong><span>idee · design · intelligenza artificiale</span></span>
         <span class="front-bottom">
-          <small>creo cose che si ricordano</small>
+          <small>esperienze che restano</small>
           <span class="flip-me">girami <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/></svg></span>
         </span>
       </span>
@@ -317,7 +320,7 @@ h1, h2, h3 { font-family: var(--f-display); font-weight: 400; margin: 0; line-he
     <div class="w-hero">
       <p class="eyebrow">Questo è il mio mondo</p>
       <h1>Sono LBS.</h1>
-      <p>Trasformo idee, progetti ed eventi in cose belle da usare, con l'intelligenza artificiale come matita.</p>
+      <p>Do forma a idee, progetti ed eventi, con l'intelligenza artificiale come matita.</p>
     </div>
   </div>
 
@@ -329,7 +332,7 @@ h1, h2, h3 { font-family: var(--f-display); font-weight: 400; margin: 0; line-he
       </div>
       <div class="who">
         <div class="who-text">
-          <p>Parto da un'idea, la disegno, la provo e la rifinisco finché non diventa qualcosa che le persone ricordano. Le mie creazioni nascono per essere usate: a una festa, in un negozio, in aula, davanti a un pubblico.</p>
+          <p>Parto da un'idea, la disegno, la provo e la rifinisco finché non diventa un'esperienza che resta. Le mie creazioni nascono per essere usate: a una festa, in un negozio, in aula, davanti a un pubblico.</p>
           <div class="creds">
             <strong>Dottoressa in Giurisprudenza, esperta di privacy e IA</strong>
             <span>Per questo quello che creo rispetta anche i dati di chi lo usa.</span>
@@ -346,84 +349,76 @@ h1, h2, h3 { font-family: var(--f-display); font-weight: 400; margin: 0; line-he
     <section class="chapter" id="cosa-faccio" aria-labelledby="t-what">
       <div class="chap-head">
         <p class="eyebrow">Cosa faccio</p>
-        <h2 id="t-what">Dall'idea <i>a qualcosa che si tocca</i></h2>
-        <p>Ogni lavoro è fatto su misura, mai un modello preso a caso.</p>
+        <h2 id="t-what">Dall'idea <i>all'identità</i></h2>
+        <p>Tocca un ambito per vedere due esempi.</p>
       </div>
-      <ul class="make">
-        <li><h3>Esperienze interattive</h3><p>Inviti, annunci e pagine-evento che si aprono come un rito: si sceglie una carta, si scopre il programma, si conferma su WhatsApp.</p><span class="tag">L'invito alla mia laurea è nato così</span></li>
-        <li><h3>Identità visive</h3><p>Loghi, palette, locandine e grafiche coerenti tra loro, per un progetto, un'attività o una persona.</p></li>
-        <li><h3>Presentazioni che si ricordano</h3><p>Per un'idea da raccontare, un progetto da proporre o una formazione che deve tenere sveglia la sala.</p></li>
-        <li><h3>Materiali che si giocano</h3><p>Schede, quiz e giochi di ruolo che docenti e formatori usano davvero, in aula e nei corsi.</p></li>
+      <ul class="services">
+        <li class="svc">
+          <button class="svc-btn" type="button" aria-expanded="false" aria-controls="p-esp" id="b-esp">
+            <span><h3>Esperienze interattive</h3><p>Inviti e pagine-evento che si aprono come un rito.</p></span>
+            <span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2v12M2 8h12"/></svg></span>
+          </button>
+          <div class="svc-panel" id="p-esp" role="region" aria-labelledby="b-esp"><div><div class="examples">
+            <div class="example">
+              <div class="shot night" aria-hidden="true"><p class="n-eyebrow">4 · XII · Padova</p><p class="n-title">La Sentenza<br><i>di LBS</i></p><svg class="n-eye" viewBox="0 0 120 60"><path d="M6 30C26 6 94 6 114 30C94 54 26 54 6 30Z" fill="none" stroke="#d8b46a" stroke-width="2"/><circle cx="60" cy="30" r="13" fill="none" stroke="#f1dfae" stroke-width="2"/><circle cx="60" cy="30" r="5" fill="#f1dfae"/></svg></div>
+              <p><b>La Sentenza <em>reale</em></b><span>L'invito alla mia laurea: si tocca l'occhio, si sceglie una carta, si conferma su WhatsApp.</span></p>
+            </div>
+            <div class="example">
+              <div class="shot n-stars" aria-hidden="true"><p class="n-eyebrow">Annuncio</p><p class="n-big">LBS diventa<br>Dottoressa</p><p class="n-cta">un ricordo da condividere</p></div>
+              <p><b>L'annuncio <em>reale</em></b><span>Un'immagine-ricordo per chi non poteva esserci.</span></p>
+            </div>
+          </div></div></div>
+        </li>
+        <li class="svc">
+          <button class="svc-btn" type="button" aria-expanded="false" aria-controls="p-pre" id="b-pre">
+            <span><h3>Presentazioni d'impatto</h3><p>Slide che raccontano invece di elencare.</p></span>
+            <span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2v12M2 8h12"/></svg></span>
+          </button>
+          <div class="svc-panel" id="p-pre" role="region" aria-labelledby="b-pre"><div><div class="examples">
+            <div class="example">
+              <div class="shot slide-dark" aria-hidden="true"><p class="s-kick">Progetto · 01</p><p class="s-big">Una slide,<br><i>un'idea.</i></p><div class="s-dots"><i></i><i></i><i></i><i></i></div></div>
+              <p><b>Pitch di un progetto <em>esempio</em></b><span>Poche parole, grandi, e un filo che si segue.</span></p>
+            </div>
+            <div class="example">
+              <div class="shot slide-light" aria-hidden="true"><p class="s-q">Cosa ricordi della tua prima lezione?</p><div class="notes"><i></i><i></i><i></i></div></div>
+              <p><b>Formazione che coinvolge <em>esempio</em></b><span>Domande e momenti in cui la sala partecipa.</span></p>
+            </div>
+          </div></div></div>
+        </li>
+        <li class="svc">
+          <button class="svc-btn" type="button" aria-expanded="false" aria-controls="p-ide" id="b-ide">
+            <span><h3>Identità visive</h3><p>Un segno, dei colori, uno stile riconoscibile.</p></span>
+            <span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2v12M2 8h12"/></svg></span>
+          </button>
+          <div class="svc-panel" id="p-ide" role="region" aria-labelledby="b-ide"><div><div class="examples">
+            <div class="example">
+              <div class="shot self" aria-hidden="true"><div class="mini-card satin"><strong class="foil">LBS</strong><small>idee · design · IA</small></div></div>
+              <p><b>Questo biglietto <em>reale</em></b><span>La mia identità: bordeaux satinato, corsivo e un tocco di lamina.</span></p>
+            </div>
+            <div class="example">
+              <div class="shot brand" aria-hidden="true"><div class="b-mark"><i></i><i></i><i></i></div><p class="b-name">salvia<span>.</span></p><p class="b-tag">erbe che raccontano storie</p></div>
+              <p><b>Una piccola attività <em>esempio</em></b><span>Logo, palette e tono per un'erboristeria di quartiere.</span></p>
+            </div>
+          </div></div></div>
+        </li>
+        <li class="svc">
+          <button class="svc-btn" type="button" aria-expanded="false" aria-controls="p-mat" id="b-mat">
+            <span><h3>Materiali che si giocano</h3><p>Per docenti e formatori che vogliono una classe sveglia.</p></span>
+            <span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2v12M2 8h12"/></svg></span>
+          </button>
+          <div class="svc-panel" id="p-mat" role="region" aria-labelledby="b-mat"><div><div class="examples">
+            <div class="example">
+              <div class="shot game" aria-hidden="true"><p class="quest"><small>missione a squadre</small>Operazione Goccia</p><div class="levels"><div class="lvl">Sali in cielo</div><div class="lvl">Diventa nuvola</div><div class="lvl">Torna giù</div><div class="lvl">Sfida finale</div></div></div>
+              <p><b>Una scheda diventa un gioco <em>esempio</em></b><span>Il ciclo dell'acqua come missione a livelli.</span></p>
+            </div>
+            <div class="example">
+              <div class="shot quiz" aria-hidden="true"><div class="fan"><i></i><i></i><i>Vero o falso?</i></div></div>
+              <p><b>Quiz a carte <em>esempio</em></b><span>Domande da pescare, per ripassare giocando.</span></p>
+            </div>
+          </div></div></div>
+        </li>
       </ul>
-
-      <div class="ba-block">
-        <p class="note">prima e dopo: trascina la linea</p>
-        <div class="tabs" role="tablist" aria-label="Esempi">
-          <button type="button" role="tab" class="tab" data-ex="evento" aria-selected="true">Un evento</button>
-          <button type="button" role="tab" class="tab" data-ex="brand" aria-selected="false">Un'attività</button>
-          <button type="button" role="tab" class="tab" data-ex="lezione" aria-selected="false">Una lezione</button>
-        </div>
-        <div class="ba" id="ba">
-          <div class="ex" data-ex="evento">
-            <div class="layer before chat" aria-label="Prima: un messaggio qualunque">
-              <p class="chat-head">Gruppo · Amici e parenti</p>
-              <p class="bubble">Ciao a tutti! Il 4 dicembre mi laureo a Padova. Fatemi sapere se venite 🙂</p>
-              <p class="chat-meta">visualizzato da 3 su 41</p>
-            </div>
-            <div class="layer after night">
-              <p class="n-eyebrow">4 · XII · Padova</p>
-              <p class="n-title">La Sentenza<br><i>di LBS</i></p>
-              <svg class="n-eye" viewBox="0 0 120 60" aria-hidden="true"><path d="M6 30C26 6 94 6 114 30C94 54 26 54 6 30Z" fill="none" stroke="#d8b46a" stroke-width="2"/><circle cx="60" cy="30" r="13" fill="none" stroke="#f1dfae" stroke-width="2"/><circle cx="60" cy="30" r="5" fill="#f1dfae"/></svg>
-              <p class="n-cta">tocca l'occhio per entrare</p>
-            </div>
-          </div>
-          <div class="ex" data-ex="brand" hidden>
-            <div class="layer before plain" aria-label="Prima: un volantino senza identità">
-              <p class="p-title">ERBORISTERIA SALVIA</p>
-              <p>Vendita erbe, tisane e prodotti naturali.</p>
-              <p>Aperti dal lunedì al sabato.</p>
-              <p>Via Roma 12</p>
-            </div>
-            <div class="layer after brand">
-              <div class="b-mark" aria-hidden="true"><i></i><i></i><i></i></div>
-              <p class="b-name">salvia<span>.</span></p>
-              <p class="b-tag">erbe che raccontano storie</p>
-            </div>
-          </div>
-          <div class="ex" data-ex="lezione" hidden>
-            <div class="layer before" aria-label="Prima: scheda di lavoro tradizionale">
-              <p class="doc-title">Scheda di lavoro n. 3 · Il ciclo dell'acqua</p>
-              <p>Rispondi alle seguenti domande.</p>
-              <ol>
-                <li>Definisci l'evaporazione.</li>
-                <li>Che cos'è la condensazione?</li>
-                <li>Descrivi le precipitazioni.</li>
-                <li>Completa lo schema a pagina 42.</li>
-              </ol>
-            </div>
-            <div class="layer after game">
-              <p class="quest"><small>missione a squadre</small>Operazione Goccia</p>
-              <div class="levels">
-                <div class="lvl"><span>Livello 1</span><b>Sali in cielo senza farti vedere</b></div>
-                <div class="lvl"><span>Livello 2</span><b>Diventa nuvola con le altre gocce</b></div>
-                <div class="lvl"><span>Livello 3</span><b>Torna giù: pioggia, neve o grandine?</b></div>
-                <div class="lvl"><span>Sfida finale</span><b>Ricostruisci il viaggio</b></div>
-              </div>
-              <p class="team">4 squadre · 20 minuti · 1 vincitore</p>
-            </div>
-          </div>
-          <div class="handle" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="#3a0818" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6"/><path d="M15 6l5 6-5 6"/></svg></i></div>
-          <input type="range" id="ba-range" min="4" max="96" value="50" aria-label="Sposta il confronto tra prima e dopo">
-        </div>
-        <p class="ba-labels"><span><b>Prima</b> · <span id="ba-before">un messaggio qualunque</span></span><span><span id="ba-after">l'invito vero</span> · <b>Dopo</b></span></p>
-      </div>
     </section>
-
-    <figure class="quote satin">
-      <p class="note">da sostituire</p>
-      <blockquote><span class="placeholder">Qui va una frase vera di chi ha usato una tua creazione: tua madre sui materiali per le formazioni, o chi ha ricevuto l'invito.</span></blockquote>
-      <figcaption><span class="placeholder">Nome Cognome</span> · <span class="placeholder">ruolo</span></figcaption>
-    </figure>
 
     <section class="chapter" id="contatti" aria-labelledby="t-contact">
       <div class="chap-head">
@@ -635,15 +630,10 @@ document.querySelectorAll("[data-go]").forEach(a => a.addEventListener("click", 
   document.getElementById(a.dataset.go).scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
 }));
 
-/* ---------- Prima / dopo ---------- */
-const ba = $("#ba"), range = $("#ba-range");
-range.addEventListener("input", () => ba.style.setProperty("--pos", range.value + "%"));
-const LABELS = { evento: ["un messaggio qualunque", "l'invito vero"], brand: ["un volantino anonimo", "esempio di identità"], lezione: ["la scheda di sempre", "esempio di gioco"] };
-document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
-  document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x === t));
-  document.querySelectorAll(".ex").forEach(x => (x.hidden = x.dataset.ex !== t.dataset.ex));
-  $("#ba-before").textContent = LABELS[t.dataset.ex][0];
-  $("#ba-after").textContent = LABELS[t.dataset.ex][1];
-  range.value = 50; ba.style.setProperty("--pos", "50%");
+/* ---------- Cosa faccio: un ambito aperto alla volta ---------- */
+document.querySelectorAll(".svc-btn").forEach(btn => btn.addEventListener("click", () => {
+  const item = btn.closest(".svc"), willOpen = !item.classList.contains("open");
+  document.querySelectorAll(".svc").forEach(x => { x.classList.remove("open"); x.querySelector(".svc-btn").setAttribute("aria-expanded", "false"); });
+  if (willOpen) { item.classList.add("open"); btn.setAttribute("aria-expanded", "true"); }
 }));
 </script>
