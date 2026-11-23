@@ -1,10 +1,10 @@
 // Crea la versione autonoma (sito) del biglietto, pronta da caricare su GitHub Pages.
 // Uso: node build-sito.js [cartella-di-uscita]   (default: ./sito)
-// L'indirizzo pubblico previsto è https://lindabs.github.io/biglietto/
+// L'indirizzo pubblico previsto è https://lindabs.github.io/lbs/
 const fs = require('fs');
 const path = require('path');
 const outDir = process.argv[2] || path.join(__dirname, 'sito');
-const BASE = 'https://lindabs.github.io/biglietto/';
+const BASE = 'https://lindabs.github.io/lbs/';
 
 const lines = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8').split('\n');
 lines.shift(); // il <title> dell'artifact, sostituito qui sotto
