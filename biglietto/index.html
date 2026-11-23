@@ -2,172 +2,196 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Cinzel:wght@400&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@500;700&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@500;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Cinzel:wght@400&display=swap">
 <style>
-/* Layout: a generative card that draws itself (a new artwork for every visit), then one column: what I make, a before/after you can drag, who I am, a word from a teacher, contacts. */
+/* Layout: one satin business card centred on a bordeaux ground. Tap: it flips, its back grows to fill the screen and becomes the world behind it (who I am, what I make, contacts), with a sticky nav and a way to close it again. Single committed look: satin bordeaux. */
 :root {
-  --paper: #f5f4fb;
-  --surface: #ffffff;
-  --ink: #1c1b3a;
-  --ink-2: #57556f;
-  --line: rgba(28, 27, 58, .14);
-  --coral: #ff5d3d;
-  --cobalt: #2b45f0;
-  --sun: #ffc22e;
-  --mint: #1fbf8c;
-  --pink: #ff8ccf;
-  --doc: #e6e5ec;
-  --doc-ink: #4b4a57;
-  --doc-line: #b9b8c4;
-  --art-light: #fbfaff;
-  --art-dark: #1c1b3a;
-  --f-display: "Bricolage Grotesque", "Arial Rounded MT Bold", system-ui, sans-serif;
-  --f-body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --bg: #22050e;
+  --wine-deep: #3a0818;
+  --wine: #6b1430;
+  --wine-hi: #8f2647;
+  --rose: #e9b4c0;
+  --champagne: #efd6b8;
+  --ivory: #fbf1f2;
+  --muted: #cfa1ad;
+  --line: rgba(239, 214, 184, .2);
+  --surface: rgba(255, 228, 236, .05);
+  --f-display: "Instrument Serif", "Didot", Georgia, serif;
+  --f-body: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
   --f-hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #13122a; --surface: #1d1c3b; --ink: #f3f1ff; --ink-2: #b4b1d2; --line: rgba(243, 241, 255, .16);
-    --coral: #ff7357; --cobalt: #7c8cff; --sun: #ffd05a; --mint: #3fd9a7; --pink: #ffa3da;
-    --doc: #2a293f; --doc-ink: #cfcde0; --doc-line: #55536f;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --paper: #13122a; --surface: #1d1c3b; --ink: #f3f1ff; --ink-2: #b4b1d2; --line: rgba(243, 241, 255, .16);
-  --coral: #ff7357; --cobalt: #7c8cff; --sun: #ffd05a; --mint: #3fd9a7; --pink: #ffa3da;
-  --doc: #2a293f; --doc-ink: #cfcde0; --doc-line: #55536f;
+  --flip: .95s;
+  --grow: .8s;
   color-scheme: dark;
 }
-
 * { box-sizing: border-box; }
-html { background: var(--paper); }
+html, body { height: 100%; }
+html { background: var(--bg); }
 body {
-  background: var(--paper);
-  color: var(--ink);
+  margin: 0;
+  background:
+    radial-gradient(90% 60% at 20% 0%, rgba(143, 38, 71, .45), transparent 60%),
+    radial-gradient(80% 60% at 100% 100%, rgba(107, 20, 48, .5), transparent 60%),
+    linear-gradient(160deg, #2c0712 0%, #1a040b 100%) fixed,
+    var(--bg);
+  color: var(--ivory);
   font-family: var(--f-body);
   font-size: 17px;
   line-height: 1.6;
+  overflow: hidden;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; }
+p { margin: 0; }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 400; margin: 0; line-height: 1.05; text-wrap: balance; }
+:focus-visible { outline: 2px solid var(--champagne); outline-offset: 4px; border-radius: 6px; }
+
+/* ---------- Satin ---------- */
+.satin {
+  background:
+    radial-gradient(55% 75% at var(--mx, 28%) var(--my, 18%), rgba(255, 220, 232, .30), transparent 62%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .022) 0 1px, transparent 1px 3px),
+    linear-gradient(112deg, #3b0918 0%, #6c1530 24%, #94294a 38%, #5d1026 55%, #7d1b38 72%, #3a0816 100%);
+}
+.foil {
+  background: linear-gradient(100deg, #b98f6a 0%, #f6e3c8 calc(var(--mx, 30%) - 10%), #fff4e4 var(--mx, 30%), #d7b38d calc(var(--mx, 30%) + 18%), #a87f5c 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* ---------- Stage 1: the card ---------- */
+.stage {
+  height: 100%; display: grid; place-items: center; align-content: center; gap: 26px;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
-  overflow-x: hidden;
+  padding-block: 24px;
+  text-align: center;
 }
-main { max-width: 760px; margin: 0 auto; display: grid; gap: 88px; padding-block: 40px 56px; }
-h1, h2, h3 { font-family: var(--f-display); font-weight: 800; letter-spacing: -.02em; line-height: 1.05; margin: 0; text-wrap: balance; }
-h2 { font-size: clamp(30px, 6vw, 44px); }
-h3 { font-size: 21px; font-weight: 600; letter-spacing: -.01em; }
-p { margin: 0; }
-a { color: inherit; }
-button { font: inherit; color: inherit; cursor: pointer; }
-:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: 6px; }
-.eyebrow { font-size: 12.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); }
-.note { font-family: var(--f-hand); font-size: 23px; line-height: 1.15; color: var(--coral); font-weight: 500; }
-.section { display: grid; gap: 28px; }
-.section-head { display: grid; gap: 10px; }
-.section-head p { color: var(--ink-2); max-width: 56ch; }
-
-/* ---------- Referral ---------- */
-.referral {
-  justify-self: start; display: inline-flex; align-items: center; gap: 10px;
-  padding: 8px 14px 8px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line);
-  font-size: 14.5px; color: var(--ink-2);
-}
-.referral b { color: var(--ink); font-weight: 600; }
-.referral i { width: 22px; height: 22px; border-radius: 50%; background: var(--sun); display: inline-block; flex: none; }
-
-/* ---------- Hero ---------- */
-.hero { display: grid; gap: 26px; }
-.hero-top { display: grid; gap: 14px; }
-.name { font-size: clamp(64px, 17vw, 132px); letter-spacing: -.045em; line-height: .9; }
-.name span { color: var(--coral); }
-.claim { font-size: clamp(19px, 3.4vw, 23px); line-height: 1.4; max-width: 30ch; color: var(--ink); }
-.card-wrap { position: relative; display: grid; gap: 14px; }
+.stage-eyebrow { font-size: 12px; letter-spacing: .32em; text-transform: uppercase; color: var(--muted); }
+.scene { perspective: 1600px; width: min(88vw, 580px); }
 .card {
-  position: relative; width: 100%; max-width: 100%; aspect-ratio: 85 / 55; border-radius: 18px; overflow: hidden;
-  border: 0; padding: 0; background: var(--art-light);
-  box-shadow: 0 1px 0 var(--line), 0 24px 50px -24px rgba(28, 27, 58, .45);
-  transform: rotate(-1.2deg); transition: transform .5s cubic-bezier(.2, .8, .2, 1);
+  position: relative; display: block; width: 100%; aspect-ratio: 85 / 55; padding: 0; border: 0; background: none;
+  transform-style: preserve-3d; container-type: inline-size; border-radius: 16px;
+  transform: rotateX(var(--rx, 0deg)) rotateY(calc(var(--ry, 0deg) + var(--flip-angle, 0deg)));
+  transition: transform .25s ease-out;
 }
-.card:hover { transform: rotate(0deg) translateY(-3px); }
-.card canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.sticker {
-  position: absolute; left: 5%; bottom: 8%; display: grid; gap: 2px; text-align: left;
-  background: #fbfaff; color: #1c1b3a; padding: 10px 16px 11px; border-radius: 12px;
-  box-shadow: 0 6px 18px -8px rgba(0, 0, 0, .35); transform: rotate(-2deg);
+.card.flipping { transition: transform var(--flip) cubic-bezier(.45, .05, .2, 1); }
+.card.flipped { --flip-angle: 180deg; --rx: 0deg; --ry: 0deg; }
+.face {
+  position: absolute; inset: 0; border-radius: 16px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  box-shadow: 0 1px 0 rgba(255, 220, 232, .18) inset, 0 40px 70px -30px rgba(0, 0, 0, .8), 0 12px 24px -12px rgba(0, 0, 0, .6);
 }
-.sticker strong { font-family: var(--f-display); font-weight: 800; font-size: clamp(22px, 5vw, 34px); letter-spacing: -.03em; line-height: 1; }
-.sticker small { font-size: clamp(11px, 2.4vw, 13.5px); font-weight: 500; letter-spacing: .02em; color: #57556f; }
-.edition {
-  position: absolute; right: 4%; top: 6%; font-size: clamp(10px, 2.2vw, 12px); font-weight: 600; letter-spacing: .14em;
-  text-transform: uppercase; background: #1c1b3a; color: #fbfaff; padding: 5px 9px; border-radius: 999px;
+.front { display: grid; grid-template-rows: auto 1fr auto; padding: 6.5cqw 7cqw 6cqw; text-align: left; }
+.front-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 2.3cqw; letter-spacing: .3em; text-transform: uppercase; color: rgba(239, 214, 184, .75); }
+.monogram { align-self: center; display: grid; gap: 1.4cqw; }
+.monogram strong { font-family: var(--f-display); font-style: italic; font-weight: 400; font-size: 21cqw; line-height: .8; letter-spacing: -.02em; }
+.monogram span { font-size: 3.1cqw; letter-spacing: .16em; text-transform: uppercase; color: var(--champagne); opacity: .9; }
+.front-bottom { display: flex; justify-content: space-between; align-items: end; }
+.front-bottom small { font-size: 2.5cqw; color: rgba(251, 241, 242, .65); letter-spacing: .04em; }
+.flip-me { font-family: var(--f-hand); font-size: 5.6cqw; color: var(--rose); line-height: 1; transform: rotate(-4deg); display: flex; align-items: center; gap: 1cqw; }
+.flip-me svg { width: 6cqw; height: 6cqw; }
+.back { transform: rotateY(180deg); background: var(--wine-deep); }
+.back canvas, .w-art canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.seal {
+  position: absolute; left: 6%; bottom: 9%; text-align: left; display: grid; gap: 2px;
+  background: rgba(34, 5, 14, .82); color: var(--ivory); padding: 2.4cqw 3.4cqw; border-radius: 10px;
+  border: 1px solid var(--line); backdrop-filter: blur(6px);
 }
-.card-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
-.card-bar .note { transform: rotate(-1.5deg); }
-.btn {
-  display: inline-flex; align-items: center; gap: 10px; border: 0; border-radius: 999px; padding: 12px 20px;
-  background: var(--ink); color: var(--paper); font-weight: 600; font-size: 15.5px; text-decoration: none;
-  transition: transform .2s ease;
-}
-.btn:hover { transform: translateY(-2px); }
-.btn svg { width: 18px; height: 18px; }
+.seal b { font-family: var(--f-display); font-style: italic; font-weight: 400; font-size: min(5.2cqw, 30px); line-height: 1.05; }
+.seal small { font-size: min(2.3cqw, 12px); letter-spacing: .24em; text-transform: uppercase; color: var(--champagne); }
+.hint { display: grid; gap: 12px; justify-items: center; }
+.hint p { font-size: 14.5px; color: var(--muted); letter-spacing: .02em; }
+.pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--rose); box-shadow: 0 0 0 0 rgba(233, 180, 192, .6); animation: pulse 2s infinite; display: inline-block; margin-right: 8px; vertical-align: middle; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(233, 180, 192, .55); } 80%, 100% { box-shadow: 0 0 0 12px rgba(233, 180, 192, 0); } }
+.referral { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 14px; color: var(--muted); }
+.referral b { color: var(--ivory); font-weight: 600; }
 
-/* ---------- What I make ---------- */
-.make { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.make li {
-  list-style: none; display: grid; gap: 10px; align-content: start; padding: 22px 22px 24px;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 18px; min-width: 0;
+/* ---------- Stage 2: the world ---------- */
+.world {
+  position: fixed; z-index: 20; inset: 0; overflow: hidden; background: var(--bg); border-radius: 0;
+  -webkit-overflow-scrolling: touch;
 }
-.make ul { display: contents; }
-.make p { color: var(--ink-2); font-size: 15.5px; }
-.glyph { width: 44px; height: 44px; position: relative; margin-bottom: 4px; }
-.g1 { background: var(--sun); border-radius: 50%; }
-.g1::after { content: ""; position: absolute; width: 22px; height: 22px; right: -6px; bottom: -4px; background: var(--cobalt); border-radius: 4px; transform: rotate(18deg); }
-.g2 { background: var(--pink); border-radius: 22px 22px 4px 22px; }
-.g2::after { content: ""; position: absolute; inset: 13px; border-radius: 50%; background: var(--ink); }
-.g3 { background: linear-gradient(var(--mint), var(--mint)) 0 100% / 10px 60% no-repeat, linear-gradient(var(--cobalt), var(--cobalt)) 16px 100% / 10px 100% no-repeat, linear-gradient(var(--coral), var(--coral)) 32px 100% / 10px 40% no-repeat; }
-.g4 { border-radius: 50%; border: 9px solid var(--coral); }
-.g4::after { content: ""; position: absolute; width: 16px; height: 16px; top: -10px; right: -12px; background: var(--sun); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
-.make .tag { justify-self: start; font-size: 12.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); color: var(--ink-2); }
+.world.growing { inset: auto; border-radius: 16px; transition: top var(--grow) cubic-bezier(.7, 0, .2, 1), left var(--grow) cubic-bezier(.7, 0, .2, 1), width var(--grow) cubic-bezier(.7, 0, .2, 1), height var(--grow) cubic-bezier(.7, 0, .2, 1), border-radius var(--grow); }
+.world.full { overflow-y: auto; }
+.w-art { position: relative; height: 100%; overflow: hidden; container-type: inline-size; transition: height .9s cubic-bezier(.7, 0, .2, 1); }
+.world.full .w-art { height: min(58svh, 540px); }
+.w-art::after { content: ""; position: absolute; inset: auto 0 0; height: 45%; background: linear-gradient(transparent, var(--bg)); opacity: 0; transition: opacity .6s; }
+.world.full .w-art::after { opacity: 1; }
+.w-art .seal { transition: opacity .4s; }
+.world.full .w-art .seal { opacity: 0; }
+.w-hero {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: grid; gap: 10px; justify-items: start;
+  padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); padding-block: 0 28px;
+  max-width: 760px; margin: 0 auto; opacity: 0; transform: translateY(16px); transition: opacity .7s .2s, transform .7s .2s;
+}
+.world.ready .w-hero { opacity: 1; transform: none; }
+.w-hero .eyebrow { color: var(--champagne); }
+.w-hero h1 { font-size: clamp(48px, 11vw, 96px); font-style: italic; line-height: .92; }
+.w-hero p { font-size: clamp(18px, 3.2vw, 21px); max-width: 32ch; color: var(--ivory); }
 
-/* ---------- Before / after ---------- */
-.ba { position: relative; height: 400px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); --pos: 46%; user-select: none; touch-action: pan-y; }
-.layer { position: absolute; inset: 0; padding: 26px 26px; display: grid; align-content: start; gap: 12px; }
-.before { background: var(--doc); color: var(--doc-ink); font-family: "Times New Roman", Times, serif; font-size: 15px; }
-.before .doc-title { font-size: 17px; font-weight: 700; }
-.before ol { margin: 0; padding-left: 20px; display: grid; gap: 12px; }
-.before li::after { content: ""; display: block; height: 1px; margin-top: 18px; background: var(--doc-line); }
-.after {
-  background: var(--cobalt); color: #ffffff; clip-path: inset(0 0 0 var(--pos));
-  font-family: var(--f-body);
+.w-nav {
+  position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-bottom: -64px; height: calc(64px + env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  opacity: 0; pointer-events: none; transition: opacity .5s, background .3s, border-color .3s; border-bottom: 1px solid transparent;
 }
-.after .quest { font-family: var(--f-display); font-weight: 800; font-size: 30px; letter-spacing: -.03em; line-height: 1; }
-.after .quest small { display: block; font-family: var(--f-hand); font-weight: 700; font-size: 22px; letter-spacing: 0; color: var(--sun); margin-bottom: 4px; }
-.levels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 6px; }
-.lvl { border-radius: 14px; padding: 12px 13px; display: grid; gap: 2px; color: #1c1b3a; min-width: 0; }
-.lvl b { font-family: var(--f-display); font-size: 16px; line-height: 1.15; }
-.lvl span { font-size: 12.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
-.lvl:nth-child(1) { background: #ffc22e; }
-.lvl:nth-child(2) { background: #ff8ccf; transform: rotate(1.5deg); }
-.lvl:nth-child(3) { background: #3fd9a7; transform: rotate(-1deg); }
-.lvl:nth-child(4) { background: #1c1b3a; color: #ffffff; }
-.after .team { justify-self: start; margin-top: 4px; font-size: 13.5px; font-weight: 600; background: rgba(255, 255, 255, .16); padding: 5px 12px; border-radius: 999px; }
-.handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 0; pointer-events: none; }
-.handle::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1.5px; width: 3px; background: #ffffff; box-shadow: 0 0 0 1px rgba(28, 27, 58, .2); }
-.handle i {
-  position: absolute; top: 50%; left: -22px; width: 44px; height: 44px; margin-top: -22px; border-radius: 50%;
-  background: #ffffff; box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .45); display: grid; place-items: center;
+.world.ready .w-nav { opacity: 1; pointer-events: auto; background: linear-gradient(rgba(34, 5, 14, .55), transparent); }
+.w-nav.solid { background: rgba(34, 5, 14, .9); backdrop-filter: blur(10px); border-bottom-color: var(--line); }
+.w-mono { font-family: var(--f-display); font-style: italic; font-size: 26px; line-height: 1; }
+.w-links { display: flex; gap: 4px; }
+.w-links a { text-decoration: none; font-size: 14.5px; font-weight: 500; padding: 7px 11px; border-radius: 999px; color: var(--ivory); }
+.w-links a:hover { background: var(--surface); }
+.close { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: rgba(34, 5, 14, .55); border-radius: 999px; padding: 7px 14px 7px 10px; font-size: 14px; font-weight: 500; }
+.close svg { width: 18px; height: 18px; }
+
+.w-body {
+  max-width: 760px; margin: 0 auto; display: grid; gap: 96px;
+  padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px));
+  padding-block: 40px calc(56px + env(safe-area-inset-bottom, 0px));
+  opacity: 0; transition: opacity .7s .35s;
 }
-.handle i svg { width: 22px; height: 22px; }
-.ba input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.world.ready .w-body { opacity: 1; }
+.chapter { display: grid; gap: 28px; scroll-margin-top: calc(76px + env(safe-area-inset-top, 0px)); }
+.chap-head { display: grid; gap: 12px; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: var(--rose); }
+.chapter h2 { font-size: clamp(36px, 7vw, 54px); }
+.chapter h2 i { color: var(--champagne); }
+.chap-head p { color: var(--muted); max-width: 56ch; }
+.note { font-family: var(--f-hand); color: var(--rose); font-size: 23px; line-height: 1.15; }
+
+/* who */
+.who { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 36px; align-items: start; }
+.who-text { display: grid; gap: 18px; font-size: 18px; }
+.creds { display: grid; gap: 4px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.creds strong { font-weight: 600; font-size: 15.5px; color: var(--champagne); }
+.creds span { color: var(--muted); font-size: 14.5px; }
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 10px; padding: 14px 0; border-top: 1px solid var(--line); }
+.steps li:first-child { border-top: 0; padding-top: 0; }
+.steps li::before { content: counter(s); font-family: var(--f-display); font-style: italic; font-size: 32px; line-height: .9; color: var(--rose); }
+.steps b { display: block; font-weight: 600; }
+.steps span { color: var(--muted); font-size: 15px; }
+
+/* what */
+.make { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
+.make li { display: grid; gap: 6px; align-content: start; padding: 20px 0 22px; border-top: 1px solid var(--line); min-width: 0; }
+.make h3 { font-size: 28px; font-style: italic; color: var(--ivory); }
+.make p { color: var(--muted); font-size: 15.5px; }
+.make .tag { justify-self: start; margin-top: 6px; font-size: 12.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--champagne); }
+
 .ba-block { display: grid; gap: 12px; }
 .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-.tab { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 8px 16px; font-size: 15px; font-weight: 600; color: var(--ink-2); }
-.tab[aria-selected="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.tab { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 8px 16px; font-size: 15px; font-weight: 500; color: var(--muted); }
+.tab[aria-selected="true"] { background: var(--champagne); color: var(--wine-deep); border-color: var(--champagne); }
+.ba { position: relative; height: 400px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); --pos: 50%; user-select: none; touch-action: pan-y; }
 .ex { position: absolute; inset: 0; }
-/* evento */
+.layer { position: absolute; inset: 0; padding: 26px; display: grid; align-content: start; gap: 12px; }
+.after { clip-path: inset(0 0 0 var(--pos)); }
+.before { background: #e3e1e6; color: #4b4a57; font-family: "Times New Roman", Times, serif; font-size: 15px; }
+.before .doc-title { font-size: 17px; font-weight: 700; }
+.before ol { margin: 0; padding-left: 20px; display: grid; gap: 12px; }
+.before li::after { content: ""; display: block; height: 1px; margin-top: 18px; background: #b9b8c4; }
 .chat { font-family: var(--f-body); align-content: center; justify-items: start; }
-.chat-head { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
-.bubble { max-width: 30ch; background: var(--surface); color: var(--ink); padding: 12px 15px; border-radius: 4px 16px 16px 16px; font-size: 15.5px; line-height: 1.45; }
+.chat-head { font-size: 12.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
+.bubble { max-width: 28ch; background: #ffffff; color: #222222; padding: 12px 15px; border-radius: 4px 16px 16px 16px; font-size: 15.5px; line-height: 1.45; }
 .chat-meta { font-size: 13px; opacity: .65; }
 .night { background: radial-gradient(120% 90% at 70% 0%, #1f1c4a 0%, #0b0a1f 70%); color: #f6efe3; align-content: center; justify-items: center; text-align: center; gap: 14px; }
 .n-eyebrow { font-family: "Cinzel", Georgia, serif; font-size: 12px; letter-spacing: .3em; color: #d8b46a; }
@@ -175,7 +199,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .n-title i { color: #f1dfae; font-size: 30px; }
 .n-eye { width: 140px; height: auto; }
 .n-cta { font-family: Georgia, serif; font-style: italic; font-size: 15px; color: #cfc8dd; }
-/* attività */
 .plain { background: #ffffff; color: #222222; font-family: Arial, Helvetica, sans-serif; font-size: 15px; align-content: center; justify-items: center; text-align: center; gap: 6px; }
 .p-title { font-size: 22px; font-weight: 700; text-decoration: underline; margin-bottom: 8px; }
 .brand { background: #e8efe2; color: #23402f; align-content: center; justify-items: center; text-align: center; gap: 6px; }
@@ -183,244 +206,240 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .b-mark i { position: absolute; width: 30px; height: 52px; left: 22px; top: 4px; background: #5f8f6b; border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%; transform-origin: 50% 100%; }
 .b-mark i:nth-child(1) { transform: rotate(-38deg); background: #9cbf8f; }
 .b-mark i:nth-child(3) { transform: rotate(38deg); background: #c98a5e; }
-.b-name { font-family: var(--f-display); font-weight: 800; font-size: 54px; letter-spacing: -.05em; line-height: .9; }
+.b-name { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 60px; line-height: .9; }
 .b-name span { color: #c98a5e; }
 .b-tag { font-family: var(--f-hand); font-size: 24px; color: #5f8f6b; }
-.b-swatches { display: flex; gap: 6px; margin-top: 10px; }
-.b-swatches i { width: 22px; height: 22px; border-radius: 50%; background: #23402f; }
-.b-swatches i:nth-child(2) { background: #5f8f6b; }
-.b-swatches i:nth-child(3) { background: #9cbf8f; }
-.b-swatches i:nth-child(4) { background: #c98a5e; }
-.ba-labels { display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; color: var(--ink-2); }
-.ba-labels b { color: var(--ink); font-weight: 600; }
+.game { background: linear-gradient(150deg, #8f2647, #4a0d22); color: #fbf1f2; font-family: var(--f-body); }
+.quest { font-family: var(--f-display); font-style: italic; font-size: 34px; line-height: 1; }
+.quest small { display: block; font-family: var(--f-hand); font-style: normal; font-size: 22px; color: #efd6b8; margin-bottom: 4px; }
+.levels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 6px; }
+.lvl { border-radius: 12px; padding: 12px 13px; display: grid; gap: 2px; color: #3a0818; min-width: 0; }
+.lvl b { font-size: 15px; line-height: 1.2; font-weight: 600; }
+.lvl span { font-size: 11.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; opacity: .7; }
+.lvl:nth-child(1) { background: #efd6b8; }
+.lvl:nth-child(2) { background: #e9b4c0; transform: rotate(1.5deg); }
+.lvl:nth-child(3) { background: #fbf1f2; transform: rotate(-1deg); }
+.lvl:nth-child(4) { background: #22050e; color: #fbf1f2; }
+.team { justify-self: start; margin-top: 4px; font-size: 13.5px; font-weight: 600; background: rgba(255, 255, 255, .14); padding: 5px 12px; border-radius: 999px; }
+.handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 0; pointer-events: none; }
+.handle::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1.5px; width: 3px; background: #efd6b8; }
+.handle i { position: absolute; top: 50%; left: -22px; width: 44px; height: 44px; margin-top: -22px; border-radius: 50%; background: #efd6b8; box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .6); display: grid; place-items: center; }
+.handle i svg { width: 22px; height: 22px; }
+.ba input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.ba-labels { display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; color: var(--muted); }
+.ba-labels b { color: var(--ivory); font-weight: 600; }
 
-/* ---------- About ---------- */
-.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 32px; align-items: start; }
-.about-text { display: grid; gap: 16px; }
-.about-text p { font-size: 18px; }
-.creds { display: grid; gap: 4px; padding: 14px 16px; border-left: 3px solid var(--mint); background: var(--surface); border-radius: 0 12px 12px 0; }
-.creds strong { font-weight: 600; font-size: 15.5px; }
-.creds span { color: var(--ink-2); font-size: 14.5px; }
-.steps { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; counter-reset: s; }
-.steps li { counter-increment: s; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
-.steps li:first-child { border-top: 0; padding-top: 0; }
-.steps li::before { content: counter(s); font-family: var(--f-display); font-weight: 800; font-size: 24px; line-height: 1.1; color: var(--coral); }
-.steps b { display: block; font-weight: 600; }
-.steps span { color: var(--ink-2); font-size: 15px; }
+/* quote */
+.quote { margin: 0; position: relative; display: grid; gap: 18px; padding: 36px 30px 30px; border-radius: 18px; }
+.quote blockquote { margin: 0; font-family: var(--f-display); font-style: italic; font-size: clamp(24px, 4.4vw, 32px); line-height: 1.22; }
+.quote figcaption { font-size: 15px; color: var(--champagne); }
+.placeholder { border-bottom: 1.5px dashed currentColor; opacity: .8; }
+.quote .note { position: absolute; right: 22px; top: -16px; background: var(--bg); padding: 0 10px; transform: rotate(3deg); font-size: 21px; }
 
-/* ---------- Quote ---------- */
-.quote { position: relative; display: grid; gap: 18px; padding: 34px 30px 30px; border-radius: 22px; background: var(--sun); color: #1c1b3a; }
-.quote blockquote { margin: 0; font-family: var(--f-display); font-weight: 600; font-size: clamp(21px, 4vw, 27px); line-height: 1.3; letter-spacing: -.01em; }
-.quote figcaption { font-size: 15px; }
-.quote figcaption b { font-weight: 600; }
-.placeholder { border-bottom: 2px dashed currentColor; opacity: .75; }
-.quote .note { position: absolute; right: 22px; top: -20px; color: var(--ink); background: var(--paper); padding: 2px 10px; border-radius: 8px; transform: rotate(3deg); font-size: 21px; }
-
-/* ---------- Contacts ---------- */
+/* contacts */
 .contacts { display: grid; gap: 10px; }
-.contact {
-  display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: center; gap: 14px;
-  padding: 12px 12px 12px 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line);
-}
-.contact .ico { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; color: #1c1b3a; }
-.contact .ico svg { width: 22px; height: 22px; }
-.contact:nth-child(1) .ico { background: var(--mint); }
-.contact:nth-child(2) .ico { background: var(--pink); }
-.contact:nth-child(3) .ico { background: var(--sun); }
-.contact .label { font-size: 13px; color: var(--ink-2); font-weight: 500; }
+.contact { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 12px 12px 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); }
+.contact .ico { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--wine-deep); background: var(--champagne); }
+.contact .ico svg { width: 21px; height: 21px; }
+.contact .label { font-size: 13px; color: var(--muted); }
 .contact .value { font-weight: 600; overflow-wrap: anywhere; }
-.contact .value.empty { font-weight: 400; font-style: italic; color: var(--ink-2); }
+.contact .value.empty { font-weight: 400; font-style: italic; color: var(--muted); }
 .contact .actions { display: flex; gap: 6px; }
-.mini { border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 7px 13px; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
-.mini[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+.mini { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 7px 13px; font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap; color: var(--ivory); }
+.mini[aria-disabled="true"] { opacity: .4; pointer-events: none; }
 
-footer { text-align: center; color: var(--ink-2); font-size: 14px; padding-bottom: 32px; display: grid; gap: 4px; }
-footer .note { color: var(--ink-2); font-size: 21px; }
+.w-foot { text-align: center; display: grid; gap: 6px; color: var(--muted); font-size: 14px; }
+.w-foot .note { font-size: 22px; }
 
 @media (max-width: 620px) {
-  main { gap: 72px; padding-block: 28px 40px; }
+  .w-mono { display: none; }
+  .w-links a { padding: 7px 8px; font-size: 14px; }
+  .close span { display: none; }
+  .close { padding: 8px; }
+  .who { grid-template-columns: minmax(0, 1fr); gap: 26px; }
   .make { grid-template-columns: minmax(0, 1fr); }
-  .about { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .w-body { gap: 80px; }
   .ba { height: 430px; }
   .layer { padding: 20px 18px; }
-  .levels { gap: 8px; }
-  .lvl b { font-size: 14.5px; }
+  .lvl b { font-size: 14px; }
   .contact { grid-template-columns: 40px minmax(0, 1fr); }
   .contact .ico { width: 40px; height: 40px; }
   .contact .actions { grid-column: 2; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .card, .btn { transition: none; }
+  :root { --flip: .01s; --grow: .01s; }
+  .pulse { animation: none; }
+  .w-art, .w-hero, .w-body { transition: none; }
 }
 </style>
 
-<main>
-  <header class="hero">
-    <div class="referral" id="referral" hidden><i></i><span>Te l'ha consigliata <b id="ref-name"></b></span></div>
-    <div class="hero-top">
-      <p class="eyebrow">Creatività con l'intelligenza artificiale</p>
-      <h1 class="name">LBS<span>.</span></h1>
-      <p class="claim">Trasformo idee, lezioni ed eventi in cose belle da usare: materiali che si giocano, inviti che si aprono, immagini che restano.</p>
-    </div>
-    <div class="card-wrap">
-      <button class="card" id="card" type="button" aria-label="Disegna un nuovo biglietto">
-        <canvas id="art" aria-hidden="true"></canvas>
-        <span class="edition" id="edition">N. 0000</span>
-        <span class="sticker"><strong>LBS</strong><small>idee · design · IA</small></span>
-      </button>
-      <div class="card-bar">
-        <p class="note">questo biglietto si disegna da solo,<br>ed è diverso per ognuno</p>
-        <button class="btn" id="again" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
-          Disegnane un altro
-        </button>
-      </div>
-    </div>
-  </header>
+<div class="stage" id="stage">
+  <p class="stage-eyebrow">Biglietto da visita</p>
+  <div class="scene" id="scene">
+    <button class="card" id="card" type="button" aria-label="Gira il biglietto di LBS e scopri il suo mondo">
+      <span class="face front satin" id="front">
+        <span class="front-top"><span>Creatività</span><span id="edition">N. 0000</span></span>
+        <span class="monogram"><strong class="foil">LBS</strong><span>idee · design · intelligenza artificiale</span></span>
+        <span class="front-bottom">
+          <small>creo cose che si ricordano</small>
+          <span class="flip-me">girami <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/></svg></span>
+        </span>
+      </span>
+      <span class="face back">
+        <canvas id="art-back" aria-hidden="true"></canvas>
+        <span class="seal"><small id="edition-back">N. 0000</small><b>Dietro ogni biglietto<br>c'è un mondo</b></span>
+      </span>
+    </button>
+  </div>
+  <div class="hint">
+    <p><span class="pulse" aria-hidden="true"></span>Tocca il biglietto per girarlo</p>
+    <div class="referral" id="referral" hidden>Te l'ha consigliata <b id="ref-name"></b></div>
+  </div>
+</div>
 
-  <section class="section" aria-labelledby="make-title">
-    <div class="section-head">
-      <p class="eyebrow">Cosa creo</p>
-      <h2 id="make-title">Dall'idea a qualcosa che si tocca</h2>
-      <p>Uso l'IA come uno strumento da studio grafico. Il risultato è sempre fatto su misura, mai un modello preso a caso.</p>
+<div class="world" id="world" hidden>
+  <nav class="w-nav" id="w-nav" aria-label="Sezioni">
+    <span class="w-mono foil">LBS</span>
+    <div class="w-links">
+      <a href="#chi-sono" data-go="chi-sono">Chi sono</a>
+      <a href="#cosa-faccio" data-go="cosa-faccio">Cosa faccio</a>
+      <a href="#contatti" data-go="contatti">Contatti</a>
     </div>
-    <div class="make">
-      <ul>
-        <li>
-          <div class="glyph g2" aria-hidden="true"></div>
-          <h3>Esperienze interattive</h3>
-          <p>Inviti, annunci e pagine-evento che si aprono come un rito: si sceglie una carta, si scopre il programma, si conferma su WhatsApp.</p>
-          <span class="tag">L'invito alla mia laurea è nato così</span>
-        </li>
-        <li>
-          <div class="glyph g4" aria-hidden="true"></div>
-          <h3>Identità visive</h3>
-          <p>Loghi, palette, locandine e grafiche coerenti tra loro, per un progetto, un'attività o una persona.</p>
-        </li>
-        <li>
-          <div class="glyph g3" aria-hidden="true"></div>
-          <h3>Presentazioni che si ricordano</h3>
-          <p>Per un'idea da raccontare, un progetto da proporre o una formazione che deve tenere sveglia la sala.</p>
-        </li>
-        <li>
-          <div class="glyph g1" aria-hidden="true"></div>
-          <h3>Materiali che si giocano</h3>
-          <p>Schede, quiz e giochi di ruolo che docenti e formatori usano davvero, in aula e nei corsi.</p>
-        </li>
+    <button class="close" id="close" type="button" aria-label="Richiudi il biglietto">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></svg>
+      <span>Richiudi</span>
+    </button>
+  </nav>
+
+  <div class="w-art">
+    <canvas id="art-world" aria-hidden="true"></canvas>
+    <span class="seal"><small id="edition-world">N. 0000</small><b>Dietro ogni biglietto<br>c'è un mondo</b></span>
+    <div class="w-hero">
+      <p class="eyebrow">Questo è il mio mondo</p>
+      <h1>Sono LBS.</h1>
+      <p>Trasformo idee, progetti ed eventi in cose belle da usare, con l'intelligenza artificiale come matita.</p>
+    </div>
+  </div>
+
+  <div class="w-body">
+    <section class="chapter" id="chi-sono" aria-labelledby="t-who">
+      <div class="chap-head">
+        <p class="eyebrow">Chi sono</p>
+        <h2 id="t-who">Una mente ordinata <i>con la testa tra le idee</i></h2>
+      </div>
+      <div class="who">
+        <div class="who-text">
+          <p>Parto da un'idea, la disegno, la provo e la rifinisco finché non diventa qualcosa che le persone ricordano. Le mie creazioni nascono per essere usate: a una festa, in un negozio, in aula, davanti a un pubblico.</p>
+          <div class="creds">
+            <strong>Dottoressa in Giurisprudenza, esperta di privacy e IA</strong>
+            <span>Per questo quello che creo rispetta anche i dati di chi lo usa.</span>
+          </div>
+        </div>
+        <ol class="steps" aria-label="Come lavoro">
+          <li><div><b>Ascolto</b><span>Cosa ti serve, per chi, e che effetto deve fare.</span></div></li>
+          <li><div><b>Immagino</b><span>Una o due direzioni, con l'IA come matita veloce.</span></div></li>
+          <li><div><b>Rifinisco</b><span>A mano, finché ogni dettaglio funziona davvero.</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="chapter" id="cosa-faccio" aria-labelledby="t-what">
+      <div class="chap-head">
+        <p class="eyebrow">Cosa faccio</p>
+        <h2 id="t-what">Dall'idea <i>a qualcosa che si tocca</i></h2>
+        <p>Ogni lavoro è fatto su misura, mai un modello preso a caso.</p>
+      </div>
+      <ul class="make">
+        <li><h3>Esperienze interattive</h3><p>Inviti, annunci e pagine-evento che si aprono come un rito: si sceglie una carta, si scopre il programma, si conferma su WhatsApp.</p><span class="tag">L'invito alla mia laurea è nato così</span></li>
+        <li><h3>Identità visive</h3><p>Loghi, palette, locandine e grafiche coerenti tra loro, per un progetto, un'attività o una persona.</p></li>
+        <li><h3>Presentazioni che si ricordano</h3><p>Per un'idea da raccontare, un progetto da proporre o una formazione che deve tenere sveglia la sala.</p></li>
+        <li><h3>Materiali che si giocano</h3><p>Schede, quiz e giochi di ruolo che docenti e formatori usano davvero, in aula e nei corsi.</p></li>
       </ul>
-    </div>
-  </section>
 
-  <section class="section" aria-labelledby="ba-title">
-    <div class="section-head">
-      <p class="eyebrow">Prima e dopo</p>
-      <h2 id="ba-title">Lo stesso contenuto, un altro effetto</h2>
-      <p>Scegli un esempio e trascina la linea per vedere cosa cambia.</p>
-    </div>
-    <div class="ba-block">
-      <div class="tabs" role="tablist" aria-label="Esempi">
-        <button type="button" role="tab" class="tab" data-ex="evento" aria-selected="true">Un evento</button>
-        <button type="button" role="tab" class="tab" data-ex="brand" aria-selected="false">Un'attività</button>
-        <button type="button" role="tab" class="tab" data-ex="lezione" aria-selected="false">Una lezione</button>
+      <div class="ba-block">
+        <p class="note">prima e dopo: trascina la linea</p>
+        <div class="tabs" role="tablist" aria-label="Esempi">
+          <button type="button" role="tab" class="tab" data-ex="evento" aria-selected="true">Un evento</button>
+          <button type="button" role="tab" class="tab" data-ex="brand" aria-selected="false">Un'attività</button>
+          <button type="button" role="tab" class="tab" data-ex="lezione" aria-selected="false">Una lezione</button>
+        </div>
+        <div class="ba" id="ba">
+          <div class="ex" data-ex="evento">
+            <div class="layer before chat" aria-label="Prima: un messaggio qualunque">
+              <p class="chat-head">Gruppo · Amici e parenti</p>
+              <p class="bubble">Ciao a tutti! Il 4 dicembre mi laureo a Padova. Fatemi sapere se venite 🙂</p>
+              <p class="chat-meta">visualizzato da 3 su 41</p>
+            </div>
+            <div class="layer after night">
+              <p class="n-eyebrow">4 · XII · Padova</p>
+              <p class="n-title">La Sentenza<br><i>di LBS</i></p>
+              <svg class="n-eye" viewBox="0 0 120 60" aria-hidden="true"><path d="M6 30C26 6 94 6 114 30C94 54 26 54 6 30Z" fill="none" stroke="#d8b46a" stroke-width="2"/><circle cx="60" cy="30" r="13" fill="none" stroke="#f1dfae" stroke-width="2"/><circle cx="60" cy="30" r="5" fill="#f1dfae"/></svg>
+              <p class="n-cta">tocca l'occhio per entrare</p>
+            </div>
+          </div>
+          <div class="ex" data-ex="brand" hidden>
+            <div class="layer before plain" aria-label="Prima: un volantino senza identità">
+              <p class="p-title">ERBORISTERIA SALVIA</p>
+              <p>Vendita erbe, tisane e prodotti naturali.</p>
+              <p>Aperti dal lunedì al sabato.</p>
+              <p>Via Roma 12</p>
+            </div>
+            <div class="layer after brand">
+              <div class="b-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+              <p class="b-name">salvia<span>.</span></p>
+              <p class="b-tag">erbe che raccontano storie</p>
+            </div>
+          </div>
+          <div class="ex" data-ex="lezione" hidden>
+            <div class="layer before" aria-label="Prima: scheda di lavoro tradizionale">
+              <p class="doc-title">Scheda di lavoro n. 3 · Il ciclo dell'acqua</p>
+              <p>Rispondi alle seguenti domande.</p>
+              <ol>
+                <li>Definisci l'evaporazione.</li>
+                <li>Che cos'è la condensazione?</li>
+                <li>Descrivi le precipitazioni.</li>
+                <li>Completa lo schema a pagina 42.</li>
+              </ol>
+            </div>
+            <div class="layer after game">
+              <p class="quest"><small>missione a squadre</small>Operazione Goccia</p>
+              <div class="levels">
+                <div class="lvl"><span>Livello 1</span><b>Sali in cielo senza farti vedere</b></div>
+                <div class="lvl"><span>Livello 2</span><b>Diventa nuvola con le altre gocce</b></div>
+                <div class="lvl"><span>Livello 3</span><b>Torna giù: pioggia, neve o grandine?</b></div>
+                <div class="lvl"><span>Sfida finale</span><b>Ricostruisci il viaggio</b></div>
+              </div>
+              <p class="team">4 squadre · 20 minuti · 1 vincitore</p>
+            </div>
+          </div>
+          <div class="handle" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="#3a0818" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6"/><path d="M15 6l5 6-5 6"/></svg></i></div>
+          <input type="range" id="ba-range" min="4" max="96" value="50" aria-label="Sposta il confronto tra prima e dopo">
+        </div>
+        <p class="ba-labels"><span><b>Prima</b> · <span id="ba-before">un messaggio qualunque</span></span><span><span id="ba-after">l'invito vero</span> · <b>Dopo</b></span></p>
       </div>
-      <div class="ba" id="ba">
-        <div class="ex" data-ex="evento">
-          <div class="layer before chat" aria-label="Prima: un messaggio qualunque">
-            <p class="chat-head">Gruppo · Amici e parenti</p>
-            <p class="bubble">Ciao a tutti! Il 4 dicembre mi laureo a Padova. Fatemi sapere se venite 🙂</p>
-            <p class="chat-meta">visualizzato da 3 su 41</p>
-          </div>
-          <div class="layer after night">
-            <p class="n-eyebrow">4 · XII · Padova</p>
-            <p class="n-title">La Sentenza<br><i>di LBS</i></p>
-            <svg class="n-eye" viewBox="0 0 120 60" aria-hidden="true"><path d="M6 30C26 6 94 6 114 30C94 54 26 54 6 30Z" fill="none" stroke="#d8b46a" stroke-width="2"/><circle cx="60" cy="30" r="13" fill="none" stroke="#f1dfae" stroke-width="2"/><circle cx="60" cy="30" r="5" fill="#f1dfae"/></svg>
-            <p class="n-cta">tocca l'occhio per entrare</p>
-          </div>
-        </div>
-        <div class="ex" data-ex="brand" hidden>
-          <div class="layer before plain" aria-label="Prima: un volantino senza identità">
-            <p class="p-title">ERBORISTERIA SALVIA</p>
-            <p>Vendita erbe, tisane e prodotti naturali.</p>
-            <p>Aperti dal lunedì al sabato.</p>
-            <p>Via Roma 12</p>
-          </div>
-          <div class="layer after brand">
-            <div class="b-mark" aria-hidden="true"><i></i><i></i><i></i></div>
-            <p class="b-name">salvia<span>.</span></p>
-            <p class="b-tag">erbe che raccontano storie</p>
-            <div class="b-swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          </div>
-        </div>
-        <div class="ex" data-ex="lezione" hidden>
-        <div class="layer before" aria-label="Prima: scheda di lavoro tradizionale">
-          <p class="doc-title">Scheda di lavoro n. 3 · Il ciclo dell'acqua</p>
-          <p>Rispondi alle seguenti domande.</p>
-          <ol>
-            <li>Definisci l'evaporazione.</li>
-            <li>Che cos'è la condensazione?</li>
-            <li>Descrivi le precipitazioni.</li>
-            <li>Completa lo schema a pagina 42.</li>
-          </ol>
-        </div>
-        <div class="layer after" aria-label="Dopo: la stessa scheda trasformata in gioco">
-          <p class="quest"><small>missione a squadre</small>Operazione Goccia</p>
-          <div class="levels">
-            <div class="lvl"><span>Livello 1</span><b>Sali in cielo senza farti vedere</b></div>
-            <div class="lvl"><span>Livello 2</span><b>Diventa nuvola con le altre gocce</b></div>
-            <div class="lvl"><span>Livello 3</span><b>Torna giù: pioggia, neve o grandine?</b></div>
-            <div class="lvl"><span>Sfida finale</span><b>Ricostruisci il viaggio</b></div>
-          </div>
-          <p class="team">4 squadre · 20 minuti · 1 vincitore</p>
-        </div>
-        </div>
-        <div class="handle" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="#1c1b3a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6"/><path d="M15 6l5 6-5 6"/></svg></i></div>
-        <input type="range" id="ba-range" min="4" max="96" value="46" aria-label="Sposta il confronto tra prima e dopo">
+    </section>
+
+    <figure class="quote satin">
+      <p class="note">da sostituire</p>
+      <blockquote><span class="placeholder">Qui va una frase vera di chi ha usato una tua creazione: tua madre sui materiali per le formazioni, o chi ha ricevuto l'invito.</span></blockquote>
+      <figcaption><span class="placeholder">Nome Cognome</span> · <span class="placeholder">ruolo</span></figcaption>
+    </figure>
+
+    <section class="chapter" id="contatti" aria-labelledby="t-contact">
+      <div class="chap-head">
+        <p class="eyebrow">Contatti</p>
+        <h2 id="t-contact">Hai un'idea? <i>Scrivimi</i></h2>
+        <p>Raccontami cosa ti serve, anche in due righe. Ti rispondo io, non un modulo.</p>
       </div>
-      <p class="ba-labels"><span><b>Prima</b> · <span id="ba-before">un messaggio qualunque</span></span><span><span id="ba-after">l'invito vero</span> · <b>Dopo</b></span></p>
-    </div>
-  </section>
+      <div class="contacts" id="contacts"></div>
+    </section>
 
-  <section class="section" aria-labelledby="about-title">
-    <div class="section-head">
-      <p class="eyebrow">Chi sono</p>
-      <h2 id="about-title">Una mente ordinata con la testa tra le idee</h2>
-    </div>
-    <div class="about">
-      <ol class="steps" aria-label="Come lavoro">
-        <li><div><b>Ascolto</b><span>Cosa ti serve, per chi, e che effetto deve fare.</span></div></li>
-        <li><div><b>Immagino</b><span>Una o due direzioni, con l'IA come matita veloce.</span></div></li>
-        <li><div><b>Rifinisco</b><span>A mano, finché ogni dettaglio funziona davvero.</span></div></li>
-      </ol>
-      <div class="about-text">
-        <p>Sono LBS. Parto da un'idea, la disegno, la provo e la rifinisco finché non diventa qualcosa che le persone ricordano. Le mie creazioni nascono per essere usate: a una festa, in un negozio, in aula, davanti a un pubblico.</p>
-        <div class="creds">
-          <strong>Dottoressa in Giurisprudenza, esperta di privacy e IA</strong>
-          <span>Per questo quello che creo rispetta anche i dati di chi lo usa.</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <figure class="quote section" style="margin:0">
-    <p class="note">da sostituire</p>
-    <blockquote><span class="placeholder">Qui va una frase vera di chi ha usato una tua creazione: tua madre sui materiali per le formazioni, o chi ha ricevuto l'invito.</span></blockquote>
-    <figcaption><b><span class="placeholder">Nome Cognome</span></b> · <span class="placeholder">ruolo</span></figcaption>
-  </figure>
-
-  <section class="section" aria-labelledby="contact-title">
-    <div class="section-head">
-      <p class="eyebrow">Contatti</p>
-      <h2 id="contact-title">Hai un'idea? Scrivimi</h2>
-      <p>Raccontami cosa ti serve, anche in due righe. Ti rispondo io, non un modulo.</p>
-    </div>
-    <div class="contacts" id="contacts"></div>
-  </section>
-
-  <footer>
-    <p class="note">fatto a mano, con l'IA</p>
-    <p>LBS · nessun cookie, nessun tracciamento. Ovviamente.</p>
-  </footer>
-</main>
+    <footer class="w-foot">
+      <p class="note">fatto a mano, con l'IA</p>
+      <p>LBS · nessun cookie, nessun tracciamento. Ovviamente.</p>
+    </footer>
+  </div>
+</div>
 
 <script>
 /* ---------- Contatti: riempi questi tre campi ---------- */
@@ -432,9 +451,12 @@ const CONTACTS = [
   { key: "instagram", label: "Instagram", value: "", href: v => "https://instagram.com/" + v.replace(/^@/, ""), cta: "Apri",
     icon: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/>' }
 ];
+const $ = s => document.querySelector(s);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const wait = ms => new Promise(r => setTimeout(r, reduce ? 20 : ms));
 
 (function renderContacts() {
-  const box = document.getElementById("contacts");
+  const box = $("#contacts");
   box.innerHTML = CONTACTS.map(c => {
     const has = !!c.value;
     return `<div class="contact">
@@ -451,145 +473,177 @@ const CONTACTS = [
     if (!b) return;
     const c = CONTACTS.find(x => x.key === b.dataset.copy);
     if (!c || !c.value) return;
-    const done = () => { b.textContent = "Copiato"; setTimeout(() => (b.textContent = "Copia"), 1600); };
+    const reset = t => { b.textContent = t; setTimeout(() => (b.textContent = "Copia"), 1600); };
     const fallback = () => {
-      const r = document.createRange(); r.selectNodeContents(document.getElementById("v-" + c.key));
-      const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selezionato";
-      setTimeout(() => (b.textContent = "Copia"), 1600);
+      const r = document.createRange(); r.selectNodeContents($("#v-" + c.key));
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r); reset("Selezionato");
     };
-    try { navigator.clipboard.writeText(c.value).then(done, fallback); } catch (_) { fallback(); }
+    try { navigator.clipboard.writeText(c.value).then(() => reset("Copiato"), fallback); } catch (_) { fallback(); }
   });
 })();
 
 /* ---------- Chi te l'ha consigliata: link che finisce con #da-prof-rossi ---------- */
 function showReferral() {
   const h = decodeURIComponent(location.hash.slice(1));
-  const box = document.getElementById("referral");
+  const box = $("#referral");
   if (!h.startsWith("da-") || h.length < 4) { box.hidden = true; return; }
   const words = h.slice(3).split("-").filter(Boolean).map(w => {
     const l = w.toLowerCase();
     if (l === "prof") return "Prof.";
-    if (l === "profssa" || l === "prof.ssa") return "Prof.ssa";
+    if (l === "profssa") return "Prof.ssa";
     return l.charAt(0).toUpperCase() + l.slice(1);
   });
-  document.getElementById("ref-name").textContent = words.join(" ");
+  $("#ref-name").textContent = words.join(" ");
   box.hidden = false;
 }
 showReferral();
 addEventListener("hashchange", showReferral);
 
-/* ---------- Prima / dopo ---------- */
-const ba = document.getElementById("ba"), range = document.getElementById("ba-range");
-range.addEventListener("input", () => ba.style.setProperty("--pos", range.value + "%"));
-const LABELS = {
-  evento: ["un messaggio qualunque", "l'invito vero"],
-  brand: ["un volantino anonimo", "esempio di identità"],
-  lezione: ["la scheda di sempre", "esempio di gioco"]
-};
-document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
-  document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x === t));
-  document.querySelectorAll(".ex").forEach(x => (x.hidden = x.dataset.ex !== t.dataset.ex));
-  document.getElementById("ba-before").textContent = LABELS[t.dataset.ex][0];
-  document.getElementById("ba-after").textContent = LABELS[t.dataset.ex][1];
-  range.value = 46; ba.style.setProperty("--pos", "46%");
-}));
+/* ---------- Riflesso del raso che segue il dito ---------- */
+const card = $("#card"), front = $("#front"), scene = $("#scene");
+function sheen(e) {
+  if (card.classList.contains("flipped")) return;
+  const r = card.getBoundingClientRect();
+  const x = Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1), y = Math.min(Math.max((e.clientY - r.top) / r.height, 0), 1);
+  front.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+  front.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+  if (!reduce) { card.style.setProperty("--ry", ((x - .5) * 14).toFixed(2) + "deg"); card.style.setProperty("--rx", ((.5 - y) * 10).toFixed(2) + "deg"); }
+}
+addEventListener("pointermove", sheen);
+document.addEventListener("pointerleave", () => { card.style.setProperty("--rx", "0deg"); card.style.setProperty("--ry", "0deg"); });
+if (!reduce) {
+  let t = 0;
+  (function idle() {
+    if (!card.classList.contains("flipped") && !card.matches(":hover")) {
+      t += .012;
+      front.style.setProperty("--mx", (50 + Math.sin(t) * 38).toFixed(1) + "%");
+    }
+    requestAnimationFrame(idle);
+  })();
+}
 
-/* ---------- Il biglietto generativo ---------- */
-const canvas = document.getElementById("art"), ctx = canvas.getContext("2d");
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let shapes = [], bg = "#fbfaff", anim = 0;
-
+/* ---------- L'opera sul retro: diversa per ogni visita ---------- */
 function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-const ART = ["#ff5d3d", "#2b45f0", "#ffc22e", "#1fbf8c", "#ff8ccf"];
-const LIGHT = "#fbfaff", DARK = "#1c1b3a";
+const INK = ["#8f2647", "#e9b4c0", "#efd6b8", "#fbf1f2", "#4a0d22", "#c45a76"];
+const GROUNDS = ["#5b0f25", "#3a0818", "#6b1430", "#4a0d22"];
+let shapes = [], ground = GROUNDS[0];
+const seed = Math.floor(Math.random() * 1e9);
+const num = "N. " + String(seed % 10000).padStart(4, "0");
+["#edition", "#edition-back", "#edition-world"].forEach(s => ($(s).textContent = num));
 
-function compose(seed) {
-  const r = mulberry(seed);
-  const pick = a => a[Math.floor(r() * a.length)];
-  const bgs = [LIGHT, LIGHT, DARK, ...ART];
-  bg = pick(bgs);
-  const pool = [LIGHT, DARK, ...ART].filter(c => c !== bg);
-  const out = [];
-  // una forma grande che tiene la composizione
-  const big = pick(["circle", "half", "arch"]);
-  out.push({ t: big, x: .55 + r() * .35, y: .2 + r() * .5, s: .38 + r() * .2, rot: Math.floor(r() * 4) * Math.PI / 2, c: pick(pool), c2: pick(pool) });
+(function compose() {
+  const r = mulberry(seed), pick = a => a[Math.floor(r() * a.length)];
+  ground = pick(GROUNDS);
+  const pool = INK.filter(c => c !== ground);
+  shapes.push({ t: pick(["circle", "arch", "half"]), x: .6 + r() * .3, y: .25 + r() * .4, s: .45 + r() * .2, rot: Math.floor(r() * 4) * Math.PI / 2, c: pick(pool), c2: pick(pool) });
   const n = 4 + Math.floor(r() * 3);
-  for (let i = 0; i < n; i++) {
-    const t = pick(["circle", "rect", "squiggle", "dots", "star", "half", "rect"]);
-    out.push({ t, x: r(), y: r() * .75, s: .08 + r() * .18, rot: (r() - .5) * 1.4, c: pick(pool), c2: pick(pool) });
-  }
-  out.push({ t: "star", x: .2 + r() * .7, y: .1 + r() * .3, s: .07 + r() * .05, rot: 0, c: pick(pool.filter(c => c !== DARK && c !== LIGHT)) });
-  return out;
-}
+  for (let i = 0; i < n; i++) shapes.push({ t: pick(["circle", "rect", "wave", "dots", "half", "ring"]), x: r(), y: r() * .8, s: .08 + r() * .18, rot: (r() - .5) * 1.4, c: pick(pool), c2: pick(pool) });
+  shapes.push({ t: "star", x: .15 + r() * .75, y: .1 + r() * .3, s: .07 + r() * .05, rot: 0, c: pick(["#efd6b8", "#fbf1f2", "#e9b4c0"].filter(c => c !== ground)) });
+})();
 
-function star(x, y, R) {
-  ctx.beginPath();
-  for (let i = 0; i < 8; i++) {
-    const a = i * Math.PI / 4 - Math.PI / 2, rr = i % 2 ? R * .28 : R;
-    ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr);
-  }
-  ctx.closePath(); ctx.fill();
-}
-
-function drawShape(sh, k, W, H) {
-  if (k <= 0) return;
-  const e = 1 - Math.pow(1 - Math.min(k, 1), 3);
-  const back = k < 1 ? 1 + Math.sin(Math.min(k, 1) * Math.PI) * .08 : 1;
-  const u = Math.min(W, H), x = sh.x * W, y = sh.y * H, s = sh.s * u * 1.6 * e * back;
-  ctx.save(); ctx.translate(x, y); ctx.rotate(sh.rot * e);
+function drawShape(ctx, sh, W, H) {
+  const u = Math.min(W, H), s = sh.s * u * 1.6;
+  ctx.save(); ctx.translate(sh.x * W, sh.y * H); ctx.rotate(sh.rot);
   ctx.fillStyle = sh.c; ctx.strokeStyle = sh.c; ctx.lineCap = "round";
   switch (sh.t) {
     case "circle": ctx.beginPath(); ctx.arc(0, 0, s / 2, 0, Math.PI * 2); ctx.fill(); break;
+    case "ring": ctx.lineWidth = s * .12; ctx.beginPath(); ctx.arc(0, 0, s / 2.4, 0, Math.PI * 2); ctx.stroke(); break;
     case "half": ctx.beginPath(); ctx.arc(0, 0, s / 2, Math.PI, 0); ctx.closePath(); ctx.fill(); break;
-    case "rect": { const w = s, h = s * .62, rr = h * .18; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-w / 2, -h / 2, w, h, rr) : ctx.rect(-w / 2, -h / 2, w, h); ctx.fill(); break; }
-    case "arch": {
-      ctx.lineWidth = s * .11;
-      for (let i = 0; i < 3; i++) { ctx.strokeStyle = i % 2 ? sh.c2 : sh.c; ctx.beginPath(); ctx.arc(0, 0, s / 2 - i * s * .14, Math.PI, Math.PI + Math.PI * e); ctx.stroke(); }
-      break;
-    }
-    case "squiggle": {
-      ctx.lineWidth = Math.max(3, u * .028); ctx.beginPath();
-      const len = s * 1.8 * e;
-      for (let i = 0; i <= 40; i++) { const px = -s * .9 + len * i / 40; ctx.lineTo(px, Math.sin(i / 40 * Math.PI * 4) * s * .12); }
-      ctx.stroke(); break;
-    }
-    case "dots": {
-      const g = 5, step = s / g;
-      for (let i = 0; i < g; i++) for (let j = 0; j < g - 1; j++) { ctx.beginPath(); ctx.arc(-s / 2 + i * step, -s / 3 + j * step, Math.max(1.5, step * .16), 0, Math.PI * 2); ctx.fill(); }
-      break;
-    }
-    case "star": star(0, 0, s / 2); break;
+    case "rect": { const w = s, h = s * .62; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-w / 2, -h / 2, w, h, h * .5) : ctx.rect(-w / 2, -h / 2, w, h); ctx.fill(); break; }
+    case "arch": ctx.lineWidth = s * .1; for (let i = 0; i < 3; i++) { ctx.strokeStyle = i % 2 ? sh.c2 : sh.c; ctx.beginPath(); ctx.arc(0, 0, s / 2 - i * s * .13, Math.PI, Math.PI * 2); ctx.stroke(); } break;
+    case "wave": ctx.lineWidth = Math.max(2, u * .018); ctx.beginPath(); for (let i = 0; i <= 40; i++) ctx.lineTo(-s * .9 + s * 1.8 * i / 40, Math.sin(i / 40 * Math.PI * 4) * s * .1); ctx.stroke(); break;
+    case "dots": { const g = 5, st = s / g; for (let i = 0; i < g; i++) for (let j = 0; j < g - 1; j++) { ctx.beginPath(); ctx.arc(-s / 2 + i * st, -s / 3 + j * st, Math.max(1.2, st * .13), 0, Math.PI * 2); ctx.fill(); } break; }
+    case "star": ctx.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 - Math.PI / 2, rr = i % 2 ? s * .14 : s / 2; ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } ctx.closePath(); ctx.fill(); break;
   }
   ctx.restore();
 }
 
-function size() {
-  const dpr = Math.min(devicePixelRatio || 1, 2), b = canvas.getBoundingClientRect();
+function paint(canvas) {
+  const b = canvas.getBoundingClientRect();
+  if (!b.width || !b.height) return;
+  const dpr = Math.min(devicePixelRatio || 1, 2), ctx = canvas.getContext("2d");
   canvas.width = Math.round(b.width * dpr); canvas.height = Math.round(b.height * dpr);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  return [b.width, b.height];
+  const W = b.width, H = Math.min(b.height, Math.max(b.width * .9, 320));
+  ctx.fillStyle = ground; ctx.fillRect(0, 0, W, b.height);
+  shapes.forEach(sh => drawShape(ctx, sh, W, H));
+  const g = ctx.createLinearGradient(0, 0, W, b.height);
+  g.addColorStop(0, "rgba(255,230,238,0)"); g.addColorStop(.45, "rgba(255,230,238,.16)"); g.addColorStop(.55, "rgba(255,230,238,.03)"); g.addColorStop(1, "rgba(255,230,238,0)");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, b.height);
+}
+const artBack = $("#art-back"), artWorld = $("#art-world");
+new ResizeObserver(() => paint(artBack)).observe(artBack);
+new ResizeObserver(() => paint(artWorld)).observe(artWorld);
+
+/* ---------- Gira, apri, richiudi ---------- */
+const world = $("#world"), stage = $("#stage"), nav = $("#w-nav");
+let busy = false, isOpen = false;
+const flipMs = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--flip")) * 1000;
+const growMs = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--grow")) * 1000;
+const place = r => Object.assign(world.style, { top: r.top + "px", left: r.left + "px", width: r.width + "px", height: r.height + "px" });
+
+async function openWorld() {
+  if (busy || isOpen) return;
+  busy = true;
+  card.style.setProperty("--rx", "0deg"); card.style.setProperty("--ry", "0deg");
+  card.classList.add("flipping", "flipped");
+  await wait(flipMs() + 250);
+  const r = card.getBoundingClientRect();
+  world.classList.add("growing"); world.classList.remove("full", "ready");
+  place(r); world.hidden = false;
+  stage.style.visibility = "hidden";
+  world.getBoundingClientRect();
+  place({ top: 0, left: 0, width: innerWidth, height: innerHeight });
+  await wait(growMs() + 30);
+  world.classList.remove("growing"); world.removeAttribute("style");
+  world.classList.add("full");
+  await wait(350);
+  world.classList.add("ready");
+  isOpen = true; busy = false;
+  $("#close").focus({ preventScroll: true });
 }
 
-function render(p) {
-  const [W, H] = [canvas.clientWidth, canvas.clientHeight];
-  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-  shapes.forEach((sh, i) => drawShape(sh, p * (shapes.length + 2) - i * 1.0, W, H));
+async function closeWorld() {
+  if (busy || !isOpen) return;
+  busy = true;
+  world.classList.remove("ready");
+  world.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  await wait(450);
+  world.classList.remove("full");
+  await wait(700);
+  place({ top: 0, left: 0, width: innerWidth, height: innerHeight });
+  world.classList.add("growing");
+  stage.style.visibility = "";
+  const r = card.getBoundingClientRect();
+  world.getBoundingClientRect();
+  place(r);
+  await wait(growMs() + 30);
+  world.hidden = true; world.classList.remove("growing"); world.removeAttribute("style");
+  card.classList.remove("flipped");
+  await wait(flipMs());
+  card.classList.remove("flipping");
+  isOpen = false; busy = false;
+  card.focus({ preventScroll: true });
 }
 
-function newCard() {
-  const seed = Math.floor(Math.random() * 1e9);
-  shapes = compose(seed);
-  document.getElementById("edition").textContent = "N. " + String(seed % 10000).padStart(4, "0");
-  cancelAnimationFrame(anim);
-  if (reduce) { render(1); return; }
-  const t0 = performance.now(), dur = 1300;
-  const step = now => { const p = Math.min((now - t0) / dur, 1); render(p * 1.0 + (p === 1 ? 1 : 0)); if (p < 1) anim = requestAnimationFrame(step); };
-  anim = requestAnimationFrame(step);
-}
+card.addEventListener("click", openWorld);
+$("#close").addEventListener("click", closeWorld);
+addEventListener("keydown", e => { if (e.key === "Escape") closeWorld(); });
+world.addEventListener("scroll", () => nav.classList.toggle("solid", world.scrollTop > 40), { passive: true });
+document.querySelectorAll("[data-go]").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  document.getElementById(a.dataset.go).scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+}));
 
-size();
-newCard();
-new ResizeObserver(() => { size(); render(2); }).observe(canvas);
-document.getElementById("card").addEventListener("click", newCard);
-document.getElementById("again").addEventListener("click", newCard);
+/* ---------- Prima / dopo ---------- */
+const ba = $("#ba"), range = $("#ba-range");
+range.addEventListener("input", () => ba.style.setProperty("--pos", range.value + "%"));
+const LABELS = { evento: ["un messaggio qualunque", "l'invito vero"], brand: ["un volantino anonimo", "esempio di identità"], lezione: ["la scheda di sempre", "esempio di gioco"] };
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
+  document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x === t));
+  document.querySelectorAll(".ex").forEach(x => (x.hidden = x.dataset.ex !== t.dataset.ex));
+  $("#ba-before").textContent = LABELS[t.dataset.ex][0];
+  $("#ba-after").textContent = LABELS[t.dataset.ex][1];
+  range.value = 50; ba.style.setProperty("--pos", "50%");
+}));
 </script>
