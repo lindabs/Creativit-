@@ -31,15 +31,17 @@ Il resto: **Hosting** su GitHub Pages (gratis, https). **Storage** su Supabase, 
 | `config.js` | **l'unico file da modificare**: chiavi Supabase, tema, apertura, ora di riserva, i due rullini (orari, scatti, missioni normali e d'oro), missioni personali |
 | `supabase.sql` | crea tabelle, funzioni, bucket e regole di sicurezza. Si può rieseguire senza perdere dati |
 
-## 1. Supabase (10 min)
+## 1. Supabase ✅ (fatto il 2 dicembre)
 
-1. Crea un account su supabase.com e poi un nuovo progetto (piano Free, regione EU).
-2. Apri `supabase.sql` e:
-   - **cambia il codice di regia** (`CAMBIAMI-alloro2026`) con una parola che sapete solo voi
-   - controlla l'**ora di riserva** nella funzione `reveal_at()`: è già impostata a mezzanotte dopo la festa, `2026-12-05 00:00:00+01`
-3. Incollalo in **SQL Editor** e premi **Run**.
-4. Da **Project Settings → API** copia la **Project URL** e la **anon / publishable key** in `config.js`. La chiave è pubblica per design: la sicurezza la fanno le policy RLS e le funzioni.
-5. In `config.js` imposta `SVILUPPO` alla **stessa data** dell'SQL.
+Il progetto è creato, `supabase.sql` è stato eseguito e `config.js` contiene già la Project URL e la publishable key. La chiave è pubblica per design: la sicurezza la fanno le policy RLS e le funzioni.
+
+Se serve rifarlo:
+1. In **SQL Editor** incolla `supabase.sql` e, **solo nell'editor**, cambia `CAMBIAMI-alloro2026` con il codice di regia. Poi premi **Run**. Lo script si può rieseguire senza perdere dati, ma **sovrascrive il codice** con quello presente nell'editor.
+   - ⚠️ **Il codice vero non va mai scritto nel file del repo**: il repo di Pages è pubblico. Chi conosce il codice può sviluppare, leggere le dediche e cambiare il podio. Meglio un codice lungo e poco indovinabile: Linda non deve digitarlo, apre solo il link una volta.
+   - Per cambiare solo il codice: `update public.secret set codice = 'NUOVO' where id = 1;` (distingue maiuscole e minuscole).
+2. Le chiavi: pulsante **Connect** in alto → **App Frameworks**, oppure **Project Settings → Data API** (URL) e **API Keys** (publishable `sb_publishable_…` o, in *Legacy API Keys*, la `anon`). **Mai** la secret o la service_role.
+3. In Storage il bucket `rullino` deve essere **privato** (niente etichetta "Public").
+4. L'ora di riserva in `reveal_at()` (`2026-12-05 00:00:00+01`) deve coincidere con `SVILUPPO` in `config.js`.
 
 Come funzionano le regole (verificate su un Postgres vero, nel ruolo `anon`):
 - prima dello sviluppo, chiunque abbia il link può solo **aggiungere** foto: non può leggere né elencare quelle degli altri
@@ -65,7 +67,7 @@ Se un ospite non ha candidato niente, Linda può comunque premiare qualsiasi fot
 
 ## 2. GitHub Pages (5 min)
 
-1. Crea un nuovo repo **pubblico** (es. `rullino`) e carica nella root tutti i file di questa cartella.
+1. Crea un nuovo repo **pubblico** (es. `rullino`) e carica nella root **solo** `index.html`, `style.css`, `app.js` e `config.js`. `supabase.sql`, `CLAUDE.md`, `LEGGIMI.md` e `proposte/` al sito non servono.
 2. Vai in **Settings → Pages → Deploy from a branch → main / (root)**.
 3. Dopo un minuto il sito è su `https://<utente>.github.io/rullino/`.
 
