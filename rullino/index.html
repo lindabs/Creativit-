@@ -80,7 +80,10 @@
       <div class="mission card" id="mission-card">
         <p class="mission-label" id="mission-label">La tua missione</p>
         <p class="mission-text" id="mission-text"></p>
-        <button class="link" id="change-mission" type="button">↻ Cambia missione</button>
+        <div class="mission-actions">
+          <button class="link" id="change-mission" type="button">↻ Cambia missione</button>
+          <button class="link" id="list-mission" type="button">📋 Scegli dalla lista</button>
+        </div>
       </div>
 
       <div class="shutter-wrap">
@@ -242,6 +245,15 @@
       <div class="mine-grid" id="mine-grid"></div>
       <button class="link" type="button" id="cand-none">Nessuna candidata</button>
       <button class="btn primary" type="button" data-close-sheet>Fatto</button>
+    </div>
+  </div>
+
+  <div class="sheet-wrap" id="sheet-missioni" hidden>
+    <div class="sheet card tall">
+      <h2>📋 Le missioni del rullino</h2>
+      <p class="hint">Sta succedendo qualcosa? Scegli la missione giusta per questo scatto. Quelle d'oro restano una sorpresa ✨</p>
+      <div class="mission-list" id="mission-list"></div>
+      <button class="btn ghost" type="button" data-close-sheet>Chiudi</button>
     </div>
   </div>
 

@@ -9,7 +9,7 @@ Web app tipo "macchina fotografica usa e getta" per **tutta la giornata di laure
 - **Flusso:** l'ospite scansiona il QR, inserisce il nome (una sola volta, salvato nel localStorage) e si apre la fotocamera **nativa** del telefono (`<input type=file capture=environment>`). Niente fotocamera finta nella pagina.
 - **Due rullini** (`RULLINI` in config): **proclamazione**, 10 scatti fino alle 17:00, e **festa**, 15 scatti dalle 17:00 allo sviluppo. Il rullino attivo dipende dall'ora del server; alle 17 i telefoni passano da soli al nuovo rullino. Gli scatti avanzati non passano al rullino dopo. Contati per dispositivo e per rullino nel localStorage (`used_<id>`). Solo lo scatto confermato consuma: **"Rifai" è gratis**.
 - **Apertura** alle 7:30 del 4/12 (`APERTURA`, controllo solo lato client; chi ha la regia lo vede sempre aperto). Prima si vede una schermata con il conto alla rovescia.
-- **Missioni per rullino**: 10 per la mattina (Palazzo Bo, proclamazione, corona, papiro, coro, famiglia) e 15 per la festa, quasi tutte centrate su Linda. Si possono cambiare con "Cambia missione" e quelle già fatte non si ripetono. Ogni rullino ha le sue **missioni d'oro** ✨ (rare, circa 1 su 15, non si ottengono con "Cambia"); le **missioni personali** 💌 valgono in tutti i rullini.
+- **Missioni per rullino**: 10 per la mattina (Palazzo Bo, proclamazione, corona, papiro, coro, famiglia) e 15 per la festa, quasi tutte centrate su Linda. Si possono cambiare con "Cambia missione" (a caso) oppure con **"📋 Scegli dalla lista"**, che mostra le missioni del rullino ancora da fare, personali comprese, per i momenti chiave (papiro, proclamazione, coro). Le d'oro restano nascoste. Quelle già fatte non si ripetono. Ogni rullino ha le sue **missioni d'oro** ✨ (rare, circa 1 su 15, non si ottengono con "Cambia"); le **missioni personali** 💌 valgono in tutti i rullini.
 - **Orari** sempre in ora italiana (`Europe/Rome`), qualunque sia il fuso del telefono.
 - **Galleria, Rivivi e provino divisi in capitoli** (Capitolo I · Proclamazione, Capitolo II · Festa). Un solo sviluppo, un solo podio e una sola candidata per ospite per tutta la giornata.
 - **Nessuno vede le foto prima dello sviluppo.**
@@ -23,7 +23,7 @@ Web app tipo "macchina fotografica usa e getta" per **tutta la giornata di laure
 - **Download:** "Scarica tutte" crea uno zip (JSZip); per la regia include `dediche.txt`. La foto singola si salva con la Web Share API (su iPhone) o con un download.
 - **Tutto gratis:** hosting su **GitHub Pages**, storage su **Supabase free**. Il deploy lo fa **Giulio** (il fidanzato di Linda, studia cybersecurity).
 - **Niente diplomi** "Fotografo Ufficiale" in Canva (scartati).
-- **Estetica:** coerente con l'invito "La Sentenza di LBS" (branch `claude/serene-wozniak-qar09f`, cartella `invito-laurea/`): font Bodoni Moda, Cinzel ed EB Garamond, oro `#d8b46a`, avorio `#f6efe3`, bordeaux `#7a1730`. Sobria, niente tarocchi o stelle. Due temi da `TEMA` in `config.js`: **"carta"** (chiaro: avorio e bordeaux) e **"sentenza"** (scuro: bordeaux profondo e oro). Per provarli: `?tema=carta` o `?tema=sentenza` nell'URL. Confronto in `proposte/`. **Scelta finale: da decidere.**
+- **Estetica:** coerente con l'invito "La Sentenza di LBS" (branch `claude/serene-wozniak-qar09f`, cartella `invito-laurea/`): font Bodoni Moda, Cinzel ed EB Garamond, oro `#d8b46a`, avorio `#f6efe3`, bordeaux `#7a1730`. Sobria, niente tarocchi o stelle. Due temi da `TEMA` in `config.js`: **"carta"** (chiaro: avorio e bordeaux) e **"sentenza"** (scuro: bordeaux profondo e oro). Per provarli: `?tema=carta` o `?tema=sentenza` nell'URL. Confronto in `proposte/`. **Scelta finale: "sentenza"** (scuro).
 
 ## Architettura
 
@@ -48,7 +48,7 @@ Sito statico in HTML, CSS e JS vanilla, senza build. Moduli ES. `@supabase/supab
 
 ## Da fare
 
-1. Creare il progetto Supabase ed eseguire `supabase.sql` dopo aver **cambiato il codice di regia** (`CAMBIAMI-alloro2026`) e impostato la data in `reveal_at()`.
+1. ✅ Progetto Supabase creato e `supabase.sql` eseguito (il 2/12), con il codice di regia cambiato solo nell'editor. `config.js` ha già URL e publishable key.
 2. Compilare `config.js`: URL e anon key, `SVILUPPO` uguale alla data dell'SQL, **nomi veri nelle missioni personali**.
 3. Fare il deploy su GitHub Pages (repo pubblico, branch main, root).
 4. Test reale da iPhone e Android: scatto, candidata, dedica, countdown su due telefoni, podio, provino, zip. Poi reset (le query sono in `LEGGIMI.md`).
@@ -57,7 +57,7 @@ Sito statico in HTML, CSS e JS vanilla, senza build. Moduli ES. `@supabase/supab
 
 ## Informazioni ancora da avere
 
-- **Codice di regia** scelto da Linda e Giulio.
+- Codice di regia: impostato da Giulio direttamente su Supabase (non va scritto nel repo).
 - **Nomi e testi delle missioni personali.**
 
 ## Premi decisi (budget bassissimo, circa 15 €)

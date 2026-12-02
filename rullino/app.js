@@ -207,6 +207,32 @@ function renderMission() {
   $("mission-card").classList.toggle("personal", mission.k === "pers");
 }
 
+// 📋 Elenco delle missioni ancora da fare nel rullino attivo (le d'oro restano nascoste)
+function renderMissionList() {
+  const r = currentRoll();
+  const done = doneMissions();
+  const pers = personalMissions().filter((m) => !done.includes(m));
+  let base = r.missioni.filter((m) => !done.includes(m));
+  if (!base.length) base = r.missioni.slice();
+  const list = $("mission-list");
+  list.replaceChildren();
+  const add = (t, k) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "mission-item" + (k === "pers" ? " personal" : "") + (t === mission.t ? " current" : "");
+    b.textContent = (k === "pers" ? "💌 " : "") + t;
+    b.onclick = () => {
+      mission = { t, k };
+      store.setJson("mission", { ...mission, r: r.id });
+      renderMission();
+      closeSheets();
+    };
+    list.appendChild(b);
+  };
+  pers.forEach((t) => add(t, "pers"));
+  base.forEach((t) => add(t, "base"));
+}
+
 function markMissionDone() {
   const done = doneMissions();
   done.push(mission.t);
@@ -1285,6 +1311,7 @@ async function init() {
   $("shutter").onclick = () => $("file").click();
   $("file").onchange = onFile;
   $("change-mission").onclick = () => pickMission(false);
+  $("list-mission").onclick = () => { renderMissionList(); openSheet("sheet-missioni"); };
   $("retake").onclick = () => { pending = null; goCamera(); $("file").click(); };
   $("keep").onclick = keepPhoto;
   $$("[data-open-candidata]").forEach((b) => (b.onclick = () => { renderMine(); openSheet("sheet-cand"); }));
