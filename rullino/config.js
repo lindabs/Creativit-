@@ -28,7 +28,7 @@ export const CONFIG = {
   // Prima di APERTURA il rullino è chiuso (si vede solo un conto alla rovescia).
   // Per fare le prove nei giorni prima, metti qui una data passata e ricordati di rimetterla.
   // (Chi ha il link di regia lo vede sempre aperto.)
-  APERTURA: "2026-12-01T00:00:00+01:00", // ⚠️ TEST — valore vero: "2026-12-04T07:30:00+01:00"
+  APERTURA: "2026-12-04T07:30:00+01:00",
 
   // Il rullino lo sviluppa Linda dal vivo con il pulsante di regia, a fine festa:
   // parte un countdown sincronizzato di COUNTDOWN_SECONDI su tutti i telefoni.
@@ -48,7 +48,7 @@ export const CONFIG = {
       nome: "Il rullino della proclamazione",
       breve: "Proclamazione",
       per: "la proclamazione",
-      fino: "2026-12-02T22:00:00+01:00", // ⚠️ TEST — valore vero: "2026-12-04T17:00:00+01:00"
+      fino: "2026-12-04T17:00:00+01:00",
       scatti: 10,
       consiglio: "Linda sempre al centro, telefono ben fermo ✨",
       missioni: [
