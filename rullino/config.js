@@ -3,6 +3,16 @@
 //  Questo è l'unico file da modificare (insieme alla data in supabase.sql)
 // ============================================================
 
+// Missioni dei genitori: valgono sia scrivendo il nome sia "Mamma" / "Papà"
+const MAMMA = [
+  "Tu e Linda guancia a guancia",
+  "Le mani di Linda strette nelle tue: solo il dettaglio",
+];
+const PAPA = [
+  "Tu e Linda, braccio sotto braccio, come al ballo delle debuttanti",
+  "Il ritratto più solenne della Dottoressa: sei tu il fotografo ufficiale di famiglia",
+];
+
 export const CONFIG = {
   // Da Supabase → Project Settings → API
   SUPABASE_URL: "https://gnxivjdnoulujwbuyfrx.supabase.co",
@@ -95,53 +105,53 @@ export const CONFIG = {
 
   // 💌 Missioni personali: compaiono solo a chi scrive quel nome all'ingresso, in qualsiasi rullino.
   // La chiave è il nome (maiuscole e accenti non contano; "Marta" vale anche per "Marta Rossi").
-  // Sostituisci gli esempi con le persone vere.
   MISSIONI_PERSONALI: {
     // 💑 Fidanzato
     "giulio": [
       "Rifate con Linda la vostra prima foto insieme",
       "Linda vista con i tuoi occhi: il ritratto che solo tu sai farle",
     ],
-    // 👩 Mamma (vale sia scrivendo "Mamma" sia, quando lo aggiungi, il suo nome)
-    "mamma": [
-      "Tu e Linda guancia a guancia",
-      "Le mani di Linda strette nelle tue: solo il dettaglio",
-    ],
-    // 👨 Papà ("Papà" e "Papa" valgono uguale)
-    "papà": [
-      "Tu e Linda, braccio sotto braccio, come al ballo delle debuttanti",
-      "Il ritratto più solenne della Dottoressa: sei tu il fotografo ufficiale di famiglia",
-    ],
-
-    // ⬇️ DA COMPLETARE: togli le // e metti il nome di battesimo al posto di NOME
-    // (per mamma e papà basta ripetere la loro lista con il loro nome come chiave)
-
+    // 👩 Mamma e 👨 papà
+    "nunzia": MAMMA,
+    "mamma": MAMMA,
+    "vito": PAPA,
+    "papà": PAPA,
     // 👦 Fratello
-    // "NOME": [
-    //   "Rifate una vostra foto da bambini (stessa posa, vent'anni dopo)",
-    //   "Una foto tra fratelli dove nessuno dei due riesce a restare serio",
-    // ],
-    // 🧑‍🤝‍🧑 Cugino/a 1
-    // "NOME": [
-    //   "Linda e i cugini: la foto \"albero genealogico\", dal più alto al più basso",
-    //   "Linda che fa la sua faccia da Dottoressa severa mentre tu ridi",
-    // ],
-    // 🧑‍🤝‍🧑 Cugino/a 2
-    // "NOME": [
-    //   "Tu e Linda che vi scambiate gli occhiali (o un accessorio)",
-    //   "Un selfie con Linda in cui imitate la stessa espressione",
-    // ],
+    "sergio": [
+      "Rifate una vostra foto da bambini (stessa posa, vent'anni dopo)",
+      "Una foto tra fratelli dove nessuno dei due riesce a restare serio",
+    ],
+    // 🧑‍🤝‍🧑 Cugina
+    "sofia": [
+      "Linda e i cugini: la foto \"albero genealogico\", dal più alto al più basso",
+      "Tu e Linda che vi scambiate gli occhiali (o un accessorio)",
+    ],
     // 🌸 Madrina
-    // "NOME": [
-    //   "Tu e la tua figlioccia, con la corona bene in vista",
-    //   "Linda mentre ti abbraccia: scatta tu, a braccio teso",
-    // ],
+    "giusy": [
+      "Tu e la tua figlioccia, con la corona bene in vista",
+      "Linda mentre ti abbraccia: scatta tu, a braccio teso",
+    ],
+    // 🧑‍🤝‍🧑👯 Andrea: sono due (il cugino e l'amico), quindi missioni che vanno bene a entrambi
+    "andrea": [
+      "Linda che fa la sua faccia da Dottoressa severa mentre tu ridi",
+      "Linda che brinda con te, bicchieri in primo piano",
+    ],
     // 👯 Amici
-    // "NOME": ["Linda e te nella vostra posa di sempre, quella delle foto vecchie", "Linda che ti racconta qualcosa, colta mentre gesticola"],
-    // "NOME": ["Linda che ride per una cosa che le hai detto tu", "Un ritratto di Linda in controluce"],
-    // "NOME": ["Il vostro \"segno\" segreto o il vostro saluto, con Linda", "Linda vista dal basso, come una statua in piazza"],
-    // "NOME": ["Linda che fa finta di firmare autografi", "Linda che guarda in camera come in un ritratto d'altri tempi"],
-    // "NOME": ["Il dettaglio preferito del look di Linda, scelto da te", "Tu e Linda schiena contro schiena, a braccia incrociate"],
-    // "NOME": ["Linda che brinda con te, bicchieri in primo piano", "Linda con la corona storta (aggiustala solo dopo lo scatto)"],
+    "domenico": [
+      "Linda e te nella vostra posa di sempre, quella delle foto vecchie",
+      "Linda che ti racconta qualcosa, colta mentre gesticola",
+    ],
+    "mauro": [
+      "Linda che ride per una cosa che le hai detto tu",
+      "Un ritratto di Linda in controluce",
+    ],
+    "leticia": [
+      "Il vostro \"segno\" segreto o il vostro saluto, con Linda",
+      "Linda vista dal basso, come una statua in piazza",
+    ],
+    "alessandro": [
+      "Linda che fa finta di firmare autografi",
+      "Linda che guarda in camera come in un ritratto d'altri tempi",
+    ],
   },
 };
