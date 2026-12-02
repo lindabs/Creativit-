@@ -5,8 +5,8 @@
 
 export const CONFIG = {
   // Da Supabase → Project Settings → API
-  SUPABASE_URL: "https://INSERISCI-QUI.supabase.co",
-  SUPABASE_ANON_KEY: "INSERISCI-QUI-LA-ANON-O-PUBLISHABLE-KEY",
+  SUPABASE_URL: "https://gnxivjdnoulujwbuyfrx.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_yB0BWrM39LOV8-6GJtje0g_VQ58UJ0m",
 
   TITOLO: "Il rullino di Linda",
   SOTTOTITOLO: "Laurea · 4 dicembre",
