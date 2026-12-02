@@ -131,23 +131,18 @@ export const CONFIG = {
       "Tu e la tua figlioccia, con la corona bene in vista",
       "Linda mentre ti abbraccia: scatta tu, a braccio teso",
     ],
-    // 🧑‍🤝‍🧑👯 Andrea: sono due (il cugino e l'amico), quindi missioni che vanno bene a entrambi
-    "andrea": [
-      "Linda che fa la sua faccia da Dottoressa severa mentre tu ridi",
-      "Linda che brinda con te, bicchieri in primo piano",
-    ],
     // 👯 Amici
     "domenico": [
-      "Linda e te nella vostra posa di sempre, quella delle foto vecchie",
-      "Linda che ti racconta qualcosa, colta mentre gesticola",
+      "Tu e Linda nella vostra posa di sempre, quella delle foto vecchie",
+      "Un selfie tu e Linda mentre ridete per una cosa che sapete solo voi",
     ],
     "mauro": [
-      "Linda che ride per una cosa che le hai detto tu",
-      "Un ritratto di Linda in controluce",
+      "Tu e Linda che brindate, bicchieri in primo piano",
+      "Tu e Linda schiena contro schiena, a braccia incrociate",
     ],
     "leticia": [
-      "Il vostro \"segno\" segreto o il vostro saluto, con Linda",
-      "Linda vista dal basso, come una statua in piazza",
+      "Il vostro \"segno\" segreto o il vostro saluto, tu e Linda insieme",
+      "Un selfie tu e Linda con la stessa faccia buffa",
     ],
   },
 };

@@ -58,7 +58,7 @@ Sito statico in HTML, CSS e JS vanilla, senza build. Moduli ES. `@supabase/supab
 ## Informazioni ancora da avere
 
 - Codice di regia: impostato da Giulio direttamente su Supabase (non va scritto nel repo).
-- ✅ Missioni personali inserite (2/12) per Giulio, genitori (nome + "mamma"/"papà"), Sergio, Sofia, Giusy, Andrea (due persone, missioni condivise), Domenico, Mauro, Leticia.
+- ✅ Missioni personali inserite (2/12) per Giulio, genitori (nome + "mamma"/"papà"), Sergio, Sofia, Giusy, Domenico, Mauro, Leticia (le missioni degli amici includono sempre l'amico nella foto). Nessuna per Andrea: sono due (cugino e amico) e il nome sarebbe ambiguo.
 
 ## Premi decisi (budget bassissimo, circa 15 €)
 
