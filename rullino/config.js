@@ -12,7 +12,7 @@ export const CONFIG = {
   SOTTOTITOLO: "Laurea · 4 dicembre",
 
   // Aspetto: "carta" (avorio e bordeaux, chiaro) oppure "sentenza" (bordeaux profondo e oro, come l'invito)
-  TEMA: "carta",
+  TEMA: "sentenza",
 
   // ⏰ LA GIORNATA
   // Prima di APERTURA il rullino è chiuso (si vede solo un conto alla rovescia).
