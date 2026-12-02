@@ -44,13 +44,14 @@ Sito statico in HTML, CSS e JS vanilla, senza build. Moduli ES. `@supabase/supab
 
 - ✅ `supabase.sql` eseguito su PostgreSQL 16, con uno schema `storage` simulato. Regole verificate nel ruolo `anon`: niente lettura prima dello sviluppo, niente caricamenti dopo, candidatura solo sulle proprie foto, dediche leggibili solo con il codice e solo dopo, validazione del podio, countdown.
 - ✅ App testata in Chromium headless, con entrambi i temi, con un backend simulato condiviso fra 6 "telefoni" e un orologio spostabile: rullino chiuso prima delle 7:30, apertura, rullino della proclamazione, fine dei 10 scatti, passaggio automatico al rullino della festa alle 17, capitoli. Inoltre: scatti, candidata, dedica, missioni personali e d'oro, countdown sincronizzato, camera oscura, galleria, filtri, premi automatici, podio privato e poi annunciato, annuncio ricevuto dagli ospiti e non ripetuto dopo il ricarico, effetto pellicola, Rivivi, provino a contatto, zip con le dediche.
-- ⏳ **Mai provata con Supabase vero né su telefoni veri**: è il prossimo passo.
+- ✅ **Online (2/12)** su `https://lindabs.github.io/Creativit-/rullino/`. GitHub Pages pubblica il branch dell'invito `claude/serene-wozniak-qar09f`, nella cartella `rullino/`. **A ogni modifica dell'app vanno aggiornati tutti e due i branch** (il lavoro si fa qui, poi si copiano `index.html`, `style.css`, `app.js` e `config.js` in `rullino/` sul branch dell'invito, senza toccare `invito-laurea/`).
+- ✅ Test reale da telefono: schermata del nome e caricamento delle foto su Supabase. Poi reset fatto e orari veri in config, si vede il conto alla rovescia.
 
 ## Da fare
 
 1. ✅ Progetto Supabase creato e `supabase.sql` eseguito (il 2/12), con il codice di regia cambiato solo nell'editor. `config.js` ha già URL e publishable key.
 2. Compilare `config.js`: URL e anon key, `SVILUPPO` uguale alla data dell'SQL, **nomi veri nelle missioni personali**.
-3. Fare il deploy su GitHub Pages (repo pubblico, branch main, root).
+3. ✅ Deploy su GitHub Pages fatto.
 4. Test reale da iPhone e Android: scatto, candidata, dedica, countdown su due telefoni, podio, provino, zip. Poi reset (le query sono in `LEGGIMI.md`).
 5. Fare il QR con l'URL **senza** `?regia=` e preparare il cartoncino per i tavoli.
 6. Dopo la festa: video ricordo di 60 secondi dalle foto migliori (dallo zip).
