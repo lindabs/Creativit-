@@ -149,9 +149,5 @@ export const CONFIG = {
       "Il vostro \"segno\" segreto o il vostro saluto, con Linda",
       "Linda vista dal basso, come una statua in piazza",
     ],
-    "alessandro": [
-      "Linda che fa finta di firmare autografi",
-      "Linda che guarda in camera come in un ritratto d'altri tempi",
-    ],
   },
 };
