@@ -1,0 +1,148 @@
+// ============================================================
+//  IL RULLINO DI LINDA — configurazione
+//  Questo è l'unico file da modificare (insieme alla data in supabase.sql)
+// ============================================================
+
+// Missioni dei genitori: valgono sia scrivendo il nome sia "Mamma" / "Papà"
+const MAMMA = [
+  "Tu e Linda guancia a guancia",
+  "Le mani di Linda strette nelle tue: solo il dettaglio",
+];
+const PAPA = [
+  "Tu e Linda, braccio sotto braccio, come al ballo delle debuttanti",
+  "Il ritratto più solenne della Dottoressa: sei tu il fotografo ufficiale di famiglia",
+];
+
+export const CONFIG = {
+  // Da Supabase → Project Settings → API
+  SUPABASE_URL: "https://gnxivjdnoulujwbuyfrx.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_yB0BWrM39LOV8-6GJtje0g_VQ58UJ0m",
+
+  TITOLO: "Il rullino di Linda",
+  SOTTOTITOLO: "Laurea · 4 dicembre",
+
+  // Aspetto: "carta" (avorio e bordeaux, chiaro) oppure "sentenza" (bordeaux profondo e oro, come l'invito)
+  TEMA: "sentenza",
+
+  // ⏰ LA GIORNATA
+  // Prima di APERTURA il rullino è chiuso (si vede solo un conto alla rovescia).
+  // Per fare le prove nei giorni prima, metti qui una data passata e ricordati di rimetterla.
+  // (Chi ha il link di regia lo vede sempre aperto.)
+  APERTURA: "2026-12-01T00:00:00+01:00", // ⚠️ TEST — valore vero: "2026-12-04T07:30:00+01:00"
+
+  // Il rullino lo sviluppa Linda dal vivo con il pulsante di regia, a fine festa:
+  // parte un countdown sincronizzato di COUNTDOWN_SECONDI su tutti i telefoni.
+  COUNTDOWN_SECONDI: 30,
+
+  // Ora DI RISERVA, se nessuno preme il pulsante: mezzanotte dopo la festa.
+  // ⚠️ Deve coincidere con la data in supabase.sql (funzione reveal_at)
+  SVILUPPO: "2026-12-05T00:00:00+01:00",
+
+  // 🎞️ I RULLINI DELLA GIORNATA, in ordine.
+  // Ognuno vale fino all'ora "fino" (l'ultimo fino allo sviluppo) e ha i suoi scatti e le sue missioni.
+  // Gli scatti non usati di un rullino non passano al successivo.
+  // Chi c'è tutto il giorno ha 10 + 15 scatti, chi viene solo la sera ne ha comunque 15.
+  RULLINI: [
+    {
+      id: "proclamazione",
+      nome: "Il rullino della proclamazione",
+      breve: "Proclamazione",
+      per: "la proclamazione",
+      fino: "2026-12-02T22:00:00+01:00", // ⚠️ TEST — valore vero: "2026-12-04T17:00:00+01:00"
+      scatti: 10,
+      consiglio: "Linda sempre al centro, telefono ben fermo ✨",
+      missioni: [
+        "Linda davanti a Palazzo Bo, con la corona d'alloro",
+        "La faccia di Linda nel momento in cui diventa Dottoressa",
+        "Un primo piano di Linda con la corona d'alloro",
+        "Linda con la sua famiglia, tutti in posa",
+        "Il primo abbraccio da Dottoressa",
+        "Linda mentre legge il papiro (o mentre qualcuno glielo legge)",
+        "Il coro \"Dottore, dottore…\": cattura la faccia di Linda",
+        "Linda con i fiori o con il bouquet",
+        "Un selfie tu e Linda, corona compresa",
+        "Scatto libero: il momento più bello della mattina",
+      ],
+      // ✨ Missioni d'oro: rare, con grafica dorata
+      oro: [
+        "Linda nella sua posa da Dottoressa più solenne",
+        "Linda e la persona che conosce da più tempo, abbracciate",
+      ],
+    },
+    {
+      id: "festa",
+      nome: "Il rullino della festa",
+      breve: "Festa",
+      per: "la festa",
+      scatti: 15,
+      consiglio: "Come una vera usa e getta: flash acceso ⚡ e telefono ben fermo",
+      missioni: [
+        "Linda che ride di gusto",
+        "Linda e Giulio insieme",
+        "Il brindisi, con Linda al centro",
+        "Linda mentre abbraccia qualcuno",
+        "Un ritratto di Linda nella luce più bella del locale",
+        "Linda colta di sorpresa: spontanea, senza posa",
+        "Un dettaglio del look di Linda: scarpe, gioielli, borsa",
+        "Linda dal basso, stile copertina di rivista",
+        "Linda con gli amici, tutti insieme",
+        "Linda di profilo mentre guarda la festa",
+        "La reazione di Linda a un regalo o a un biglietto",
+        "Linda che balla o che fa una faccia buffa",
+        "Una foto di gruppo con Linda in mezzo",
+        "Un selfie tu e Linda",
+        "Scatto libero: il momento più bello della serata",
+      ],
+      oro: [
+        "Fai ridere Linda fino alle lacrime e immortala il momento",
+        "Linda che brinda guardando dritto nell'obiettivo",
+      ],
+    },
+  ],
+
+  // Le missioni d'oro escono circa una volta ogni ORO_OGNI scatti
+  ORO_OGNI: 15,
+
+  // 💌 Missioni personali: compaiono solo a chi scrive quel nome all'ingresso, in qualsiasi rullino.
+  // La chiave è il nome (maiuscole e accenti non contano; "Marta" vale anche per "Marta Rossi").
+  MISSIONI_PERSONALI: {
+    // 💑 Fidanzato
+    "giulio": [
+      "Rifate con Linda la vostra prima foto insieme",
+      "Linda vista con i tuoi occhi: il ritratto che solo tu sai farle",
+    ],
+    // 👩 Mamma e 👨 papà
+    "nunzia": MAMMA,
+    "mamma": MAMMA,
+    "vito": PAPA,
+    "papà": PAPA,
+    // 👦 Fratello
+    "sergio": [
+      "Rifate una vostra foto da bambini (stessa posa, vent'anni dopo)",
+      "Una foto tra fratelli dove nessuno dei due riesce a restare serio",
+    ],
+    // 🧑‍🤝‍🧑 Cugina
+    "sofia": [
+      "Linda e i cugini: la foto \"albero genealogico\", dal più alto al più basso",
+      "Tu e Linda che vi scambiate gli occhiali (o un accessorio)",
+    ],
+    // 🌸 Madrina
+    "giusy": [
+      "Tu e la tua figlioccia, con la corona bene in vista",
+      "Linda mentre ti abbraccia: scatta tu, a braccio teso",
+    ],
+    // 👯 Amici
+    "domenico": [
+      "Tu e Linda nella vostra posa di sempre, quella delle foto vecchie",
+      "Un selfie tu e Linda mentre ridete per una cosa che sapete solo voi",
+    ],
+    "mauro": [
+      "Tu e Linda che brindate, bicchieri in primo piano",
+      "Tu e Linda schiena contro schiena, a braccia incrociate",
+    ],
+    "leticia": [
+      "Il vostro \"segno\" segreto o il vostro saluto, tu e Linda insieme",
+      "Un selfie tu e Linda con la stessa faccia buffa",
+    ],
+  },
+};
